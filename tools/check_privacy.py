@@ -21,7 +21,7 @@ FORBIDDEN_SUFFIXES = (".pdf", ".doc", ".docx", ".xls", ".xlsx", ".dxf", ".dwg", 
 def private_terms(projects=PROJECTS):
     terms = set()
     for project in sorted(Path(projects).glob("*")):
-        if project.is_dir():
+        if project.is_dir() and not project.name.startswith('.'):  # .git and hidden folders are not projects
             terms.add(project.name)
             extra = project / "private-terms.json"
             if extra.is_file():

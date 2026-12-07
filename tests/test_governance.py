@@ -41,6 +41,13 @@ class PrivacyTest(unittest.TestCase):
             (Path(folder) / "job-one" / "private-terms.json").write_text('["Some Client"]')
             self.assertEqual(["Some Client", "job-one"], self.tool.private_terms(folder))
 
+    def test_hidden_folders_are_not_projects(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as folder:
+            (Path(folder) / ".git").mkdir()
+            (Path(folder) / "job-one").mkdir()
+            self.assertEqual(["job-one"], self.tool.private_terms(folder))
+
 
 class AgileDocumentsTest(unittest.TestCase):
     def test_identifiers_are_unique_and_every_sprint_item_exists(self):
