@@ -1,0 +1,25 @@
+{
+  "workspace": "..",
+  "projects": "../00-projects",
+  "harnesses": {
+    "pv-harness": {
+      "discipline": "photovoltaic",
+      "folder": "photovoltaic",
+      "questionnaire_dir": "questionnaire",
+      "path": "pv-harness",
+      "entry": "harness.py",
+      "contract_file": "src/pvharness/contracts/envelope.py",
+      "handoff_dir": ".pvharness/build/handoff",
+      "profiles_dir": "handoffs"
+    },
+    "modeler3d-harness": {
+      "discipline": "3d-modeling",
+      "folder": "3d_model",
+      "path": "modeler3d-harness",
+      "entry": "harness.py",
+      "contract_file": "src/modeler3d/contracts/envelope.py",
+      "handoff_dir": ".modeler3d/build/handoff",
+      "profiles_dir": "handoffs"
+    }
+  }
+}

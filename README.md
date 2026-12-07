@@ -1,0 +1,26 @@
+# coordinator-harness
+
+Talks between independent harnesses. Each harness (`pv-harness`, `modeler3d-harness`, ...) lives in its own folder with
+its own repository, tests and rules; this one only knows where they are and moves versioned envelopes between them.
+
+```
+python harness.py list                      # harnesses, contract versions, handover profiles
+python harness.py check                     # all present, same contract major version
+python harness.py structure                 # every harness has the same skeleton
+python harness.py projects                  # projects in ../00-projects and their disciplines
+python harness.py new-project <id> --kind real|fictitious
+python harness.py link <project> <source-discipline> <target-discipline> --profile <name>
+python harness.py sync <project>            # run each link; deliver and add imports only when the data changed
+python harness.py ask <project>             # open questions of every discipline and who can answer them
+python harness.py form <project>             # forms per language: multidisciplinary at the language root, one per discipline folder
+python harness.py form-apply <project> <language> answers.json   # accept: write answers.json + harness inputs, resync all forms
+python harness.py share <project>            # one hidden copy per project in .project, linked from every language
+python harness.py route pv-harness modeler3d-harness <pv-project-dir> --profile cad-bim
+python harness.py questions <envelope-with-requests.json> [--project <answering-project-dir>]
+```
+`route` runs the source harness's own `handoff` command, validates the envelope against the contract
+(`revision` hash, names, units, major version) and leaves it in `mailbox/<source>-to-<target>/`. The target then lists
+that file under `imports` in its `project.json`; the coordinator never edits a harness's files.
+
+Adding a harness: add one entry to `harnesses.json`. Tests: `PYTHONPATH=src python -m unittest discover -s tests -t .`
+See `docs/architecture.md`.

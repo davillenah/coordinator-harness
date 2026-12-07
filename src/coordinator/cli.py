@@ -1,0 +1,212 @@
+"""Command line of the coordinator."""
+import argparse
+import sys
+from pathlib import Path
+
+from coordinator import forms, projects, questions, router, shared, structure, sync
+from coordinator.registry import CoordinatorError, Registry
+
+ROOT = Path(__file__).resolve().parents[2]
+REGISTRY = ROOT / "harnesses.json"
+MAILBOX = ROOT / "mailbox"
+STANDARD = ROOT / "structure.json"
+
+
+def _parser():
+    parser = argparse.ArgumentParser(prog="coordinator", description="Coordinator of independent harnesses")
+    parser.add_argument("--registry", default=str(REGISTRY))
+    parser.add_argument("--workspace", help="folder that holds the harnesses (default: the registry's)")
+    commands = parser.add_subparsers(dest="command", required=True)
+    commands.add_parser("list", help="harnesses, where they are, their contract version and handover profiles")
+    commands.add_parser("check", help="every harness is present and they speak the same contract major version")
+    route = commands.add_parser("route", help="ask SOURCE for a handover and leave it in the mailbox for TARGET")
+    route.add_argument("source")
+    route.add_argument("target")
+    route.add_argument("project", help="project directory of SOURCE, already run")
+    route.add_argument("--profile", required=True, help="handover profile of SOURCE (normally the target's consumer name)")
+    commands.add_parser("structure", help="compare every harness with the common structure standard (structure.json)")
+    commands.add_parser("projects", help="projects (outside every harness) and the disciplines each one has")
+    new = commands.add_parser("new-project", help="create an empty project folder in the projects folder")
+    new.add_argument("id")
+    new.add_argument("--kind", choices=projects.KINDS, required=True)
+    new.add_argument("--languages", nargs="*", default=[], help="language folders, e.g. es en (each holds a full copy)")
+    link = commands.add_parser("link", help="declare that a project's discipline SOURCE feeds discipline TARGET")
+    link.add_argument("project")
+    link.add_argument("source", help="discipline of the harness that publishes")
+    link.add_argument("target", help="discipline of the harness that consumes")
+    link.add_argument("--profile", required=True)
+    sync_ = commands.add_parser("sync", help="run every declared link of a project and update the imports of the targets")
+    sync_.add_argument("project")
+    pending = commands.add_parser("ask", help="open questions of every discipline of a project and who can answer them")
+    pending.add_argument("project")
+    form = commands.add_parser("form", help="write, per language folder, the multidisciplinary form and the form of each discipline (HTML at their roots)")
+    form.add_argument("project")
+    applying = commands.add_parser("form-apply", help="accept a form: write each discipline's answers.json and have its harness apply them to its input JSON")
+    applying.add_argument("project")
+    applying.add_argument("language", help="language of the form the answers come from (es, en)")
+    applying.add_argument("answers", help="answers.json downloaded from the form")
+    commands.add_parser("share", help="keep one copy of each harness's hidden folder per project, in .project, shared by every language").add_argument("project")
+    ask = commands.add_parser("questions", help="match the requests of an envelope with what other harnesses can publish")
+    ask.add_argument("envelope", help="envelope file that carries `requests`")
+    ask.add_argument("--project", help="project directory of the answering harness; with it, answerable requests are delivered")
+    return parser
+
+
+def _list(registry, arguments):
+    for harness in registry.all():
+        version = harness.contract_version() if harness.exists else "-"
+        print(f"{harness.id:20} {harness.discipline:14} contract {version:5} profiles: {', '.join(harness.profiles()) or '-'}"
+              f"{'' if harness.exists else '  [MISSING]'}")
+    return 0
+
+
+def _check(registry, arguments):
+    missing = [h.id for h in registry.all() if not h.exists]
+    if missing:
+        print(f"missing: {', '.join(missing)}")
+        return 1
+    majors = {h.id: h.contract_version().split(".")[0] for h in registry.all()}
+    if len(set(majors.values())) != 1:
+        print(f"contract major versions differ: {majors}")
+        return 1
+    print(f"ok: {len(majors)} harnesses, contract major {next(iter(majors.values()))}")
+    return 0
+
+
+def _projects(registry, arguments):
+    for project_id, kind, found in projects.listing(_root(registry), registry):
+        print(f"{project_id:34} {kind:10} disciplines: {', '.join(found) or '-'}")
+    return 0
+
+
+def _new_project(registry, arguments):
+    folder = projects.create(_root(registry), arguments.id, arguments.kind, arguments.languages)
+    print(f"created {folder}; each discipline's harness project goes in its own sub-folder (e.g. photovoltaic/)")
+    return 0
+
+
+def _link(registry, arguments):
+    folder = projects.project_dir(_root(registry), arguments.project)
+    harnesses = {h.discipline: h for h in registry.all()}
+    for name in (arguments.source, arguments.target):
+        if name not in harnesses:
+            raise CoordinatorError(f"unknown discipline {name!r}; known: {', '.join(harnesses)}")
+    if arguments.profile not in harnesses[arguments.source].profiles():
+        raise CoordinatorError(f"{arguments.source} has no profile {arguments.profile!r}")
+    print(projects.add_link(folder, arguments.source, arguments.target, arguments.profile))
+    return 0
+
+
+def _sync(registry, arguments):
+    folder = projects.project_dir(_root(registry), arguments.project)
+    shared.share(registry, folder)
+    results = sync.sync(registry, folder)
+    for r in results:
+        print(f"{(r.language + ': ') if r.language else ''}{r.source} -> {r.target} [{r.profile}]: {r.state} {r.detail}")
+    return 1 if any(r.state == "failed" for r in results) else 0
+
+
+def _ask(registry, arguments):
+    folder = projects.project_dir(_root(registry), arguments.project)
+    rows = questions.ask_project(folder, registry)
+    if not rows:
+        print("no open questions")
+        return 0
+    gaps = 0
+    for asking, a in rows:
+        who = f"{a.harness} (profile {a.profile})" if a.status == "answerable" else a.status
+        gaps += a.status != "answerable"
+        print(f"{asking} asks {a.request} of {a.harness or '-'}: {who}")
+    return 1 if gaps else 0
+
+
+def _share(registry, arguments):
+    for path, state in shared.share(registry, projects.project_dir(_root(registry), arguments.project)):
+        print(f"{state}: {path}")
+    return 0
+
+
+def _gaps(registry, folder):
+    return [(label, a.request, a.status) for label, a in questions.ask_project(folder, registry) if a.status != "answerable"]
+
+
+def _form(registry, arguments):
+    folder = projects.project_dir(_root(registry), arguments.project)
+    shared.share(registry, folder)
+    for path in forms.build(registry, folder, _gaps(registry, folder)):
+        print(path)
+    return 0
+
+
+def _form_apply(registry, arguments):
+    folder = projects.project_dir(_root(registry), arguments.project)
+    failed = 0
+    for code, name, ok, text in forms.apply_answers(registry, folder, arguments.language, arguments.answers):
+        failed += not ok
+        print(f"{code}/{name}: {'inputs written' if ok else 'FAILED'} - {text.splitlines()[-1] if text else ''}")
+    for path in forms.build(registry, folder, _gaps(registry, folder)):
+        print(f"form updated: {path}")
+    return 1 if failed else 0
+
+
+def _root(registry):
+    if not registry.projects:
+        raise CoordinatorError("the registry has no `projects` folder")
+    return registry.projects
+
+
+def _mailbox(registry, project):
+    return projects.mailbox_for(registry.projects, project, MAILBOX) if registry.projects else MAILBOX
+
+
+def _route(registry, arguments):
+    source, target = registry.get(arguments.source), registry.get(arguments.target)
+    destination, names, changed = router.route(source, target, arguments.project, arguments.profile, _mailbox(registry, arguments.project))
+    print(f"{"delivered" if changed else "already up to date"} {len(names)} outputs: {destination}")
+    print(f"to use them, list that file under `imports` in the {target.id} project.json")
+    return 0
+
+
+def _questions(registry, arguments):
+    asking, _, answers = questions.resolve_all(arguments.envelope, registry)
+    gaps = 0
+    delivered = set()
+    for a in answers:
+        if a.status == "answerable":
+            line = f"{a.request}: {a.harness} (profile {a.profile})"
+            if arguments.project and (a.harness, a.profile) not in delivered:
+                target = next((h for h in registry.by_discipline(asking)), None)
+                if target is None:
+                    raise CoordinatorError(f"no harness for discipline {asking!r} to receive the answer")
+                destination, _, _ = router.route(registry.get(a.harness), target, arguments.project, a.profile, _mailbox(registry, arguments.project))
+                delivered.add((a.harness, a.profile))
+                line += f" -> {destination}"
+            print(line)
+        else:
+            gaps += 1
+            options = ", ".join(f"{h}/{p}" for h, p in a.candidates)
+            print(f"{a.request}: {a.status}" + (f" ({options})" if options else (f" ({a.harness})" if a.harness else "")))
+    return 1 if gaps else 0
+
+
+def _structure(registry, arguments):
+    spec, gaps = structure.load(STANDARD), 0
+    for harness in registry.all():
+        missing = structure.check(harness, spec)
+        gaps += len(missing)
+        print(f"{harness.id}: {'conforms' if not missing else f'{len(missing)} differences'}")
+        for item in missing:
+            print(f"  missing {item}")
+    return 1 if gaps else 0
+
+
+HANDLERS = {"structure": _structure, "list": _list, "check": _check, "route": _route, "projects": _projects, "link": _link, "sync": _sync, "ask": _ask, "share": _share, "form": _form, "form-apply": _form_apply, "new-project": _new_project, "questions": _questions}
+
+
+def main(argv=None):
+    arguments = _parser().parse_args(argv)
+    try:
+        return HANDLERS[arguments.command](Registry.load(arguments.registry, arguments.workspace), arguments)
+    except CoordinatorError as error:
+        print(f"error: {error}", file=sys.stderr)
+        return 2

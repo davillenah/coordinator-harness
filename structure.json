@@ -1,0 +1,20 @@
+{
+  "files": [
+    "harness.py", "CLAUDE.md", "README.md", "pyproject.toml", ".gitignore", ".gitattributes",
+    ".githooks/pre-push", ".github/workflows/tests.yml",
+    "docs/architecture.md", "docs/adding-a-module.md", "docs/agents.md", "docs/coding-standards.md",
+    "docs/communication-contract.md", "docs/project-setup.md", "docs/testing.md",
+    "schemas/envelope.schema.json", "schemas/handoff-profile.schema.json",
+    "knowledge/research.json", "tools/check_privacy.py", "tests/support.py"
+  ],
+  "directories": [
+    ".claude/agents/engineering", ".claude/agents/platform", ".claude/agents/solutions",
+    "docs/adr", "docs/agile", "docs/specs", "handoffs", "knowledge/experts", "knowledge/standards",
+    "tests/unit", "tests/integration", "tests/golden", "tests/agents", "examples", "simulations"
+  ],
+  "package_directories": ["contracts", "core", "knowledge", "modules", "shared"],
+  "commands": [
+    "library", "standards", "council", "run", "modules", "handoff", "new", "simulate", "status",
+    "schemas", "validate", "knowledge"
+  ]
+}
