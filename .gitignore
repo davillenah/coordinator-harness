@@ -1,5 +1,28 @@
-__pycache__/
-*.pyc
-.pytest_cache/
+# private project data and anything produced from it
+00-projects/
 mailbox/*
 !mailbox/.gitkeep
+# local settings
+CLAUDE.local.md
+.claude/settings.local.json
+.env
+# documents, drawings and images never belong to the harness
+*.pdf
+*.doc*
+*.xls*
+*.dxf
+*.dwg
+*.png
+*.jpg
+*.jpeg
+*.zip
+# generated
+__pycache__/
+*.pyc
+*.tmp
+*.egg-info/
+.pytest_cache/
+build/
+# hidden folders of the projects and simulations kept elsewhere in the tree
+.project/
+simulations/

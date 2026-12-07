@@ -1,20 +1,90 @@
 {
-  "files": [
-    "harness.py", "CLAUDE.md", "README.md", "pyproject.toml", ".gitignore", ".gitattributes",
-    ".githooks/pre-push", ".github/workflows/tests.yml",
-    "docs/architecture.md", "docs/adding-a-module.md", "docs/agents.md", "docs/coding-standards.md",
-    "docs/communication-contract.md", "docs/project-setup.md", "docs/testing.md",
-    "schemas/envelope.schema.json", "schemas/handoff-profile.schema.json",
-    "knowledge/research.json", "tools/check_privacy.py", "tests/support.py"
-  ],
-  "directories": [
-    ".claude/agents/engineering", ".claude/agents/platform", ".claude/agents/solutions",
-    "docs/adr", "docs/agile", "docs/specs", "handoffs", "knowledge/experts", "knowledge/standards",
-    "tests/unit", "tests/integration", "tests/golden", "tests/agents", "examples", "simulations"
-  ],
-  "package_directories": ["contracts", "core", "knowledge", "modules", "shared"],
-  "commands": [
-    "library", "standards", "council", "run", "modules", "handoff", "new", "simulate", "status",
-    "schemas", "validate", "knowledge"
-  ]
+  "common": {
+    "files": [
+      "harness.py",
+      "CLAUDE.md",
+      "README.md",
+      "pyproject.toml",
+      ".gitignore",
+      ".gitattributes",
+      ".githooks/pre-push",
+      ".github/workflows/tests.yml",
+      ".claude/settings.json",
+      ".claude/hooks/after_edit.py",
+      ".claude/rules/change-tracking.md",
+      ".claude/rules/git-workflow.md",
+      ".claude/agents/platform/auditor.md",
+      ".claude/agents/platform/developer.md",
+      ".claude/agents/platform/verifier.md",
+      ".claude/skills/audit-docs/SKILL.md",
+      ".claude/skills/log-finding/SKILL.md",
+      ".claude/skills/sprint-loop/SKILL.md",
+      "tools/check_privacy.py",
+      "docs/architecture.md",
+      "docs/agents.md",
+      "docs/coding-standards.md",
+      "docs/testing.md",
+      "docs/agile/DEFINITION_OF_DONE.md",
+      "docs/agile/FINDINGS.md",
+      "docs/agile/PRODUCT_BACKLOG.md",
+      "docs/agile/SPRINT_BACKLOG.md",
+      "docs/agile/SPRINT_LOG.md"
+    ],
+    "directories": [
+      ".git",
+      ".claude/agents/platform",
+      ".claude/rules",
+      ".claude/skills",
+      "docs/adr",
+      "docs/specs",
+      "docs/agile/stories",
+      "tests"
+    ]
+  },
+  "domain": {
+    "files": [
+      "docs/adding-a-module.md",
+      "docs/communication-contract.md",
+      "docs/project-setup.md",
+      "schemas/envelope.schema.json",
+      "schemas/handoff-profile.schema.json",
+      "knowledge/research.json",
+      "tests/support.py"
+    ],
+    "directories": [
+      ".claude/agents/engineering",
+      ".claude/agents/solutions",
+      "docs/agile",
+      "handoffs",
+      "knowledge/experts",
+      "knowledge/standards",
+      "tests/unit",
+      "tests/integration",
+      "tests/golden",
+      "tests/agents",
+      "examples",
+      "simulations"
+    ],
+    "package_directories": [
+      "contracts",
+      "core",
+      "knowledge",
+      "modules",
+      "shared"
+    ],
+    "commands": [
+      "library",
+      "standards",
+      "council",
+      "run",
+      "modules",
+      "handoff",
+      "new",
+      "simulate",
+      "status",
+      "schemas",
+      "validate",
+      "knowledge"
+    ]
+  }
 }

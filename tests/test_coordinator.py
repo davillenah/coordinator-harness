@@ -108,14 +108,18 @@ class QuestionsTest(RegistryAndRouteTest):
 
 
 class StructureTest(RegistryAndRouteTest):
-    SPEC = {"files": ["harness.py", "CLAUDE.md"], "directories": ["handoffs", "tests"], "package_directories": [],
-            "commands": ["run", "handoff"]}
+    SPEC = {"common": {"files": ["CLAUDE.md"], "directories": ["tests"]},
+            "domain": {"files": ["harness.py"], "directories": ["handoffs"], "package_directories": [],
+                       "commands": ["run", "handoff"]}}
 
     def test_reports_every_difference(self):
         (self.tmp / "a-harness" / "src" / "pkg").mkdir(parents=True)
         runner = lambda *a, **k: SimpleNamespace(stdout="usage: x {run,new}", returncode=0)
         missing = structure.check(self.registry.get("a-harness"), self.SPEC, runner)
         self.assertEqual(["file CLAUDE.md", "folder tests", "command handoff"], missing)
+
+    def test_common_tier_alone_is_checked_for_the_coordinator(self):
+        self.assertEqual(["file CLAUDE.md", "folder tests"], structure.check_common(self.tmp / "a-harness", self.SPEC))
 
     def test_package_must_be_unique(self):
         runner = lambda *a, **k: SimpleNamespace(stdout="{run,handoff}", returncode=0)

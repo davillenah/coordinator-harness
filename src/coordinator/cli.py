@@ -191,10 +191,11 @@ def _questions(registry, arguments):
 
 def _structure(registry, arguments):
     spec, gaps = structure.load(STANDARD), 0
-    for harness in registry.all():
-        missing = structure.check(harness, spec)
+    rows = [("coordinator-harness (this one)", structure.check_common(ROOT, spec))]
+    rows += [(harness.id, structure.check(harness, spec)) for harness in registry.all()]
+    for name, missing in rows:
         gaps += len(missing)
-        print(f"{harness.id}: {'conforms' if not missing else f'{len(missing)} differences'}")
+        print(f"{name}: {'conforms' if not missing else f'{len(missing)} differences'}")
         for item in missing:
             print(f"  missing {item}")
     return 1 if gaps else 0

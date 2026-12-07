@@ -22,17 +22,25 @@ def _commands(harness, runner):
     return set(block.group(1).split(",")) if block else set()
 
 
+def check_common(directory, spec):
+    """What lacks in ``directory`` compared with the tier every harness shares, the coordinator included."""
+    root, common = Path(directory), spec["common"]
+    missing = [f"file {p}" for p in common["files"] if not (root / p).is_file()]
+    return missing + [f"folder {p}" for p in common["directories"] if not (root / p).is_dir()]
+
+
 def check(harness, spec, runner=subprocess.run):
     """Return the list of things ``harness`` lacks compared with the standard (empty when it conforms)."""
-    root, missing = harness.directory, []
-    missing += [f"file {p}" for p in spec["files"] if not (root / p).is_file()]
-    missing += [f"folder {p}" for p in spec["directories"] if not (root / p).is_dir()]
+    root, domain = harness.directory, spec["domain"]
+    missing = check_common(root, spec)
+    missing += [f"file {p}" for p in domain["files"] if not (root / p).is_file()]
+    missing += [f"folder {p}" for p in domain["directories"] if not (root / p).is_dir()]
     package = _package(harness)
     if package is None:
         missing.append("folder src/<package> (exactly one)")
     else:
-        missing += [f"folder src/{package.name}/{p}" for p in spec["package_directories"] if not (package / p).is_dir()]
+        missing += [f"folder src/{package.name}/{p}" for p in domain["package_directories"] if not (package / p).is_dir()]
     if harness.exists:
         present = _commands(harness, runner)
-        missing += [f"command {c}" for c in spec["commands"] if c not in present]
+        missing += [f"command {c}" for c in domain["commands"] if c not in present]
     return missing
