@@ -12,9 +12,9 @@ python harness.py new-project <id> --kind real|fictitious
 python harness.py link <project> <source-discipline> <target-discipline> --profile <name>
 python harness.py sync <project>            # run each link; deliver and add imports only when the data changed
 python harness.py ask <project>             # open questions of every discipline and who can answer them
-python harness.py form <project>             # forms per language: multidisciplinary at the language root, one per discipline folder
+python harness.py form <project>             # the one multidisciplinary form per language, at the language root
 python harness.py form-apply <project> <language> answers.json   # accept: write answers.json + harness inputs, resync all forms
-python harness.py share <project>            # one hidden copy per project in .project, linked from every language
+python harness.py separate <project> [--discipline <name>]   # undo an old link of a hidden folder to .project: each language gets its own
 python harness.py route pv-harness modeler3d-harness <pv-project-dir> --profile cad-bim
 python harness.py questions <envelope-with-requests.json> [--project <answering-project-dir>]
 ```

@@ -14,4 +14,4 @@ Coordinates independent harnesses (`pv-harness`, `modeler3d-harness`, ...). Pyth
 8. No agent approves engineering. A licensed professional signs.
 
 ## Simulations and projects
-Problems met while simulating or building (tool not open, missing command, wrong path, derivable data) are solved by the agent, not handed to the user. The closing report is the result shown plus the problems found and fixed. The user is asked only for project data that cannot be derived or sourced; engineering values are never invented.
+Problems met while simulating or building (tool not open, missing command, wrong path, derivable data) are solved by the agent, not handed to the user. The closing report is the result shown plus the problems found and fixed. The user is asked only for project data that cannot be derived or sourced; engineering values are never invented. Before delivering, the result is checked in every format the user will open (each tool's own view), not in one.

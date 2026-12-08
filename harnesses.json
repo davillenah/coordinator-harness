@@ -5,7 +5,7 @@
     "pv-harness": {
       "discipline": "photovoltaic",
       "folder": "photovoltaic",
-      "questionnaire_dir": "questionnaire",
+      "questionnaire_dir": ".pvharness/questionnaire",
       "path": "pv-harness",
       "entry": "harness.py",
       "contract_file": "src/pvharness/contracts/envelope.py",

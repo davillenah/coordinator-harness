@@ -96,12 +96,20 @@ def add_link(folder, source, target, profile):
     return link
 
 
-def add_import(target_project, envelope_file):
+def find_config(directory, internal):
+    """The project file of a discipline: in its hidden folder, or in view for a project laid out the old way."""
+    for candidate in (Path(directory) / internal / PROJECT_FILE, Path(directory) / PROJECT_FILE):
+        if candidate.is_file():
+            return candidate
+    return None
+
+
+def add_import(target_project, envelope_file, config=None):
     """List the envelope under ``imports`` of the target's project.json (project data, never harness code).
 
     Returns True when the file was added, False when it was already listed.
     """
-    meta = Path(target_project) / PROJECT_FILE
+    meta = Path(config) if config else Path(target_project) / PROJECT_FILE
     data = _read(meta)
     relative = Path(envelope_file).resolve().relative_to(Path(target_project).resolve().parent).as_posix()
     entry = f"../{relative}"

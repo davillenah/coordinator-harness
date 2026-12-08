@@ -36,9 +36,8 @@
   full copy (`00_inputs` or `00_Datos_de_entradas`, one folder per discipline, `exchange/`). `links` stay at the project
   root and run in every language folder. The registry's optional `folder` names a harness's folder in a project
   (`3d_model` for the modeller), `questionnaire_dir` marks harnesses that have a questionnaire.
-- Forms: `form <project>` writes, in each language folder, the multidisciplinary form at its root
-  (`formulario-multidisciplinario.html` / `multidisciplinary-form.html`) and, at the root of each discipline folder, the form
-  of that discipline (`formulario.html` / `form.html`). Each file holds one language only (wording in `forms.LANGUAGES`),
+- Forms: `form <project>` writes, in each language folder, ONE form at its root, the multidisciplinary one
+  (`formulario-multidisciplinario.html` / `multidisciplinary-form.html`), with every question of every discipline. Each file holds one language only (wording in `forms.LANGUAGES`),
   is built from the discipline's `questionnaire/questions.json` and `answers.json` (never from another HTML) and works
   offline. Accepting a form is `form-apply <project> <language> answers.json`: the answers become `answers.json` of each
   discipline, the harness's own `questionnaire apply` validates them and writes its `inputs/*.json` (all the harness reads
@@ -46,9 +45,8 @@
   in every form as answered (red watermark `YA FUE CONTESTADO` / `ALREADY ANSWERED`, input locked). Numbers, lists and choices
   are mirrored into the other language's inputs; free texts stay in the language they were written in.
   The coordinator never checks or edits engineering values itself. Harnesses without a questionnaire are skipped.
-- Shared project folder: what belongs to the project and not to a language lives once in `<project>/.project/<discipline folder>/`
-  (cache, build, manifests: the hidden folder each harness keeps, `.pvharness` or `.modeler3d`). `share <project>` (also run by
-  `sync` and `form`) absorbs the existing hidden folders into it, never overwriting content that differs, and replaces each one
-  by a link (a junction on Windows) to the shared copy, so the harnesses work unchanged and nothing is duplicated between
-  languages (the Spanish build is `build/`, the English one `build/en/`). Language-specific content (inputs, forms,
-  exchange envelopes) stays in each language folder.
+- Hidden folders: each harness keeps its own hidden folder (`.pvharness`, `.modeler3d`) inside each discipline folder of
+  each language: project file, inputs, questionnaire data, cache and build. They are never shared or linked, because each
+  language has its own inputs. An earlier version linked them to `.project/<discipline folder>/`; `separate <project>
+  [--discipline <name>]` replaces such a link by a real folder holding a copy and removes the shared one. The coordinator
+  finds the project file of a discipline in its hidden folder (or in view, for a project laid out the old way).

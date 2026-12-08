@@ -1,8 +1,8 @@
-"""What belongs to the project and not to a language lives once, in the hidden folder ``.project`` of the project.
+"""The hidden folder of a harness belongs to one discipline folder of one language, never to the project.
 
-A harness keeps its own hidden folder (``.pvharness``, ``.modeler3d``: cache, build, manifests) inside each discipline
-folder, so two language folders would hold two copies. The coordinator keeps one copy in ``.project/<discipline folder>/``
-and makes each harness's hidden folder a link to it, so the harness works unchanged and nothing is duplicated.
+A harness keeps its own hidden folder (``.pvharness``, ``.modeler3d``: project file, inputs, cache, build) inside each
+discipline folder. Each language has its own inputs, so the folders are never shared and never linked. An earlier
+version of the coordinator linked them to ``.project/<discipline folder>/``; ``separate`` undoes that.
 """
 import os
 import shutil
@@ -62,31 +62,29 @@ def _absorb(source, target):
             shutil.move(str(item), str(target / item.name))
 
 
-def share(registry, project):
-    """Make each discipline's hidden folder a link to ``<project>/.project/<discipline folder>``.
+def separate(registry, project, discipline=None):
+    """Replace each link to ``.project/<discipline folder>`` by a real hidden folder holding a copy of what it linked to.
 
-    Returns ``[(path, state)]`` with state ``linked`` (new), ``moved`` (existing content absorbed) or ``ok``."""
+    Returns ``[(path, state)]`` with state ``separated`` or ``ok`` (it was already a real folder). The shared copy is
+    removed once every language has its own."""
     project = Path(project)
-    report = []
+    report, shared_copies = [], set()
     for code, folder in projects.language_folders(project):
         for harness in registry.all():
-            directory = folder / harness.subfolder
-            if not (directory / projects.PROJECT_FILE).is_file():
+            if discipline and harness.discipline != discipline:
                 continue
-            link, target = directory / internal_name(harness), project / SHARED / harness.subfolder
-            if _is_link(link):
-                if not _same(link, target):
-                    raise CoordinatorError(f"{link} is a link to somewhere else than {target}")
-                report.append((link, "ok"))
+            link = folder / harness.subfolder / internal_name(harness)
+            if not _is_link(link):
+                report += [(link, "ok")] if link.is_dir() else []
                 continue
-            state = "linked"
-            target.mkdir(parents=True, exist_ok=True)
-            if link.is_dir():
-                _absorb(link, target)
-                shutil.rmtree(link)
-                state = "moved"
-            elif link.exists():
-                raise CoordinatorError(f"{link} is a file, not a folder")
-            _make_link(link, target)
-            report.append((link, state))
+            target = Path(link).resolve()
+            os.unlink(link) if link.is_symlink() else os.rmdir(link)  # the link only, never what it points to
+            shutil.copytree(target, link)
+            shared_copies.add(target)
+            report.append((link, "separated"))
+    for target in shared_copies:
+        shutil.rmtree(target, ignore_errors=True)
+    shared = project / SHARED
+    if shared.is_dir() and not any(shared.iterdir()):
+        shared.rmdir()
     return report

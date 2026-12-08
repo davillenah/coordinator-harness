@@ -239,11 +239,10 @@ class LanguagesAndFormsTest(RegistryAndRouteTest):
         path = self.project / "en" / "a_folder"
         self.assertEqual((self.project / "en").resolve() / "exchange", projects.mailbox_for(self.root, path, self.tmp))
 
-    def test_forms_sit_at_the_roots_and_each_holds_one_language(self):
+    def test_there_is_one_form_per_language_at_its_root(self):
         written = forms.build(self.registry, self.project, [("en/b-harness", "fire.x", "unpublished"), ("es/b-harness", "fire.y", "unpublished")])
         names = sorted(str(p.relative_to(self.project)).replace("\\", "/") for p in written)
-        self.assertEqual(["en/a_folder/form.html", "en/multidisciplinary-form.html",
-                          "es/a_folder/formulario.html", "es/formulario-multidisciplinario.html"], names)
+        self.assertEqual(["en/multidisciplinary-form.html", "es/formulario-multidisciplinario.html"], names)
         es, en = self.page("es", "formulario-multidisciplinario.html"), self.page("en", "multidisciplinary-form.html")
         self.assertIn("Formulario multidisciplinario", es)
         self.assertNotIn("Multidisciplinary form", es)
@@ -291,38 +290,37 @@ class LanguagesAndFormsTest(RegistryAndRouteTest):
         self.assertEqual(["es", "en"], [r.language for r in results])
 
 
-class SharedFolderTest(RegistryAndRouteTest):
+class SeparateFolderTest(RegistryAndRouteTest):
+    """An earlier version linked the hidden folder of every language to ``.project``; each language owns its own now."""
+
     def setUp(self):
         super().setUp()
         self.project = projects.create(self.tmp / "00-projects", "demo", "real", ["es", "en"])
+        self.shared = self.project / ".project" / "a-harness"
+        (self.shared / "cache").mkdir(parents=True)
+        (self.shared / "cache" / "same.json").write_text("{}")
         for code in ("es", "en"):
             folder = self.project / code / "a-harness"
-            (folder / "out" / "cache").mkdir(parents=True)
-            (folder / "project.json").write_text("{}")
-            (folder / "out" / "cache" / "same.json").write_text("{}")
-        (self.project / "en" / "a-harness" / "out" / "only-en.json").write_text("{}")
+            folder.mkdir(parents=True)
+            shared._make_link(folder / "out", self.shared)
 
-    def test_hidden_folder_is_kept_once_and_linked_from_each_language(self):
-        report = shared.share(self.registry, self.project)
-        self.assertEqual(["moved", "moved"], [state for _, state in report])
-        target = self.project / ".project" / "a-harness"
-        self.assertTrue((target / "cache" / "same.json").is_file())
-        self.assertTrue((target / "only-en.json").is_file())
+    def test_each_language_gets_its_own_folder_and_the_shared_copy_goes(self):
+        report = shared.separate(self.registry, self.project)
+        self.assertEqual(["separated", "separated"], [state for _, state in report])
         for code in ("es", "en"):
             link = self.project / code / "a-harness" / "out"
-            self.assertEqual(target.resolve(), link.resolve())
-            self.assertTrue((link / "only-en.json").is_file())
+            self.assertFalse(shared._is_link(link))
+            self.assertTrue((link / "cache" / "same.json").is_file())
+        self.assertFalse((self.project / ".project").exists())
 
     def test_second_run_changes_nothing(self):
-        shared.share(self.registry, self.project)
-        self.assertEqual(["ok", "ok"], [state for _, state in shared.share(self.registry, self.project)])
+        shared.separate(self.registry, self.project)
+        self.assertEqual(["ok", "ok"], [state for _, state in shared.separate(self.registry, self.project)])
 
-    def test_differing_content_is_never_overwritten(self):
-        (self.project / "es" / "a-harness" / "out" / "x.json").write_text("1")
-        (self.project / "en" / "a-harness" / "out" / "x.json").write_text("2")
-        with self.assertRaises(CoordinatorError):
-            shared.share(self.registry, self.project)
-        self.assertEqual("2", (self.project / "en" / "a-harness" / "out" / "x.json").read_text())
+    def test_only_the_named_discipline_is_separated(self):
+        report = shared.separate(self.registry, self.project, "no-such-discipline")
+        self.assertEqual([], report)
+        self.assertTrue(shared._is_link(self.project / "es" / "a-harness" / "out"))
 
 
 if __name__ == "__main__":

@@ -1,7 +1,7 @@
 """Forms: HTML forms built from the questionnaire JSON of each discipline, one language per file.
 
-Layout of a language folder (``es/``, ``en/``): the multidisciplinary form at its root and, at the root of each discipline
-folder, the form of that discipline. The coordinator reads ``questions.json`` and ``answers.json``, never an HTML file:
+Layout of a language folder (``es/``, ``en/``): ONE form, the multidisciplinary one, at its root. No discipline draws
+or keeps a form of its own: every question of every discipline is in it from the start. The coordinator reads ``questions.json`` and ``answers.json``, never an HTML file:
 the HTML is only an input device. Accepting a form means ``form-apply``: the answers become ``answers.json`` of each
 discipline and the harness's own ``questionnaire apply`` copies them into its ``inputs/*.json``, which is all the
 harness reads to run.
@@ -18,14 +18,14 @@ QUESTIONS, ANSWERS = "questions.json", "answers.json"
 TEXT_TYPES = ("text", "note")      # answers in the words of one language: never copied to another language folder
 
 LANGUAGES = {
-    "es": {"global": "formulario-multidisciplinario.html", "discipline": "formulario.html",
-           "titles": {"global": "Formulario multidisciplinario", "discipline": "Formulario"},
+    "es": {"global": "formulario-multidisciplinario.html",
+           "titles": {"global": "Formulario multidisciplinario"},
            "ui": {"save": "Descargar answers.json", "load": "Cargar answers.json", "progress": "respondidas",
                   "gaps": "Datos que otra disciplina aún no publica (informativo)", "unit": "Unidad",
                   "why": "Por qué se pregunta", "proposed": "Propuesta", "done": "YA FUE CONTESTADO", "list": "Lista de números separados por coma"},
            "status": {"unpublished": "no publicado", "no-harness": "sin disciplina que responda", "ambiguous": "varias respuestas posibles"}},
-    "en": {"global": "multidisciplinary-form.html", "discipline": "form.html",
-           "titles": {"global": "Multidisciplinary form", "discipline": "Form"},
+    "en": {"global": "multidisciplinary-form.html",
+           "titles": {"global": "Multidisciplinary form"},
            "ui": {"save": "Download answers.json", "load": "Load answers.json", "progress": "answered",
                   "gaps": "Data another discipline does not publish yet (information)", "unit": "Unit",
                   "why": "Why it is asked", "proposed": "Proposal", "done": "ALREADY ANSWERED", "list": "Comma separated list of numbers"},
@@ -83,8 +83,7 @@ def _render(project_name, code, scope, title, sections, gaps):
 
 
 def build(registry, project, gaps=()):
-    """Write, in every language folder, the multidisciplinary form at its root and one form per discipline at the
-    root of the discipline folder. ``gaps`` are ``(label, request, status)`` rows; a label ``es/photovoltaic`` belongs to
+    """Write, in every language folder, the multidisciplinary form at its root: the only form of the project. ``gaps`` are ``(label, request, status)`` rows; a label ``es/photovoltaic`` belongs to
     the ``es`` folder. Returns the list of files written."""
     written, done = [], answered(registry, project)
     for code, folder in projects.language_folders(project):
@@ -97,11 +96,6 @@ def build(registry, project, gaps=()):
         target = folder / words["global"]
         target.write_text(_render(Path(project).name, code, "all", words["titles"]["global"], sections, mine), encoding="utf-8")
         written.append(target)
-        for section in sections:
-            single = folder / section["folder"] / words["discipline"]
-            title = f'{words["titles"]["discipline"]} {section["discipline"]}'
-            single.write_text(_render(Path(project).name, code, section["folder"], title, [section], []), encoding="utf-8")
-            written.append(single)
     if not written:
         raise CoordinatorError("no discipline of this project has a questionnaire yet")
     return written

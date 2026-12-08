@@ -39,13 +39,15 @@ def _parser():
     sync_.add_argument("project")
     pending = commands.add_parser("ask", help="open questions of every discipline of a project and who can answer them")
     pending.add_argument("project")
-    form = commands.add_parser("form", help="write, per language folder, the multidisciplinary form and the form of each discipline (HTML at their roots)")
+    form = commands.add_parser("form", help="write, per language folder, the one multidisciplinary form (HTML at its root)")
     form.add_argument("project")
     applying = commands.add_parser("form-apply", help="accept a form: write each discipline's answers.json and have its harness apply them to its input JSON")
     applying.add_argument("project")
     applying.add_argument("language", help="language of the form the answers come from (es, en)")
     applying.add_argument("answers", help="answers.json downloaded from the form")
-    commands.add_parser("share", help="keep one copy of each harness's hidden folder per project, in .project, shared by every language").add_argument("project")
+    separate = commands.add_parser("separate", help="give each language its own hidden folder instead of a link to .project")
+    separate.add_argument("project")
+    separate.add_argument("--discipline", help="only this discipline")
     ask = commands.add_parser("questions", help="match the requests of an envelope with what other harnesses can publish")
     ask.add_argument("envelope", help="envelope file that carries `requests`")
     ask.add_argument("--project", help="project directory of the answering harness; with it, answerable requests are delivered")
@@ -99,7 +101,6 @@ def _link(registry, arguments):
 
 def _sync(registry, arguments):
     folder = projects.project_dir(_root(registry), arguments.project)
-    shared.share(registry, folder)
     results = sync.sync(registry, folder)
     for r in results:
         print(f"{(r.language + ': ') if r.language else ''}{r.source} -> {r.target} [{r.profile}]: {r.state} {r.detail}")
@@ -120,8 +121,9 @@ def _ask(registry, arguments):
     return 1 if gaps else 0
 
 
-def _share(registry, arguments):
-    for path, state in shared.share(registry, projects.project_dir(_root(registry), arguments.project)):
+def _separate(registry, arguments):
+    for path, state in shared.separate(registry, projects.project_dir(_root(registry), arguments.project),
+                                       arguments.discipline):
         print(f"{state}: {path}")
     return 0
 
@@ -132,7 +134,6 @@ def _gaps(registry, folder):
 
 def _form(registry, arguments):
     folder = projects.project_dir(_root(registry), arguments.project)
-    shared.share(registry, folder)
     for path in forms.build(registry, folder, _gaps(registry, folder)):
         print(path)
     return 0
@@ -201,7 +202,7 @@ def _structure(registry, arguments):
     return 1 if gaps else 0
 
 
-HANDLERS = {"structure": _structure, "list": _list, "check": _check, "route": _route, "projects": _projects, "link": _link, "sync": _sync, "ask": _ask, "share": _share, "form": _form, "form-apply": _form_apply, "new-project": _new_project, "questions": _questions}
+HANDLERS = {"structure": _structure, "list": _list, "check": _check, "route": _route, "projects": _projects, "link": _link, "sync": _sync, "ask": _ask, "separate": _separate, "form": _form, "form-apply": _form_apply, "new-project": _new_project, "questions": _questions}
 
 
 def main(argv=None):

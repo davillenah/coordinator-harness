@@ -2,7 +2,7 @@
 from dataclasses import dataclass
 from pathlib import Path
 
-from coordinator import projects, router
+from coordinator import projects, router, shared
 from coordinator.registry import CoordinatorError
 
 
@@ -24,12 +24,13 @@ def deliver_link(registry, folder, link, runner=None):
             raise CoordinatorError(f"no harness for discipline {link[key]!r}")
     source_dir = Path(folder) / harnesses[link["from"]].subfolder
     target_dir = Path(folder) / harnesses[link["to"]].subfolder
-    if not (source_dir / projects.PROJECT_FILE).is_file():
+    if not projects.find_config(source_dir, shared.internal_name(harnesses[link["from"]])):
         raise CoordinatorError(f"{link['from']} has no project in {Path(folder).name}")
     extra = {"runner": runner} if runner else {}
     destination, names, changed = router.route(harnesses[link["from"]], harnesses[link["to"]], source_dir,
                                                link["profile"], Path(folder) / projects.EXCHANGE, **extra)
-    added = (target_dir / projects.PROJECT_FILE).is_file() and projects.add_import(target_dir, destination)
+    config = projects.find_config(target_dir, shared.internal_name(harnesses[link["to"]]))
+    added = bool(config) and projects.add_import(target_dir, destination, config)
     return destination, names, changed, added
 
 
