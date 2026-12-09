@@ -29,24 +29,28 @@
   Commands: `projects`, `new-project <id> --kind real|fictitious`.
 - Dynamic communication in a project: `link` records `{from, to, profile}` in the project's `project.json`; `sync`
   runs each link (the source's `handoff`, contract check, copy to `exchange/` only when the `revision` hash changed) and
-  lists the envelope under the target's `imports`, a project file, never harness code; `ask` reads every discipline's
-  `exchange.json`, merges the `requests` and says who can answer each one or that nobody publishes it (a gap). Gaps that
+  asks the target's harness (`import`) to list the envelope under its own `imports`; `ask` asks every discipline's harness
+  for its open `requests` (`show requests`) and says who can answer each one or that nobody publishes it (a gap). Gaps that
   need a change in a harness go to that harness's `docs/agile/PRODUCT_BACKLOG.md`, never into its code from here.
 - Languages: a project may declare `languages` (e.g. `["es", "en"]`) in its `project.json`; each language folder then holds a
   full copy (`00_inputs` or `00_Datos_de_entradas`, one folder per discipline, `exchange/`). `links` stay at the project
   root and run in every language folder. The registry's optional `folder` names a harness's folder in a project
-  (`3d_model` for the modeller), `questionnaire_dir` marks harnesses that have a questionnaire.
+  (`3d_model` for the modeller). Whether a harness has a questionnaire is what it answers to `show questions`.
 - Forms: `form <project>` writes, in each language folder, ONE form at its root, the multidisciplinary one
   (`formulario-multidisciplinario.html` / `multidisciplinary-form.html`), with every question of every discipline. Each file holds one language only (wording in `forms.LANGUAGES`),
-  is built from the discipline's `questionnaire/questions.json` and `answers.json` (never from another HTML) and works
-  offline. Accepting a form is `form-apply <project> <language> answers.json`: the answers become `answers.json` of each
-  discipline, the harness's own `questionnaire apply` validates them and writes its `inputs/*.json` (all the harness reads
-  to run), and every form is rebuilt. Synchronisation between languages: a question answered in any language folder shows
+  is built from what each harness reports with `show questions` and `show answers` (never from another HTML) and works
+  offline. Accepting a form is `form-apply <project> <language> answers.json`: each discipline's answers are handed to its
+  harness in a file of ours (`questionnaire apply --answers`), which validates and saves them and writes its inputs, and every
+  form is rebuilt. Synchronisation between languages: a question answered in any language folder shows
   in every form as answered (red watermark `YA FUE CONTESTADO` / `ALREADY ANSWERED`, input locked). Numbers, lists and choices
   are mirrored into the other language's inputs; free texts stay in the language they were written in.
   The coordinator never checks or edits engineering values itself. Harnesses without a questionnaire are skipped.
 - Hidden folders: each harness keeps its own hidden folder (`.pvharness`, `.modeler3d`) inside each discipline folder of
-  each language: project file, inputs, questionnaire data, cache and build. They are never shared or linked, because each
-  language has its own inputs. An earlier version linked them to `.project/<discipline folder>/`; `separate <project>
-  [--discipline <name>]` replaces such a link by a real folder holding a copy and removes the shared one. The coordinator
-  finds the project file of a discipline in its hidden folder (or in view, for a project laid out the old way).
+  each language: project file, inputs, questionnaire data, cache and build. They are the harness's territory: the
+  coordinator never opens, writes, links, moves or removes anything there and never names those folders. An earlier version
+  linked them to `.project/<discipline folder>/`; `separate <project> [--discipline <name>]` only lists links it finds.
+  Whether a discipline has a project is what its harness answers to `show project`.
+- The door into a harness (`calls.py`): its own command line only. Used: `handoff` (the line `written: <path>` says which
+  file it wrote), `import`, `questionnaire apply --answers`, `show project|questions|answers|requests`. Guarded by
+  `tests/test_ownership.py` (an audit hook sees every write the coordinator makes; none may land inside a discipline folder;
+  no module names a harness-internal file). Still read as text, by decision: each harness's `contract_file` and profile files (CHG-014).

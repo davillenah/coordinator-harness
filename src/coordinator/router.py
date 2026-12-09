@@ -2,24 +2,23 @@
 import json
 import shutil
 import subprocess
-import sys
 from pathlib import Path
 
-from coordinator import envelope as contract
+from coordinator import calls, envelope as contract
 from coordinator.registry import CoordinatorError
 
 
-def run_handoff(source, project, profile, runner=subprocess.run):
+def run_handoff(source, project, profile, runner=subprocess.run, allow_synthetic=False):
     """Run ``handoff`` in the source harness (its own process, its own rules) and return the file it wrote."""
     if profile not in source.profiles():
         raise CoordinatorError(f"{source.id} has no profile {profile!r}; available: {', '.join(source.profiles()) or 'none'}")
-    command = [sys.executable, source.entry, "handoff", str(Path(project).resolve()), "--profile", profile]
-    done = runner(command, cwd=source.directory, capture_output=True, text=True)
+    arguments = ["handoff", Path(project).resolve(), "--profile", profile] + (["--allow-synthetic"] if allow_synthetic else [])
+    done = calls.run(source, arguments, runner)
     if done.returncode != 0:
         raise CoordinatorError(f"{source.id} handoff failed: {(done.stderr or done.stdout).strip()}")
-    produced = Path(project).resolve() / source.handoff_dir / f"{profile}.json"
-    if not produced.is_file():
-        raise CoordinatorError(f"{source.id} did not write {produced}")
+    produced = calls.written_file(done)
+    if produced is None or not produced.is_file():
+        raise CoordinatorError(f"{source.id} did not say which file it wrote (a line `written: <path>`)")
     return produced
 
 
@@ -35,6 +34,6 @@ def deliver(source, target, produced, mailbox):
     return destination, [o["name"] for o in data["outputs"]], True
 
 
-def route(source, target, project, profile, mailbox, runner=subprocess.run):
-    produced = run_handoff(source, project, profile, runner)
+def route(source, target, project, profile, mailbox, runner=subprocess.run, allow_synthetic=False):
+    produced = run_handoff(source, project, profile, runner, allow_synthetic)
     return deliver(source, target, produced, mailbox)

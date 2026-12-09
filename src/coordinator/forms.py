@@ -1,20 +1,19 @@
 """Forms: HTML forms built from the questionnaire JSON of each discipline, one language per file.
 
 Layout of a language folder (``es/``, ``en/``): ONE form, the multidisciplinary one, at its root. No discipline draws
-or keeps a form of its own: every question of every discipline is in it from the start. The coordinator reads ``questions.json`` and ``answers.json``, never an HTML file:
-the HTML is only an input device. Accepting a form means ``form-apply``: the answers become ``answers.json`` of each
-discipline and the harness's own ``questionnaire apply`` copies them into its ``inputs/*.json``, which is all the
-harness reads to run.
+or keeps a form of its own: every question of every discipline is in it from the start. The coordinator asks each harness for its questions and saved answers, never reads an HTML file:
+the HTML is only an input device. Accepting a form means ``form-apply``: the answers are handed to each
+discipline's harness, whose own ``questionnaire apply`` saves them and copies them into its inputs. The coordinator
+never writes inside a harness.
 """
 import json
 import subprocess
-import sys
+import tempfile
 from pathlib import Path
 
-from coordinator import projects
+from coordinator import calls, projects
 from coordinator.registry import CoordinatorError
 
-QUESTIONS, ANSWERS = "questions.json", "answers.json"
 TEXT_TYPES = ("text", "note")      # answers in the words of one language: never copied to another language folder
 
 LANGUAGES = {
@@ -41,14 +40,23 @@ def _write(path, data):
     Path(path).write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
-def _section(harness, directory, done):
-    folder = directory / harness.questionnaire_dir
-    saved = folder / ANSWERS
-    return {"discipline": harness.discipline, "folder": harness.subfolder, "questions": _read(folder / QUESTIONS),
-            "answers": _read(saved) if saved.is_file() else {}, "done": done.get(harness.subfolder, {})}
+def _asked(harness, directory, runner):
+    """``(questions, saved answers)`` of a discipline as its harness reports them, or None when it asks nothing."""
+    if not Path(directory).is_dir():
+        return None
+    questions = calls.show(harness, Path(directory).resolve(), "questions", runner)
+    if questions is None:
+        return None
+    return questions, calls.show(harness, Path(directory).resolve(), "answers", runner)
 
 
-def answered(registry, project):
+def _section(harness, asked, done):
+    questions, answers = asked
+    return {"discipline": harness.discipline, "folder": harness.subfolder, "questions": questions,
+            "answers": answers, "done": done.get(harness.subfolder, {})}
+
+
+def answered(registry, project, runner=None):
     """``{discipline folder: {question id: {"value": answer or None}}}`` over every language folder.
 
     A question counts as answered when any language folder has it applied or holds an answer for it. The value is shown
@@ -56,11 +64,10 @@ def answered(registry, project):
     found = {}
     for code, folder in projects.language_folders(project):
         for harness in registry.all():
-            directory = folder / harness.subfolder / harness.questionnaire_dir if harness.questionnaire_dir else None
-            if not directory or not (directory / QUESTIONS).is_file():
+            asked = _asked(harness, folder / harness.subfolder, runner)
+            if not asked:
                 continue
-            questions = {q["id"]: q for q in _read(directory / QUESTIONS)}
-            saved = _read(directory / ANSWERS) if (directory / ANSWERS).is_file() else {}
+            questions, saved = {q["id"]: q for q in asked[0]}, asked[1]
             for identifier, question in questions.items():
                 if question.get("status") == "applied" or identifier in saved:
                     value = saved.get(identifier) if question.get("type") not in TEXT_TYPES else None
@@ -68,9 +75,9 @@ def answered(registry, project):
     return found
 
 
-def _own_language_sections(registry, language_folder, done):
-    return [_section(h, language_folder / h.subfolder, done) for h in registry.all()
-            if h.questionnaire_dir and (language_folder / h.subfolder / h.questionnaire_dir / QUESTIONS).is_file()]
+def _own_language_sections(registry, language_folder, done, runner=None):
+    asked = [(h, _asked(h, language_folder / h.subfolder, runner)) for h in registry.all()]
+    return [_section(h, a, done) for h, a in asked if a]
 
 
 def _render(project_name, code, scope, title, sections, gaps):
@@ -82,14 +89,14 @@ def _render(project_name, code, scope, title, sections, gaps):
             .replace("__DATA__", json.dumps(data, ensure_ascii=False).replace("</", "<\\/")))
 
 
-def build(registry, project, gaps=()):
+def build(registry, project, gaps=(), runner=None):
     """Write, in every language folder, the multidisciplinary form at its root: the only form of the project. ``gaps`` are ``(label, request, status)`` rows; a label ``es/photovoltaic`` belongs to
     the ``es`` folder. Returns the list of files written."""
-    written, done = [], answered(registry, project)
+    written, done = [], answered(registry, project, runner)
     for code, folder in projects.language_folders(project):
         if code not in LANGUAGES:
             raise CoordinatorError(f"no wording for language {code!r}; available: {', '.join(LANGUAGES)}")
-        words, sections = LANGUAGES[code], _own_language_sections(registry, folder, done)
+        words, sections = LANGUAGES[code], _own_language_sections(registry, folder, done, runner)
         mine = [(label.split("/", 1)[-1], r, s) for label, r, s in gaps if label.split("/", 1)[0] == code]
         if not sections:
             continue
@@ -106,8 +113,16 @@ def _neutral(section_questions):
     return {q["id"] for q in section_questions if q.get("type") not in TEXT_TYPES}
 
 
+def _give_answers(harness, directory, answers, runner):
+    """Hand the answers to the harness in a file of ours, outside the project; the harness saves and applies them itself."""
+    with tempfile.TemporaryDirectory() as scratch:
+        file = Path(scratch) / "answers.json"
+        _write(file, answers)
+        return calls.apply_answers(harness, directory.resolve(), file, runner)
+
+
 def apply_answers(registry, project, language, answers_file, runner=subprocess.run):
-    """Accept a form: write each discipline's ``answers.json`` and let the harness check and apply it.
+    """Accept a form: give each discipline's answers to its harness, which checks, saves and applies them.
 
     The language folder of the form receives every answer. The other language folders receive only the answers that do not
     depend on a language (numbers, lists, choices); texts stay in their own language. Returns
@@ -121,17 +136,16 @@ def apply_answers(registry, project, language, answers_file, runner=subprocess.r
         for harness in registry.all():
             mine = given.get(harness.subfolder)
             directory = folder / harness.subfolder
-            if not mine or not harness.questionnaire_dir or not (directory / harness.questionnaire_dir / QUESTIONS).is_file():
+            asked = _asked(harness, directory, runner) if mine else None
+            if not asked:
                 continue
             if code != language:
-                keep = _neutral(_read(directory / harness.questionnaire_dir / QUESTIONS))
+                keep = _neutral(asked[0])
                 mine = {k: v for k, v in mine.items() if k in keep}
                 if not mine:
                     continue
-            _write(directory / harness.questionnaire_dir / ANSWERS, mine)
-            done = runner([sys.executable, harness.entry, "questionnaire", str(directory.resolve()), "apply"],
-                          cwd=harness.directory, capture_output=True, text=True)
-            report.append((code, harness.subfolder, done.returncode == 0, (done.stdout or done.stderr).strip()))
+            ok, message = _give_answers(harness, directory, mine, runner)
+            report.append((code, harness.subfolder, ok, message))
     if not report:
         raise CoordinatorError("the answers file names no discipline of this project")
     return report

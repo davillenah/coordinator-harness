@@ -5,11 +5,9 @@
     "pv-harness": {
       "discipline": "photovoltaic",
       "folder": "photovoltaic",
-      "questionnaire_dir": ".pvharness/questionnaire",
       "path": "pv-harness",
       "entry": "harness.py",
       "contract_file": "src/pvharness/contracts/envelope.py",
-      "handoff_dir": ".pvharness/build/handoff",
       "profiles_dir": "handoffs"
     },
     "modeler3d-harness": {
@@ -18,7 +16,104 @@
       "path": "modeler3d-harness",
       "entry": "harness.py",
       "contract_file": "src/modeler3d/contracts/envelope.py",
-      "handoff_dir": ".modeler3d/build/handoff",
+      "profiles_dir": "handoffs"
+    },
+    "291-csa-module": {
+      "discipline": "civil-structural",
+      "path": "291-csa-module",
+      "entry": "harness.py",
+      "contract_file": "src/civilstructuralharness/contracts/envelope.py",
+      "profiles_dir": "handoffs"
+    },
+    "291-dwg-module": {
+      "discipline": "drawing",
+      "path": "291-dwg-module",
+      "entry": "harness.py",
+      "contract_file": "src/drawingharness/contracts/envelope.py",
+      "profiles_dir": "handoffs"
+    },
+    "291-elp-module": {
+      "discipline": "earthing-lightning",
+      "path": "291-elp-module",
+      "entry": "harness.py",
+      "contract_file": "src/earthinglightningharness/contracts/envelope.py",
+      "profiles_dir": "handoffs"
+    },
+    "291-elv-module": {
+      "discipline": "telecommunications",
+      "path": "291-elv-module",
+      "entry": "harness.py",
+      "contract_file": "src/telecommunicationsharness/contracts/envelope.py",
+      "profiles_dir": "handoffs"
+    },
+    "291-fp-module": {
+      "discipline": "fire-protection",
+      "path": "291-fp-module",
+      "entry": "harness.py",
+      "contract_file": "src/fireprotectionharness/contracts/envelope.py",
+      "profiles_dir": "handoffs"
+    },
+    "291-hvac-module": {
+      "discipline": "hvac",
+      "path": "291-hvac-module",
+      "entry": "harness.py",
+      "contract_file": "src/hvacharness/contracts/envelope.py",
+      "profiles_dir": "handoffs"
+    },
+    "291-ics-module": {
+      "discipline": "instrumentation-control",
+      "path": "291-ics-module",
+      "entry": "harness.py",
+      "contract_file": "src/instrumentationcontrolharness/contracts/envelope.py",
+      "profiles_dir": "handoffs"
+    },
+    "291-ltg-module": {
+      "discipline": "lighting",
+      "path": "291-ltg-module",
+      "entry": "harness.py",
+      "contract_file": "src/lightingharness/contracts/envelope.py",
+      "profiles_dir": "handoffs"
+    },
+    "291-lv-module": {
+      "discipline": "low-voltage",
+      "path": "291-lv-module",
+      "entry": "harness.py",
+      "contract_file": "src/lvharness/contracts/envelope.py",
+      "profiles_dir": "handoffs"
+    },
+    "291-mec-module": {
+      "discipline": "mechanical",
+      "path": "291-mec-module",
+      "entry": "harness.py",
+      "contract_file": "src/mechanicalharness/contracts/envelope.py",
+      "profiles_dir": "handoffs"
+    },
+    "291-mv-module": {
+      "discipline": "medium-voltage",
+      "path": "291-mv-module",
+      "entry": "harness.py",
+      "contract_file": "src/mvharness/contracts/envelope.py",
+      "profiles_dir": "handoffs"
+    },
+    "291-plb-module": {
+      "discipline": "piping-plumbing",
+      "path": "291-plb-module",
+      "entry": "harness.py",
+      "contract_file": "src/pipingplumbingharness/contracts/envelope.py",
+      "profiles_dir": "handoffs"
+    },
+    "291-pm-module": {
+      "discipline": "project-management",
+      "path": "291-pm-module",
+      "entry": "harness.py",
+      "contract_file": "src/projectmanagementharness/contracts/envelope.py",
+      "profiles_dir": "handoffs"
+    },
+    "291-scm-module": {
+      "discipline": "procurement",
+      "path": "291-scm-module",
+      "entry": "harness.py",
+      "contract_file": "src/procurementharness/contracts/envelope.py",
       "profiles_dir": "handoffs"
     }
   }

@@ -41,11 +41,11 @@ def _parser():
     pending.add_argument("project")
     form = commands.add_parser("form", help="write, per language folder, the one multidisciplinary form (HTML at its root)")
     form.add_argument("project")
-    applying = commands.add_parser("form-apply", help="accept a form: write each discipline's answers.json and have its harness apply them to its input JSON")
+    applying = commands.add_parser("form-apply", help="accept a form: give each discipline's answers to its harness, which saves and applies them to its input JSON")
     applying.add_argument("project")
     applying.add_argument("language", help="language of the form the answers come from (es, en)")
     applying.add_argument("answers", help="answers.json downloaded from the form")
-    separate = commands.add_parser("separate", help="give each language its own hidden folder instead of a link to .project")
+    separate = commands.add_parser("separate", help="list the links found inside discipline folders (nothing is changed)")
     separate.add_argument("project")
     separate.add_argument("--discipline", help="only this discipline")
     ask = commands.add_parser("questions", help="match the requests of an envelope with what other harnesses can publish")
@@ -124,7 +124,7 @@ def _ask(registry, arguments):
 def _separate(registry, arguments):
     for path, state in shared.separate(registry, projects.project_dir(_root(registry), arguments.project),
                                        arguments.discipline):
-        print(f"{state}: {path}")
+        print(f"{state}: {path} (left as it is: the coordinator does not change harness folders)")
     return 0
 
 

@@ -18,10 +18,8 @@ class Harness:
     directory: Path
     entry: str
     contract_file: str
-    handoff_dir: str
     profiles_dir: str
     folder: str = ""
-    questionnaire_dir: str = ""
 
     @property
     def subfolder(self):
@@ -61,7 +59,7 @@ class Registry:
         data = json.loads(file.read_text(encoding="utf-8"))
         root = Path(workspace) if workspace else (file.parent / data.get("workspace", "..")).resolve()
         harnesses = [Harness(name, spec["discipline"], root / spec["path"], spec["entry"], spec["contract_file"],
-                             spec["handoff_dir"], spec["profiles_dir"], spec.get("folder", ""), spec.get("questionnaire_dir", "")) for name, spec in data["harnesses"].items()]
+                             spec["profiles_dir"], spec.get("folder", "")) for name, spec in data["harnesses"].items()]
         projects = (file.parent / data["projects"]).resolve() if data.get("projects") else None
         return cls(harnesses, projects)
 

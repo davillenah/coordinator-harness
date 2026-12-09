@@ -3,7 +3,7 @@ import json
 from dataclasses import dataclass
 from pathlib import Path
 
-from coordinator import envelope as contract
+from coordinator import calls, envelope as contract
 from coordinator.registry import CoordinatorError
 
 
@@ -45,9 +45,8 @@ def resolve_all(file, registry):
     return asking, project, [resolve(r, registry, asking) for r in requests]
 
 
-def requests_of_exchange(file):
-    """Every distinct request found in an exchange file (``modules`` list of envelopes) or in a single envelope."""
-    data = json.loads(Path(file).read_text(encoding="utf-8"))
+def distinct_requests(data):
+    """Every distinct request of an exchange (``modules`` list of envelopes) or of a single envelope, as ``(discipline, [requests])``."""
     envelopes = data["modules"] if isinstance(data.get("modules"), list) else [data]
     seen, found = set(), []
     for item in envelopes:
@@ -59,15 +58,20 @@ def requests_of_exchange(file):
     return data.get("discipline", ""), found
 
 
-def ask_project(project, registry):
-    """Resolve the open requests of every discipline of a project, in each language. Returns ``[(label, Answer)]``."""
+def ask_project(project, registry, runner=None):
+    """Resolve the open requests of every discipline of a project, in each language. Returns ``[(label, Answer)]``.
+
+    Each harness reports its own open requests; the coordinator never opens a file inside a harness."""
     from coordinator import projects
     rows = []
     for code, folder in projects.language_folders(project):
         for harness in registry.all():
-            exchange = Path(folder) / harness.subfolder / Path(harness.handoff_dir).parent / "exchange.json"
-            if exchange.is_file():
-                asking, requests = requests_of_exchange(exchange)
+            directory = Path(folder) / harness.subfolder
+            if not directory.is_dir():
+                continue
+            reported = calls.show(harness, directory.resolve(), "requests", runner)
+            if reported:
+                asking, requests = reported.get("discipline", ""), list(reported.get("requests") or [])
                 label = f"{code}/{asking or harness.discipline}" if code else asking or harness.discipline
                 rows += [(label, resolve(r, registry, asking or harness.discipline)) for r in requests]
     return rows

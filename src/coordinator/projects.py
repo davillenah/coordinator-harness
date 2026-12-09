@@ -2,6 +2,7 @@
 import json
 from pathlib import Path
 
+from coordinator import calls
 from coordinator.registry import CoordinatorError
 
 PROJECT_FILE = "project.json"
@@ -16,12 +17,12 @@ def project_dir(root, project_id):
     return folder
 
 
-def disciplines_of(folder, registry):
-    """``{discipline: path}`` for each discipline sub-folder that holds a harness project file."""
+def disciplines_of(folder, registry, runner=None):
+    """``{discipline: path}`` for each discipline sub-folder whose harness says it has a project there."""
     found = {}
     for harness in registry.all():
         candidate = Path(folder) / harness.subfolder
-        if (candidate / PROJECT_FILE).is_file():
+        if calls.has_project(harness, candidate.resolve(), runner):
             found[harness.discipline] = candidate
     return found
 
@@ -33,16 +34,22 @@ def language_folders(folder):
     return [(code, Path(folder) / code) for code in languages] or [("", Path(folder))]
 
 
-def listing(root, registry):
+def listing(root, registry, runner=None):
     """One row per project: ``(id, kind, [disciplines])``; with languages, disciplines read ``es/photovoltaic``."""
     rows = []
     for folder in sorted(p for p in Path(root).glob("*") if p.is_dir()):
         meta = folder / PROJECT_FILE
         kind = json.loads(meta.read_text(encoding="utf-8")).get("kind", "?") if meta.is_file() else "?"
         found = [f"{code}/{name}" if code else name
-                 for code, path in language_folders(folder) for name in sorted(disciplines_of(path, registry))]
+                 for code, path in language_folders(folder) for name in sorted(disciplines_of(path, registry, runner))]
         rows.append((folder.name, kind, found))
     return rows
+
+
+def is_fictitious(folder):
+    """True when the project declares ``kind: fictitious``: only then may invented data travel between disciplines."""
+    meta = Path(folder) / PROJECT_FILE
+    return meta.is_file() and json.loads(meta.read_text(encoding="utf-8")).get("kind") == "fictitious"
 
 
 def create(root, project_id, kind, languages=()):
@@ -94,27 +101,3 @@ def add_link(folder, source, target, profile):
         data["links"].append(link)
         _write(meta, data)
     return link
-
-
-def find_config(directory, internal):
-    """The project file of a discipline: in its hidden folder, or in view for a project laid out the old way."""
-    for candidate in (Path(directory) / internal / PROJECT_FILE, Path(directory) / PROJECT_FILE):
-        if candidate.is_file():
-            return candidate
-    return None
-
-
-def add_import(target_project, envelope_file, config=None):
-    """List the envelope under ``imports`` of the target's project.json (project data, never harness code).
-
-    Returns True when the file was added, False when it was already listed.
-    """
-    meta = Path(config) if config else Path(target_project) / PROJECT_FILE
-    data = _read(meta)
-    relative = Path(envelope_file).resolve().relative_to(Path(target_project).resolve().parent).as_posix()
-    entry = f"../{relative}"
-    if entry in data.setdefault("imports", []):
-        return False
-    data["imports"].append(entry)
-    _write(meta, data)
-    return True

@@ -1,4 +1,7 @@
 import json
+import os
+import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -6,6 +9,7 @@ from types import SimpleNamespace
 
 from coordinator import envelope, forms, projects, shared, questions, router, structure, sync
 from coordinator.registry import CoordinatorError, Registry
+from tests.fakes import FakeHarnessRunner
 
 
 def make_envelope(**changes):
@@ -43,7 +47,7 @@ class RegistryAndRouteTest(unittest.TestCase):
             (self.tmp / name / "handoffs").mkdir()
         (self.tmp / "a-harness" / "handoffs" / "b.json").write_text("{}")
         spec = {n: {"discipline": n, "path": n, "entry": "harness.py", "contract_file": "contracts/envelope.py",
-                    "handoff_dir": "out", "profiles_dir": "handoffs"} for n in ("a-harness", "b-harness")}
+                    "profiles_dir": "handoffs"} for n in ("a-harness", "b-harness")}
         registry_file = self.tmp / "harnesses.json"
         registry_file.write_text(json.dumps({"harnesses": spec}))
         self.registry = Registry.load(registry_file, self.tmp)
@@ -63,13 +67,29 @@ class RegistryAndRouteTest(unittest.TestCase):
         def runner(command, cwd, capture_output, text):
             (project / "out").mkdir(parents=True)
             (project / "out" / "b.json").write_text(json.dumps(make_envelope()))
-            return SimpleNamespace(returncode=0, stdout="", stderr="")
+            return SimpleNamespace(returncode=0, stdout=f"written: {project / 'out' / 'b.json'}", stderr="")
 
         source, target = self.registry.get("a-harness"), self.registry.get("b-harness")
         destination, names, changed = router.route(source, target, project, "b", self.tmp / "mailbox", runner)
         self.assertEqual(["array.tilt"], names)
         self.assertTrue(destination.is_file())
         self.assertEqual("a-harness-to-b-harness", destination.parent.name)
+
+    def test_fictitious_projects_may_carry_invented_data(self):
+        seen = []
+        project = self.tmp / "project"
+
+        def runner(command, cwd, capture_output, text):
+            seen.append(command)
+            (project / "out").mkdir(parents=True, exist_ok=True)
+            (project / "out" / "b.json").write_text(json.dumps(make_envelope()))
+            return SimpleNamespace(returncode=0, stdout=f"written: {project / 'out' / 'b.json'}", stderr="")
+
+        source, target = self.registry.get("a-harness"), self.registry.get("b-harness")
+        router.route(source, target, project, "b", self.tmp / "m1", runner)
+        router.route(source, target, project, "b", self.tmp / "m2", runner, allow_synthetic=True)
+        self.assertNotIn("--allow-synthetic", seen[0])
+        self.assertIn("--allow-synthetic", seen[1])
 
     def test_failed_source_is_reported(self):
         source, target = self.registry.get("a-harness"), self.registry.get("b-harness")
@@ -132,7 +152,7 @@ class ProjectsTest(RegistryAndRouteTest):
         projects.create(root, "demo", "fictitious")
         (root / "demo" / "a-harness").mkdir()
         (root / "demo" / "a-harness" / "project.json").write_text("{}")
-        self.assertEqual([("demo", "fictitious", ["a-harness"])], projects.listing(root, self.registry))
+        self.assertEqual([("demo", "fictitious", ["a-harness"])], projects.listing(root, self.registry, FakeHarnessRunner()))
         with self.assertRaises(CoordinatorError):
             projects.create(root, "demo", "real")
         with self.assertRaises(CoordinatorError):
@@ -156,12 +176,12 @@ class SyncTest(RegistryAndRouteTest):
             (self.folder / name / "project.json").write_text(json.dumps({"id": "demo"}))
         self.envelope = make_envelope()
 
-        def runner(command, cwd, capture_output, text):
+        def handoff(command, rest):
             out = self.folder / "a-harness" / "out"
             out.mkdir(exist_ok=True)
             (out / "b.json").write_text(json.dumps(self.envelope))
-            return SimpleNamespace(returncode=0, stdout="", stderr="")
-        self.runner = runner
+            return SimpleNamespace(returncode=0, stdout=f"written: {out / 'b.json'}", stderr="")
+        self.runner = FakeHarnessRunner(handoff=handoff)
 
     def test_sync_delivers_links_imports_then_reports_unchanged(self):
         projects.add_link(self.folder, "a-harness", "b-harness", "b")
@@ -193,7 +213,7 @@ class AskProjectTest(QuestionsTest):
         request = {"name": "fire.access_width", "from_discipline": "b-harness", "reason": "x"}
         file = self.tmp / "exchange.json"
         file.write_text(json.dumps({"discipline": "a-harness", "modules": [{"requests": [request]}, {"requests": [request]}, {}]}))
-        discipline, found = questions.requests_of_exchange(file)
+        discipline, found = questions.distinct_requests(json.loads(file.read_text()))
         self.assertEqual(("a-harness", [request]), (discipline, found))
 
     def test_project_questions_are_resolved(self):
@@ -203,7 +223,7 @@ class AskProjectTest(QuestionsTest):
         build.mkdir()
         (build.parent / "exchange.json").write_text(json.dumps({"discipline": "a-harness", "modules": [
             {"requests": [{"name": "fire.access_width", "from_discipline": "b-harness", "reason": "x"}]}]}))
-        rows = questions.ask_project(folder, self.registry)
+        rows = questions.ask_project(folder, self.registry, FakeHarnessRunner())
         self.assertEqual([("a-harness", "answerable")], [(who, a.status) for who, a in rows])
 
 
@@ -214,7 +234,6 @@ class LanguagesAndFormsTest(RegistryAndRouteTest):
     def setUp(self):
         super().setUp()
         spec = json.loads((self.tmp / "harnesses.json").read_text())
-        spec["harnesses"]["a-harness"]["questionnaire_dir"] = "questionnaire"
         spec["harnesses"]["a-harness"]["folder"] = "a_folder"
         (self.tmp / "harnesses.json").write_text(json.dumps(spec))
         self.registry = Registry.load(self.tmp / "harnesses.json", self.tmp)
@@ -226,21 +245,26 @@ class LanguagesAndFormsTest(RegistryAndRouteTest):
             (folder / "project.json").write_text("{}")
             questions = [dict(self.NUMBER, label=label), dict(self.TEXT, label=label)]
             (folder / "questionnaire" / "questions.json").write_text(json.dumps(questions))
-        self.calls = []
-        self.runner = lambda command, **k: self.calls.append(command) or SimpleNamespace(returncode=0, stdout="applied", stderr="")
+        self.runner = FakeHarnessRunner()
 
     def page(self, *parts):
         return self.project.joinpath(*parts).read_text(encoding="utf-8")
 
+    def test_a_discipline_with_a_hidden_project_file_is_listed(self):
+        folder = self.project / "es" / "a_folder"
+        (folder / "out").mkdir()
+        (folder / "project.json").rename(folder / "out" / "project.json")
+        self.assertIn("es/a-harness", projects.listing(self.root, self.registry, self.runner)[0][2])
+
     def test_listing_shows_each_language(self):
-        self.assertEqual([("demo", "real", ["es/a-harness", "en/a-harness"])], projects.listing(self.root, self.registry))
+        self.assertEqual([("demo", "real", ["es/a-harness", "en/a-harness"])], projects.listing(self.root, self.registry, self.runner))
 
     def test_exchange_is_per_language_folder(self):
         path = self.project / "en" / "a_folder"
         self.assertEqual((self.project / "en").resolve() / "exchange", projects.mailbox_for(self.root, path, self.tmp))
 
     def test_there_is_one_form_per_language_at_its_root(self):
-        written = forms.build(self.registry, self.project, [("en/b-harness", "fire.x", "unpublished"), ("es/b-harness", "fire.y", "unpublished")])
+        written = forms.build(self.registry, self.project, [("en/b-harness", "fire.x", "unpublished"), ("es/b-harness", "fire.y", "unpublished")], self.runner)
         names = sorted(str(p.relative_to(self.project)).replace("\\", "/") for p in written)
         self.assertEqual(["en/multidisciplinary-form.html", "es/formulario-multidisciplinario.html"], names)
         es, en = self.page("es", "formulario-multidisciplinario.html"), self.page("en", "multidisciplinary-form.html")
@@ -258,7 +282,7 @@ class LanguagesAndFormsTest(RegistryAndRouteTest):
         file.write_text(json.dumps({"a_folder": {"q1": 5, "q2": "free text"}}))
         report = forms.apply_answers(self.registry, self.project, "en", file, self.runner)
         self.assertEqual([("es", "a_folder"), ("en", "a_folder")], sorted([(c, n) for c, n, ok, m in report], reverse=True))
-        forms.build(self.registry, self.project)
+        forms.build(self.registry, self.project, runner=self.runner)
         done = json.loads(self.page("es", "formulario-multidisciplinario.html").split("const D = ")[1].split(";" + chr(10) + "const lang")[0])
         marks = done["sections"][0]["done"]
         self.assertEqual({"value": 5}, marks["q1"])
@@ -290,8 +314,19 @@ class LanguagesAndFormsTest(RegistryAndRouteTest):
         self.assertEqual(["es", "en"], [r.language for r in results])
 
 
-class SeparateFolderTest(RegistryAndRouteTest):
-    """An earlier version linked the hidden folder of every language to ``.project``; each language owns its own now."""
+def make_link(link, target):
+    """A symlink, or a Windows junction, as an earlier version of the coordinator left them."""
+    link, target = Path(link), Path(target).resolve()
+    if sys.platform == "win32":
+        done = subprocess.run(["cmd", "/c", "mklink", "/J", str(link), str(target)], capture_output=True)
+        if done.returncode != 0:
+            raise unittest.SkipTest("cannot create a junction here")
+    else:
+        os.symlink(target, link, target_is_directory=True)
+
+
+class LinksAreReportedNotChangedTest(RegistryAndRouteTest):
+    """An earlier version linked the hidden folder of every language to ``.project``; the coordinator only reports them now."""
 
     def setUp(self):
         super().setUp()
@@ -302,25 +337,26 @@ class SeparateFolderTest(RegistryAndRouteTest):
         for code in ("es", "en"):
             folder = self.project / code / "a-harness"
             folder.mkdir(parents=True)
-            shared._make_link(folder / "out", self.shared)
+            make_link(folder / "out", self.shared)
 
-    def test_each_language_gets_its_own_folder_and_the_shared_copy_goes(self):
+    def snapshot(self):
+        return sorted((str(p.relative_to(self.project)), p.is_dir()) for p in self.project.rglob("*"))
+
+    def test_every_link_is_listed_and_nothing_is_changed(self):
+        before = self.snapshot()
         report = shared.separate(self.registry, self.project)
-        self.assertEqual(["separated", "separated"], [state for _, state in report])
-        for code in ("es", "en"):
-            link = self.project / code / "a-harness" / "out"
-            self.assertFalse(shared._is_link(link))
-            self.assertTrue((link / "cache" / "same.json").is_file())
-        self.assertFalse((self.project / ".project").exists())
-
-    def test_second_run_changes_nothing(self):
-        shared.separate(self.registry, self.project)
-        self.assertEqual(["ok", "ok"], [state for _, state in shared.separate(self.registry, self.project)])
-
-    def test_only_the_named_discipline_is_separated(self):
-        report = shared.separate(self.registry, self.project, "no-such-discipline")
-        self.assertEqual([], report)
+        self.assertEqual([("link", "es"), ("link", "en")], sorted([(s, p.parts[-3]) for p, s in report], reverse=True))
+        self.assertEqual(before, self.snapshot())
         self.assertTrue(shared._is_link(self.project / "es" / "a-harness" / "out"))
+        self.assertTrue((self.shared / "cache" / "same.json").is_file())
+
+    def test_only_the_named_discipline_is_listed(self):
+        self.assertEqual([], shared.separate(self.registry, self.project, "no-such-discipline"))
+
+    def test_a_project_without_links_reports_nothing(self):
+        for code in ("es", "en"):
+            os.rmdir(self.project / code / "a-harness" / "out")
+        self.assertEqual([], shared.separate(self.registry, self.project))
 
 
 if __name__ == "__main__":

@@ -13,14 +13,14 @@ python harness.py link <project> <source-discipline> <target-discipline> --profi
 python harness.py sync <project>            # run each link; deliver and add imports only when the data changed
 python harness.py ask <project>             # open questions of every discipline and who can answer them
 python harness.py form <project>             # the one multidisciplinary form per language, at the language root
-python harness.py form-apply <project> <language> answers.json   # accept: write answers.json + harness inputs, resync all forms
-python harness.py separate <project> [--discipline <name>]   # undo an old link of a hidden folder to .project: each language gets its own
+python harness.py form-apply <project> <language> answers.json   # accept: hand each harness its answers, resync all forms
+python harness.py separate <project> [--discipline <name>]   # list links found inside discipline folders (changes nothing)
 python harness.py route pv-harness modeler3d-harness <pv-project-dir> --profile cad-bim
 python harness.py questions <envelope-with-requests.json> [--project <answering-project-dir>]
 ```
 `route` runs the source harness's own `handoff` command, validates the envelope against the contract
 (`revision` hash, names, units, major version) and leaves it in `mailbox/<source>-to-<target>/`. The target then lists
-that file under `imports` in its `project.json`; the coordinator never edits a harness's files.
+that file under `imports` (`import` command of the target harness); the coordinator never edits a harness's files.
 
 Adding a harness: add one entry to `harnesses.json`. Tests: `PYTHONPATH=src python -m unittest discover -s tests -t .`
 See `docs/architecture.md`.
