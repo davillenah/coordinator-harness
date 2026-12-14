@@ -67,8 +67,11 @@ class Guard:
 class FakeHarnessRunner:
     """The command line of a harness, as far as the coordinator uses it. ``handoff`` is supplied by each test."""
 
-    def __init__(self, handoff=None, has_import=True, has_answers=True, written="written: {file}"):
+    COMMANDS = ("handoff", "import", "questionnaire", "show", "layout", "run", "issue")
+
+    def __init__(self, handoff=None, has_import=True, has_answers=True, written="written: {file}", job=True):
         self.handoff, self.has_import, self.has_answers, self.written = handoff, has_import, has_answers, written
+        self.job = job  # False: a harness of an earlier version, without layout, --job or issue
         self.calls = []
 
     def __call__(self, command, cwd=None, capture_output=None, text=None, **kwargs):
@@ -87,6 +90,13 @@ class FakeHarnessRunner:
 
     def _run(self, command):
         name, rest = command[2], command[3:]
+        if name == "--help":
+            offered = [c for c in self.COMMANDS if self.job or c not in ("layout", "issue")]
+            return self._ok(f"usage: harness {{{','.join(offered)}}} ...")
+        if rest == ["--help"]:
+            return self._ok("usage: [--lang LANG] [--offline]" + (" [--job JOB]" if self.job else ""))
+        if name in ("layout", "run", "issue") and self.job:
+            return self._job(name, rest)
         if name == "handoff":
             return self.handoff(command, rest) if self.handoff else self._fail("no handoff")
         if name == "import":
@@ -111,6 +121,21 @@ class FakeHarnessRunner:
         if name == "show":
             return self._show(Path(rest[0]), rest[1])
         return self._fail(f"unknown command {name}")
+
+    def _job(self, name, rest):
+        """What a delivery harness does in the job folder: its own folders, its editable document, its revision."""
+        job = Path(rest[0] if name == "layout" else rest[rest.index("--job") + 1])
+        if not job.is_dir() and name != "layout":
+            return self._fail(f"error: {job}: the job folder does not exist")
+        if name == "layout":
+            (job / "02_Editables").mkdir(parents=True, exist_ok=True)
+            return self._ok(f"created folders in {job}")
+        if name == "run":
+            (job / "02_Editables" / f"{Path(rest[0]).name}.md").write_text("memo", encoding="utf-8")
+            return self._ok(f"published: {job / '02_Editables'}")
+        folder = job / "03_Entregables" / f"Rev_{rest[rest.index('--rev') + 1]}"
+        folder.mkdir(parents=True, exist_ok=True)
+        return self._ok(f"issue: {folder}")
 
     def _first(self, directory, *relative):
         """The first of these files that exists in the discipline folder (hidden or in view), as the real harness resolves it."""

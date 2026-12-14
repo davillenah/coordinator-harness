@@ -50,6 +50,12 @@
   coordinator never opens, writes, links, moves or removes anything there and never names those folders. An earlier version
   linked them to `.project/<discipline folder>/`; `separate <project> [--discipline <name>]` only lists links it finds.
   Whether a discipline has a project is what its harness answers to `show project`.
+- The job (`jobs.py`, US-021): the client's delivery folder, apart from the project (the workshop where the disciplines
+  work). The project's `project.json` keeps one job per language (`jobs`, command `job`); a job inside the project folder
+  is refused. `layout`, `publish` and `issue` ask every discipline with a project in that language to act on the job, by
+  its own command line (`layout <job>`, `run <discipline folder> --job <job>`, `issue <discipline folder> --job <job>`). The
+  harness decides what it writes there; the coordinator writes nothing in the job. What a harness offers is read from its
+  own `--help` (command and `--job` option); a harness without it is reported as skipped (ADR 0006 alternative B, ADR 0009).
 - The door into a harness (`calls.py`): its own command line only. Used: `handoff` (the line `written: <path>` says which
   file it wrote), `import`, `questionnaire apply --answers`, `show project|questions|answers|requests`. Guarded by
   `tests/test_ownership.py` (an audit hook sees every write the coordinator makes; none may land inside a discipline folder;

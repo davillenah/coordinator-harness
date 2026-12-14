@@ -15,6 +15,10 @@ python harness.py ask <project>             # open questions of every discipline
 python harness.py form <project>             # the one multidisciplinary form per language, at the language root
 python harness.py form-apply <project> <language> answers.json   # accept: hand each harness its answers, resync all forms
 python harness.py separate <project> [--discipline <name>]   # list links found inside discipline folders (changes nothing)
+python harness.py job <project> <job-folder> --language es   # record the client's delivery folder (the job)
+python harness.py layout <project>          # each discipline creates its folders in the job
+python harness.py publish <project>         # each discipline runs and writes its editable documents in the job
+python harness.py issue <project> --rev 0 [--code TASK-LOCATION-SO] [--preliminary]   # each discipline issues its part
 python harness.py route pv-harness modeler3d-harness <pv-project-dir> --profile cad-bim
 python harness.py questions <envelope-with-requests.json> [--project <answering-project-dir>]
 ```

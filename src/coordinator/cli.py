@@ -48,6 +48,21 @@ def _parser():
     separate = commands.add_parser("separate", help="list the links found inside discipline folders (nothing is changed)")
     separate.add_argument("project")
     separate.add_argument("--discipline", help="only this discipline")
+    job = commands.add_parser("job", help="record (or show) the job folder of a project: the client's folder, apart from the project")
+    job.add_argument("project")
+    job.add_argument("folder", nargs="?", help="job folder; without it, the recorded ones are shown")
+    job.add_argument("--language", help="language of that job (needed when the project has several)")
+    tree = commands.add_parser("layout", help="ask each discipline to create its folders in the job of each language")
+    tree.add_argument("project")
+    publishing = commands.add_parser("publish", help="ask each discipline to run and write its editable documents in the job")
+    publishing.add_argument("project")
+    publishing.add_argument("--offline", action="store_true", help="the harnesses use only their cached external data")
+    issuing = commands.add_parser("issue", help="ask each discipline to issue its part of a revision in the job")
+    issuing.add_argument("project")
+    issuing.add_argument("--rev", default="0", help="revision number")
+    issuing.add_argument("--code", help="client code of the documents (TASK-LOCATION-SO)")
+    issuing.add_argument("--preliminary", action="store_true", help="issue projects that are still drafts")
+    issuing.add_argument("--no-office", action="store_true", help="the harnesses do not use Word or Excel")
     ask = commands.add_parser("questions", help="match the requests of an envelope with what other harnesses can publish")
     ask.add_argument("envelope", help="envelope file that carries `requests`")
     ask.add_argument("--project", help="project directory of the answering harness; with it, answerable requests are delivered")
@@ -150,6 +165,39 @@ def _form_apply(registry, arguments):
     return 1 if failed else 0
 
 
+def _job(registry, arguments):
+    folder = projects.project_dir(_root(registry), arguments.project)
+    if arguments.folder:
+        code, path = jobs.set_job(folder, arguments.folder, arguments.language)
+        print(f"job{' ' + code if code else ''}: {path}")
+        return 0
+    declared = jobs.jobs_of(folder)
+    for code, path in declared.items():
+        print(f"job{' ' + code if code else ''}: {path}{'' if path.is_dir() else '  (not created yet: layout)'}")
+    if not declared:
+        print("no job folder recorded")
+    return 0
+
+
+def _steps(steps):
+    for step in steps:
+        print(f"{(step.language + '/') if step.language else ''}{step.discipline}: {step.state} {step.detail}".rstrip())
+    return 1 if any(step.state == "failed" for step in steps) else 0
+
+
+def _layout(registry, arguments):
+    return _steps(jobs.layout(registry, projects.project_dir(_root(registry), arguments.project)))
+
+
+def _publish(registry, arguments):
+    return _steps(jobs.publish(registry, projects.project_dir(_root(registry), arguments.project), arguments.offline))
+
+
+def _issue(registry, arguments):
+    folder = projects.project_dir(_root(registry), arguments.project)
+    return _steps(jobs.issue(registry, folder, arguments.rev, arguments.code, arguments.preliminary, arguments.no_office))
+
+
 def _root(registry):
     if not registry.projects:
         raise CoordinatorError("the registry has no `projects` folder")
@@ -163,7 +211,7 @@ def _mailbox(registry, project):
 def _route(registry, arguments):
     source, target = registry.get(arguments.source), registry.get(arguments.target)
     destination, names, changed = router.route(source, target, arguments.project, arguments.profile, _mailbox(registry, arguments.project))
-    print(f"{"delivered" if changed else "already up to date"} {len(names)} outputs: {destination}")
+    print(f"{'delivered' if changed else 'already up to date'} {len(names)} outputs: {destination}")
     print(f"to use them, list that file under `imports` in the {target.id} project.json")
     return 0
 
@@ -202,7 +250,8 @@ def _structure(registry, arguments):
     return 1 if gaps else 0
 
 
-HANDLERS = {"structure": _structure, "list": _list, "check": _check, "route": _route, "projects": _projects, "link": _link, "sync": _sync, "ask": _ask, "separate": _separate, "form": _form, "form-apply": _form_apply, "new-project": _new_project, "questions": _questions}
+HANDLERS = {"structure": _structure, "list": _list, "check": _check, "route": _route, "projects": _projects, "link": _link, "sync": _sync, "ask": _ask, "separate": _separate, "form": _form, "form-apply": _form_apply, "new-project": _new_project, "questions": _questions,
+            "job": _job, "layout": _layout, "publish": _publish, "issue": _issue}
 
 
 def main(argv=None):

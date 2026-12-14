@@ -40,3 +40,9 @@ Accepted with changes by the user: principles kept; the coordinator writing `pro
 
 ## 2026-12-08: ADR 0009 accepted as a direction; review of ADR 0004 to 0009 complete
 ADR 0009 = ACCEPTED (DIRECTIONAL): additive, no cut-over day, state derived from observable behaviour, no legacy or hub-ready classification, no `run-job`, no `orchestration` mark; golden files may be regenerated for a legitimate engineering correction; rollout protocol; acceptance by a fictitious harness. Reviewed: 0004, 0005, 0006, 0007A, 0008A, 0008B, 0009. Deferred: 0007B, 0008C. Consolidated in `docs/specs/adr-review-consolidated.md`.
+
+## 2026-12-14: US-021, the job of a project
+The coordinator keeps the client's delivery folder of each language (`job`) and gives it to every harness on each call:
+`layout`, `publish` (`run --job`), `issue` (`issue --job`). Harnesses without the feature are skipped (what they offer is
+read from their own `--help`). Checked end to end with the real pv-harness on a fictitious project: tree, memos, Word
+and PDF issued, nothing hidden left in the job. Found: the registry's projects folder differs from the owner's (CHG-037).
