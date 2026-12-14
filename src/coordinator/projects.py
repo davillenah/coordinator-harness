@@ -37,7 +37,7 @@ def language_folders(folder):
 def listing(root, registry, runner=None):
     """One row per project: ``(id, kind, [disciplines])``; with languages, disciplines read ``es/photovoltaic``."""
     rows = []
-    for folder in sorted(p for p in Path(root).glob("*") if p.is_dir()):
+    for folder in sorted(p for p in Path(root).glob("*") if p.is_dir() and not p.name.startswith(".")):  # not .git
         meta = folder / PROJECT_FILE
         kind = json.loads(meta.read_text(encoding="utf-8")).get("kind", "?") if meta.is_file() else "?"
         found = [f"{code}/{name}" if code else name

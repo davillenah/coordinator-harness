@@ -1,6 +1,6 @@
 {
   "workspace": "..",
-  "projects": "../00-projects",
+  "projects": "../00-projects-harness",
   "harnesses": {
     "pv-harness": {
       "discipline": "photovoltaic",

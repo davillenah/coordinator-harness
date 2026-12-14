@@ -21,7 +21,8 @@
   top-level commands). `python harness.py structure` reads each harness (its folders and its own `--help`) and lists what
   differs; exit code 1 when any harness deviates. A new harness copies the skeleton and runs this check before it is
   registered. Code is not shared (ADR 0002): only the shape is.
-- `projects.py`: projects live outside every harness, in `00-projects/<project-id>/` (registry key `projects`):
+- `projects.py`: projects live outside every harness, in `00-projects/<project-id>/` (registry key `projects`; on the
+  owner's machine `../00-projects-harness`, its own repository, whose hidden folders are not projects):
   `project.json` (id, kind `real` or `fictitious`), `00_inputs/` or `00_Datos_de_entradas/` (data shared by all
   disciplines), one sub-folder per discipline named like the registry's `discipline` (the harness's own project), and
   `exchange/` (envelopes routed between disciplines). A harness keeps only its own `simulations/`. `route` and

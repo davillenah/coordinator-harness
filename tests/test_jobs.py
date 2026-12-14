@@ -121,3 +121,10 @@ class CommandLineTest(JobTest):
         self.assertEqual(code, 0)
         self.assertIn("job en:", said)
         self.assertEqual(set(jobs.jobs_of(self.project)), {"es", "en"})
+
+
+class ProjectsFolderUnderVersionControlTest(OwnershipBase):
+    def test_hidden_folders_of_the_projects_folder_are_not_projects(self):
+        (self.tmp / "00-projects" / ".git").mkdir()
+        names = [row[0] for row in projects.listing(self.tmp / "00-projects", self.registry, self.runner)]
+        self.assertEqual(names, ["demo"])
