@@ -4,6 +4,8 @@ An earlier version of the coordinator linked the hidden folder of a harness to `
 harness folder is the harness's own territory, so the coordinator no longer links, moves, copies or removes anything
 there. ``separate`` only lists the links it finds, so the person who owns the project can decide what to do with them.
 """
+import os
+import stat
 from pathlib import Path
 
 from coordinator import projects
@@ -12,7 +14,15 @@ from coordinator import projects
 def _is_link(path):
     """A symlink, or a Windows junction (what ``mklink /J`` creates)."""
     path = Path(path)
-    return path.is_symlink() or (hasattr(path, "is_junction") and path.is_junction())
+    if path.is_symlink():
+        return True
+    if hasattr(path, "is_junction"):  # Python 3.12 and later
+        return path.is_junction()
+    try:  # Python 3.11: a junction is a reparse point tagged as a mount point
+        tag = os.lstat(path).st_reparse_tag
+    except (OSError, AttributeError):
+        return False
+    return tag == getattr(stat, "IO_REPARSE_TAG_MOUNT_POINT", 0xA0000003)
 
 
 def separate(registry, project, discipline=None):

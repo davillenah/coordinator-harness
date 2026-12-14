@@ -3,7 +3,7 @@ import argparse
 import sys
 from pathlib import Path
 
-from coordinator import forms, projects, questions, router, shared, structure, sync
+from coordinator import forms, jobs, projects, questions, router, shared, structure, sync
 from coordinator.registry import CoordinatorError, Registry
 
 ROOT = Path(__file__).resolve().parents[2]
