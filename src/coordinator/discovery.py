@@ -90,6 +90,20 @@ class Rules:
     def name(self, ident, language):
         return self.names.get(ident, {}).get(language, ident)
 
+    def choices(self, key):
+        """The values the rules compare ``key`` with: the answers a choice fact may take."""
+        found = set()
+
+        def walk(condition):
+            for part in condition.get("all", []) + condition.get("any", []) + ([condition["not"]] if "not" in condition else []):
+                walk(part)
+            if condition.get("fact") == key and "equals" in condition:
+                found.add(condition["equals"])
+
+        for rule in self.entries:
+            walk(rule["when"])
+        return sorted(found, key=str)
+
 
 def evaluate(facts, rules, threshold_values=None):
     """The discovery result of ``facts`` under ``rules``; ``threshold_values`` stands for owner values not yet given."""
@@ -268,3 +282,43 @@ def report(rows, inputs, rules, language="es"):
     if found:
         lines += ["", f"{w['findings']}: {', '.join(found)}"]
     return lines
+
+
+FORM_TYPES = {"scalar": "number"}  # kind of a catalogue fact -> question type of the form; a choice without values is a text
+
+
+def questions(project, rules, language):
+    """The blocking facts a project still lacks, as questions of the form; none when its discovery has not started."""
+    file = Path(project) / FACTS_FILE
+    if not file.is_file():
+        return []
+    rows, _ = facts_of(file)
+    result = evaluate(Facts(rows), rules)
+    asked = []
+    for key in result.missing(Facts(rows), True):
+        entry = rules.catalogue.get(key, {"kind": "text", "label": {}, "question": {}})
+        options = rules.choices(key) if entry["kind"] == "choice" else []
+        kind = "choice" if options else FORM_TYPES.get(entry["kind"], "text")
+        question = {"id": key, "type": kind, "label": entry["label"].get(language, key), "help": entry["question"].get(language, "")}
+        if options:
+            question["options"] = [{"value": o, "label": str(o)} for o in options]
+        if entry.get("unit"):
+            question["unit"] = entry["unit"]
+        asked.append(question)
+    return asked
+
+
+def record_answers(project, answers):
+    """Write the answers of the form as given facts of the project; a fact already there takes the new value."""
+    file = Path(project) / FACTS_FILE
+    data = read_json(file) if file.is_file() else {"facts": []}
+    rows = data if isinstance(data, list) else data["facts"]
+    kept = [r for r in rows if r["key"] not in answers]
+    kept += [{"key": key, "status": "given", "value": value} for key, value in sorted(answers.items())]
+    if isinstance(data, list):
+        data = kept
+    else:
+        data["facts"] = kept
+    file.parent.mkdir(parents=True, exist_ok=True)
+    file.write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    return sorted(answers)

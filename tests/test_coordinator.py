@@ -7,7 +7,7 @@ import unittest
 from pathlib import Path
 from types import SimpleNamespace
 
-from coordinator import envelope, forms, projects, shared, questions, router, structure, sync
+from coordinator import discovery, envelope, forms, projects, shared, questions, router, structure, sync
 from coordinator.registry import CoordinatorError, Registry
 from tests.fakes import FakeHarnessRunner
 
@@ -298,6 +298,35 @@ class LanguagesAndFormsTest(RegistryAndRouteTest):
         other = json.loads((self.project / "es" / "a_folder" / "questionnaire" / "answers.json").read_text())
         self.assertEqual({"q1": 5, "q2": "free text"}, own)
         self.assertEqual({"q1": 5}, other)
+
+    def form_data(self, language, name):
+        return json.loads(self.page(language, name).split("const D = ")[1].split(";" + chr(10) + "const lang")[0])
+
+    def test_the_form_asks_first_the_facts_that_block_the_discovery(self):
+        (self.project / "discovery").mkdir()
+        scenario = json.loads((discovery.FOLDER / "scenarios" / "sc_01.json").read_text(encoding="utf-8"))
+        (self.project / "discovery" / "facts.json").write_text(json.dumps({"facts": scenario["facts"]}))
+        forms.build(self.registry, self.project, runner=self.runner)
+        for language, name, title in (("es", "formulario-multidisciplinario.html", "Descubrimiento"), ("en", "multidisciplinary-form.html", "Discovery")):
+            with self.subTest(language=language):
+                first = self.form_data(language, name)["sections"][0]
+                self.assertEqual(first["folder"], "discovery")
+                self.assertIn(title, first["discipline"])
+                self.assertIn("earthing.scheme", [q["id"] for q in first["questions"]])
+
+    def test_answers_to_the_discovery_become_given_facts(self):
+        (self.project / "discovery").mkdir()
+        (self.project / "discovery" / "facts.json").write_text(json.dumps({"facts": [{"key": "project.phase", "status": "unknown"}]}))
+        file = self.tmp / "answers.json"
+        file.write_text(json.dumps({"discovery": {"project.phase": "basic"}}))
+        report = forms.apply_answers(self.registry, self.project, "es", file, self.runner)
+        self.assertIn(("es", "discovery", True, "project.phase"), report)
+        rows = json.loads((self.project / "discovery" / "facts.json").read_text(encoding="utf-8"))["facts"]
+        self.assertEqual(rows, [{"key": "project.phase", "status": "given", "value": "basic"}])
+
+    def test_without_discovery_facts_the_form_has_no_discovery_section(self):
+        forms.build(self.registry, self.project, runner=self.runner)
+        self.assertNotIn("discovery", [s["folder"] for s in self.form_data("es", "formulario-multidisciplinario.html")["sections"]])
 
     def test_unknown_language_or_nobody_is_refused(self):
         file = self.tmp / "answers.json"

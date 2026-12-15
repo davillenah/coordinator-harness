@@ -11,20 +11,21 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-from coordinator import calls, projects
+from coordinator import calls, discovery, projects
 from coordinator.registry import CoordinatorError
 
+DISCOVERY = "discovery"            # section of the form whose answers are facts of the project, not of a discipline
 TEXT_TYPES = ("text", "note")      # answers in the words of one language: never copied to another language folder
 
 LANGUAGES = {
     "es": {"global": "formulario-multidisciplinario.html",
-           "titles": {"global": "Formulario multidisciplinario"},
+           "titles": {"global": "Formulario multidisciplinario", "discovery": "Descubrimiento: datos que bloquean el proyecto"},
            "ui": {"save": "Descargar answers.json", "load": "Cargar answers.json", "progress": "respondidas",
                   "gaps": "Datos que otra disciplina aún no publica (informativo)", "unit": "Unidad",
                   "why": "Por qué se pregunta", "proposed": "Propuesta", "done": "YA FUE CONTESTADO", "list": "Lista de números separados por coma"},
            "status": {"unpublished": "no publicado", "no-harness": "sin disciplina que responda", "ambiguous": "varias respuestas posibles"}},
     "en": {"global": "multidisciplinary-form.html",
-           "titles": {"global": "Multidisciplinary form"},
+           "titles": {"global": "Multidisciplinary form", "discovery": "Discovery: facts that block the project"},
            "ui": {"save": "Download answers.json", "load": "Load answers.json", "progress": "answered",
                   "gaps": "Data another discipline does not publish yet (information)", "unit": "Unit",
                   "why": "Why it is asked", "proposed": "Proposal", "done": "ALREADY ANSWERED", "list": "Comma separated list of numbers"},
@@ -97,6 +98,9 @@ def build(registry, project, gaps=(), runner=None):
         if code not in LANGUAGES:
             raise CoordinatorError(f"no wording for language {code!r}; available: {', '.join(LANGUAGES)}")
         words, sections = LANGUAGES[code], _own_language_sections(registry, folder, done, runner)
+        blocking = discovery.questions(project, discovery.Rules(), code)
+        if blocking:
+            sections.insert(0, {"discipline": words["titles"]["discovery"], "folder": DISCOVERY, "questions": blocking, "answers": {}, "done": {}})
         mine = [(label.split("/", 1)[-1], r, s) for label, r, s in gaps if label.split("/", 1)[0] == code]
         if not sections:
             continue
@@ -132,6 +136,9 @@ def apply_answers(registry, project, language, answers_file, runner=subprocess.r
         raise CoordinatorError(f"unknown language {language!r}; this project has: {', '.join(folders)}")
     given = _read(answers_file)
     report = []
+    if given.get(DISCOVERY):
+        recorded = discovery.record_answers(project, given[DISCOVERY])
+        report.append((language, DISCOVERY, True, ", ".join(recorded)))
     for code, folder in folders.items():
         for harness in registry.all():
             mine = given.get(harness.subfolder)
