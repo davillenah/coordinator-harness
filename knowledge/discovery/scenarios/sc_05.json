@@ -1,0 +1,81 @@
+{
+ "schema_version": 1,
+ "id": "sc_05",
+ "title": {
+  "en": "Fire detection in an office building",
+  "es": "Detección de incendio en un edificio de oficinas"
+ },
+ "origin": "fictional",
+ "facts": [
+  {
+   "key": "building.use",
+   "status": "given",
+   "value": "office"
+  },
+  {
+   "key": "building.floors",
+   "status": "given",
+   "value": 3
+  },
+  {
+   "key": "fire.detection_required",
+   "status": "given",
+   "value": "yes"
+  },
+  {
+   "key": "fire.suppression_required",
+   "status": "given",
+   "value": "no"
+  },
+  {
+   "key": "building.state",
+   "status": "unknown"
+  }
+ ],
+ "inputs": [
+  {
+   "name": "floor plans",
+   "format": "dxf",
+   "readable": true,
+   "delivered": true
+  }
+ ],
+ "expected": {
+  "classification": "fire_detection_system_in_building",
+  "disciplines": {
+   "fire_detection": "core",
+   "architecture": "conditional",
+   "lv": "limited",
+   "communications_scada": "limited",
+   "fire_suppression": "excluded",
+   "pv": "excluded",
+   "mv": "excluded",
+   "structures": "excluded"
+  },
+  "blocking_facts": [
+   "fire.applicable_standard",
+   "fire.authority",
+   "building.occupancy_class",
+   "building.fire_compartments",
+   "building.ceiling_heights"
+  ],
+  "chains": [
+   [
+    "fire_hazard_assessment",
+    "fire_detection_layout_calculation",
+    "battery_and_circuit_calculation"
+   ]
+  ],
+  "gates": [
+   "fire_standard_confirmed"
+  ],
+  "readiness": {
+   "fire_detection": "partially_ready"
+  }
+ },
+ "review": {
+  "status": "pending_review",
+  "basis": "Proposed expected results, pending owner confirmation (OD-20)",
+  "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+ }
+}

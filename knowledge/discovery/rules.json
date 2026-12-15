@@ -1,0 +1,2510 @@
+{
+ "schema_version": 1,
+ "kind": "rules",
+ "note": "Research-Derived, Pending Verification: proposed from the validation exercises of 2026-11-30; nothing here is approved by an agent. Disciplines not activated by any rule are excluded with the reason 'no fact calls for it' (a default of the reasoning function, DSC-06).",
+ "entries": [
+  {
+   "id": "R-CLS-001",
+   "group": "classification",
+   "when": {
+    "all": [
+     {
+      "fact": "source.exists",
+      "equals": "yes"
+     },
+     {
+      "fact": "load.rated_power",
+      "present": true
+     },
+     {
+      "fact": "project.client_specification_exists",
+      "equals": "yes"
+     }
+    ]
+   },
+   "then": [
+    {
+     "do": "classify_as",
+     "label": "brownfield_feeder_new_board_outdoor_load"
+    }
+   ],
+   "reason": {
+    "en": "An existing source feeds a new load through a new board under a client specification",
+    "es": "Una fuente existente alimenta una carga nueva mediante un tablero nuevo bajo un pliego del cliente"
+   },
+   "source": "validation exercises 2026-11-30; docs/governance/phase_0/SCENARIO_LIBRARY.md",
+   "scenarios": [
+    "sc_01"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   }
+  },
+  {
+   "id": "R-CLS-002",
+   "group": "classification",
+   "when": {
+    "all": [
+     {
+      "fact": "structure.exists",
+      "equals": "yes"
+     },
+     {
+      "fact": "objective.type",
+      "equals": "photovoltaic generation"
+     }
+    ]
+   },
+   "then": [
+    {
+     "do": "classify_as",
+     "label": "retrofit_existing_asset_new_generation"
+    }
+   ],
+   "reason": {
+    "en": "An existing structure and a photovoltaic objective",
+    "es": "Una estructura existente y un objetivo fotovoltaico"
+   },
+   "source": "validation exercises 2026-11-30; docs/governance/phase_0/SCENARIO_LIBRARY.md",
+   "scenarios": [
+    "sc_02"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   }
+  },
+  {
+   "id": "R-CLS-003",
+   "group": "classification",
+   "when": {
+    "all": [
+     {
+      "fact": "objective.type",
+      "equals": "photovoltaic generation"
+     },
+     {
+      "fact": "site.land_area",
+      "present": true
+     },
+     {
+      "not": {
+       "fact": "structure.exists",
+       "equals": "yes"
+      }
+     }
+    ]
+   },
+   "then": [
+    {
+     "do": "classify_as",
+     "label": "new_ground_mounted_generation"
+    }
+   ],
+   "reason": {
+    "en": "A photovoltaic objective on available land with no existing structure",
+    "es": "Un objetivo fotovoltaico sobre terreno disponible sin estructura existente"
+   },
+   "source": "validation exercises 2026-11-30; docs/governance/phase_0/SCENARIO_LIBRARY.md",
+   "scenarios": [
+    "sc_04"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   }
+  },
+  {
+   "id": "R-CLS-004",
+   "group": "classification",
+   "when": {
+    "all": [
+     {
+      "fact": "fire.detection_required",
+      "equals": "yes"
+     },
+     {
+      "fact": "building.use",
+      "present": true
+     }
+    ]
+   },
+   "then": [
+    {
+     "do": "classify_as",
+     "label": "fire_detection_system_in_building"
+    }
+   ],
+   "reason": {
+    "en": "Fire detection is required in a building",
+    "es": "Se requiere detección de incendio en un edificio"
+   },
+   "source": "validation exercises 2026-11-30; docs/governance/phase_0/SCENARIO_LIBRARY.md",
+   "scenarios": [
+    "sc_05"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   }
+  },
+  {
+   "id": "R-CLS-005",
+   "group": "classification",
+   "when": {
+    "all": [
+     {
+      "fact": "load.list",
+      "present": true
+     },
+     {
+      "fact": "source.voltage",
+      "present": true
+     },
+     {
+      "fact": "building.area",
+      "present": true
+     },
+     {
+      "not": {
+       "fact": "source.exists",
+       "equals": "yes"
+      }
+     }
+    ]
+   },
+   "then": [
+    {
+     "do": "classify_as",
+     "label": "new_lv_installation_commercial_building"
+    }
+   ],
+   "reason": {
+    "en": "A load list, a supply voltage and a building area for a new installation",
+    "es": "Lista de cargas, tensión de suministro y superficie de un edificio para una instalación nueva"
+   },
+   "source": "validation exercises 2026-11-30; docs/governance/phase_0/SCENARIO_LIBRARY.md",
+   "scenarios": [
+    "sc_06"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   }
+  },
+  {
+   "id": "R-CLS-006",
+   "group": "classification",
+   "when": {
+    "all": [
+     {
+      "discipline": "pv",
+      "state_in": [
+       "core"
+      ]
+     },
+     {
+      "discipline": "mv",
+      "state_in": [
+       "core"
+      ]
+     },
+     {
+      "discipline": "structures",
+      "state_in": [
+       "core"
+      ]
+     },
+     {
+      "discipline": "civil",
+      "state_in": [
+       "core"
+      ]
+     }
+    ]
+   },
+   "then": [
+    {
+     "do": "classify_as",
+     "label": "multidisciplinary_epc_project"
+    }
+   ],
+   "reason": {
+    "en": "Generation, medium voltage, structures and civil works together form a multidisciplinary project (architecture alone does not decide it)",
+    "es": "Generación, media tensión, estructuras y obra civil juntas forman un proyecto multidisciplinario (la arquitectura sola no lo decide)"
+   },
+   "source": "validation exercises 2026-11-30; docs/governance/phase_0/SCENARIO_LIBRARY.md",
+   "scenarios": [
+    "sc_03"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   }
+  },
+  {
+   "id": "R-ACT-001",
+   "group": "activation",
+   "when": {
+    "any": [
+     {
+      "fact": "load.rated_power",
+      "present": true
+     },
+     {
+      "fact": "load.list",
+      "present": true
+     }
+    ]
+   },
+   "then": [
+    {
+     "do": "activate",
+     "discipline": "lv"
+    }
+   ],
+   "reason": {
+    "en": "A load to supply exists",
+    "es": "Existe una carga a alimentar"
+   },
+   "source": "validation exercises 2026-11-30; docs/governance/phase_0/SCENARIO_LIBRARY.md",
+   "scenarios": [
+    "sc_01",
+    "sc_06"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   }
+  },
+  {
+   "id": "R-ACT-002",
+   "group": "activation",
+   "when": {
+    "any": [
+     {
+      "fact": "load.rated_power",
+      "present": true
+     },
+     {
+      "fact": "load.list",
+      "present": true
+     }
+    ]
+   },
+   "then": [
+    {
+     "do": "activate",
+     "discipline": "earthing"
+    }
+   ],
+   "reason": {
+    "en": "New equipment to earth and bond",
+    "es": "Hay equipos nuevos para poner a tierra y equipotencializar"
+   },
+   "source": "validation exercises 2026-11-30; docs/governance/phase_0/SCENARIO_LIBRARY.md",
+   "scenarios": [
+    "sc_01",
+    "sc_06"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   }
+  },
+  {
+   "id": "R-ACT-003",
+   "group": "activation",
+   "when": {
+    "any": [
+     {
+      "fact": "structure.exists",
+      "present": true
+     },
+     {
+      "fact": "route.type",
+      "present": true
+     },
+     {
+      "fact": "objective.type",
+      "present": true
+     }
+    ]
+   },
+   "then": [
+    {
+     "do": "activate",
+     "discipline": "hse"
+    }
+   ],
+   "reason": {
+    "en": "Work at height or on a live installation is expected",
+    "es": "Se espera trabajo en altura o sobre una instalación en servicio"
+   },
+   "source": "validation exercises 2026-11-30; docs/governance/phase_0/SCENARIO_LIBRARY.md",
+   "scenarios": [
+    "sc_01",
+    "sc_02",
+    "sc_04"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   }
+  },
+  {
+   "id": "R-ACT-004",
+   "group": "activation",
+   "when": {
+    "fact": "objective.type",
+    "equals": "photovoltaic generation"
+   },
+   "then": [
+    {
+     "do": "activate",
+     "discipline": "pv"
+    }
+   ],
+   "reason": {
+    "en": "The objective is photovoltaic generation",
+    "es": "El objetivo es generación fotovoltaica"
+   },
+   "source": "validation exercises 2026-11-30; docs/governance/phase_0/SCENARIO_LIBRARY.md",
+   "scenarios": [
+    "sc_02",
+    "sc_04"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   }
+  },
+  {
+   "id": "R-ACT-005",
+   "group": "activation",
+   "when": {
+    "all": [
+     {
+      "fact": "structure.exists",
+      "equals": "yes"
+     },
+     {
+      "fact": "objective.type",
+      "equals": "photovoltaic generation"
+     }
+    ]
+   },
+   "then": [
+    {
+     "do": "activate",
+     "discipline": "structures"
+    }
+   ],
+   "reason": {
+    "en": "A photovoltaic load goes on a structure of unknown capacity: the assessment is a gate",
+    "es": "Una carga fotovoltaica va sobre una estructura de capacidad desconocida: la evaluación es una compuerta"
+   },
+   "source": "validation exercises 2026-11-30; docs/governance/phase_0/SCENARIO_LIBRARY.md",
+   "scenarios": [
+    "sc_02"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   }
+  },
+  {
+   "id": "R-ACT-006",
+   "group": "activation",
+   "when": {
+    "all": [
+     {
+      "fact": "objective.type",
+      "equals": "photovoltaic generation"
+     },
+     {
+      "fact": "site.land_area",
+      "present": true
+     }
+    ]
+   },
+   "then": [
+    {
+     "do": "activate",
+     "discipline": "structures"
+    }
+   ],
+   "reason": {
+    "en": "New frames and foundations for a ground plant",
+    "es": "Estructuras y fundaciones nuevas para una planta a suelo"
+   },
+   "source": "validation exercises 2026-11-30; docs/governance/phase_0/SCENARIO_LIBRARY.md",
+   "scenarios": [
+    "sc_04"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   }
+  },
+  {
+   "id": "R-ACT-007",
+   "group": "activation",
+   "when": {
+    "all": [
+     {
+      "any": [
+       {
+        "fact": "structure.exists",
+        "equals": "yes"
+       },
+       {
+        "fact": "site.land_area",
+        "present": true
+       }
+      ]
+     },
+     {
+      "fact": "site.topography",
+      "present": false
+     }
+    ]
+   },
+   "then": [
+    {
+     "do": "activate",
+     "discipline": "survey"
+    }
+   ],
+   "reason": {
+    "en": "No geometry, levels or orientation are known",
+    "es": "No se conocen geometría, niveles ni orientación"
+   },
+   "source": "validation exercises 2026-11-30; docs/governance/phase_0/SCENARIO_LIBRARY.md",
+   "scenarios": [
+    "sc_02",
+    "sc_04"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   }
+  },
+  {
+   "id": "R-ACT-008",
+   "group": "activation",
+   "when": {
+    "any": [
+     {
+      "discipline": "structures",
+      "state_in": [
+       "core"
+      ]
+     },
+     {
+      "discipline": "pv",
+      "state_in": [
+       "core"
+      ]
+     },
+     {
+      "fact": "route.type",
+      "present": true
+     }
+    ]
+   },
+   "then": [
+    {
+     "do": "conditional",
+     "discipline": "lightning"
+    }
+   ],
+   "reason": {
+    "en": "Outdoor metallic structure or equipment: a risk assessment decides the protection",
+    "es": "Estructura o equipo metálico exterior: una evaluación de riesgo decide la protección"
+   },
+   "source": "validation exercises 2026-11-30; docs/governance/phase_0/SCENARIO_LIBRARY.md",
+   "scenarios": [
+    "sc_01",
+    "sc_02",
+    "sc_04"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   }
+  },
+  {
+   "id": "R-ACT-009",
+   "group": "activation",
+   "when": {
+    "all": [
+     {
+      "fact": "objective.type",
+      "equals": "photovoltaic generation"
+     },
+     {
+      "fact": "site.land_area",
+      "present": true
+     },
+     {
+      "not": {
+       "fact": "structure.exists",
+       "equals": "yes"
+      }
+     }
+    ]
+   },
+   "then": [
+    {
+     "do": "activate",
+     "discipline": "geotechnical"
+    }
+   ],
+   "reason": {
+    "en": "New foundations need soil data",
+    "es": "Fundaciones nuevas necesitan datos de suelo"
+   },
+   "source": "validation exercises 2026-11-30; docs/governance/phase_0/SCENARIO_LIBRARY.md",
+   "scenarios": [
+    "sc_04"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   }
+  },
+  {
+   "id": "R-ACT-010",
+   "group": "activation",
+   "when": {
+    "fact": "structure.exists",
+    "equals": "yes"
+   },
+   "then": [
+    {
+     "do": "conditional",
+     "discipline": "geotechnical"
+    }
+   ],
+   "reason": {
+    "en": "Soil data is needed only if the foundations change",
+    "es": "Los datos de suelo se necesitan solo si cambian las fundaciones"
+   },
+   "source": "validation exercises 2026-11-30; docs/governance/phase_0/SCENARIO_LIBRARY.md",
+   "scenarios": [
+    "sc_01",
+    "sc_02"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   }
+  },
+  {
+   "id": "R-ACT-011",
+   "group": "activation",
+   "when": {
+    "any": [
+     {
+      "fact": "route.type",
+      "present": true
+     },
+     {
+      "fact": "site.land_area",
+      "present": true
+     }
+    ]
+   },
+   "then": [
+    {
+     "do": "activate",
+     "discipline": "civil"
+    }
+   ],
+   "reason": {
+    "en": "A trench, chamber, road crossing, access or drainage is part of the work",
+    "es": "Zanja, cámara, cruce de calle, acceso o drenaje forman parte de la obra"
+   },
+   "source": "validation exercises 2026-11-30; docs/governance/phase_0/SCENARIO_LIBRARY.md",
+   "scenarios": [
+    "sc_01",
+    "sc_04"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   }
+  },
+  {
+   "id": "R-ACT-012",
+   "group": "activation",
+   "when": {
+    "fact": "route.type",
+    "present": true
+   },
+   "then": [
+    {
+     "do": "activate",
+     "discipline": "cable_systems"
+    }
+   ],
+   "reason": {
+    "en": "A cable route exists",
+    "es": "Existe una traza de cables"
+   },
+   "source": "validation exercises 2026-11-30; docs/governance/phase_0/SCENARIO_LIBRARY.md",
+   "scenarios": [
+    "sc_01"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   }
+  },
+  {
+   "id": "R-ACT-013",
+   "group": "activation",
+   "when": {
+    "discipline": "pv",
+    "state_in": [
+     "core"
+    ]
+   },
+   "then": [
+    {
+     "do": "activate",
+     "discipline": "interconnection"
+    }
+   ],
+   "reason": {
+    "en": "A photovoltaic plant connects to a grid or a board",
+    "es": "Una planta fotovoltaica se conecta a una red o a un tablero"
+   },
+   "source": "validation exercises 2026-11-30; docs/governance/phase_0/SCENARIO_LIBRARY.md",
+   "scenarios": [
+    "sc_02",
+    "sc_04"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   }
+  },
+  {
+   "id": "R-ACT-014",
+   "group": "activation",
+   "when": {
+    "all": [
+     {
+      "discipline": "pv",
+      "state_in": [
+       "core"
+      ]
+     },
+     {
+      "fact": "utility.voltage",
+      "present": false
+     }
+    ]
+   },
+   "then": [
+    {
+     "do": "conditional",
+     "discipline": "mv"
+    }
+   ],
+   "reason": {
+    "en": "The connection voltage decides whether medium voltage is involved",
+    "es": "La tensión de conexión decide si interviene la media tensión"
+   },
+   "source": "validation exercises 2026-11-30; docs/governance/phase_0/SCENARIO_LIBRARY.md",
+   "scenarios": [
+    "sc_02",
+    "sc_04"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   }
+  },
+  {
+   "id": "R-ACT-015",
+   "group": "activation",
+   "when": {
+    "fact": "utility.voltage",
+    "above": "thr.mv_activation_voltage"
+   },
+   "then": [
+    {
+     "do": "activate",
+     "discipline": "mv"
+    }
+   ],
+   "reason": {
+    "en": "The connection voltage is above the medium-voltage threshold",
+    "es": "La tensión de conexión supera el umbral de media tensión"
+   },
+   "source": "validation exercises 2026-11-30; docs/governance/phase_0/SCENARIO_LIBRARY.md",
+   "scenarios": [
+    "sc_03"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   }
+  },
+  {
+   "id": "R-ACT-016",
+   "group": "activation",
+   "when": {
+    "fact": "fire.detection_required",
+    "equals": "yes"
+   },
+   "then": [
+    {
+     "do": "activate",
+     "discipline": "fire_detection"
+    }
+   ],
+   "reason": {
+    "en": "Fire detection is required",
+    "es": "Se requiere detección de incendio"
+   },
+   "source": "validation exercises 2026-11-30; docs/governance/phase_0/SCENARIO_LIBRARY.md",
+   "scenarios": [
+    "sc_05"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   }
+  },
+  {
+   "id": "R-ACT-017",
+   "group": "activation",
+   "when": {
+    "fact": "fire.suppression_required",
+    "equals": "yes"
+   },
+   "then": [
+    {
+     "do": "activate",
+     "discipline": "fire_suppression"
+    }
+   ],
+   "reason": {
+    "en": "Fire suppression is required",
+    "es": "Se requiere supresión de incendio"
+   },
+   "source": "validation exercises 2026-11-30; docs/governance/phase_0/SCENARIO_LIBRARY.md",
+   "scenarios": [
+    "sc_03"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   }
+  },
+  {
+   "id": "R-ACT-018",
+   "group": "activation",
+   "when": {
+    "fact": "building.use",
+    "present": true
+   },
+   "then": [
+    {
+     "do": "conditional",
+     "discipline": "architecture"
+    }
+   ],
+   "reason": {
+    "en": "Compartments and finishes of the building to confirm",
+    "es": "Compartimentos y terminaciones del edificio a confirmar"
+   },
+   "source": "validation exercises 2026-11-30; docs/governance/phase_0/SCENARIO_LIBRARY.md",
+   "scenarios": [
+    "sc_05"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   }
+  },
+  {
+   "id": "R-ACT-019",
+   "group": "activation",
+   "when": {
+    "any": [
+     {
+      "fact": "signal.list",
+      "present": true
+     },
+     {
+      "fact": "network.architecture",
+      "present": true
+     },
+     {
+      "fact": "utility.metering_requirements",
+      "present": true
+     }
+    ]
+   },
+   "then": [
+    {
+     "do": "activate",
+     "discipline": "communications_scada"
+    }
+   ],
+   "reason": {
+    "en": "Signals, a network or metering are required",
+    "es": "Se requieren señales, una red o medición"
+   },
+   "source": "validation exercises 2026-11-30; docs/governance/phase_0/SCENARIO_LIBRARY.md",
+   "scenarios": [
+    "sc_01",
+    "sc_03"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   }
+  },
+  {
+   "id": "R-ACT-020",
+   "group": "activation",
+   "when": {
+    "all": [
+     {
+      "fact": "route.type",
+      "present": true
+     },
+     {
+      "not": {
+       "fact": "fire.detection_required",
+       "equals": "yes"
+      }
+     }
+    ]
+   },
+   "then": [
+    {
+     "do": "limited",
+     "discipline": "fire_detection"
+    }
+   ],
+   "reason": {
+    "en": "Cable fire behaviour and fire stops at wall crossings, with no detection system in scope",
+    "es": "Comportamiento al fuego de cables y sellado en pasamuros, sin sistema de detección en el alcance"
+   },
+   "source": "validation exercises 2026-11-30; docs/governance/phase_0/SCENARIO_LIBRARY.md",
+   "scenarios": [
+    "sc_01"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   }
+  },
+  {
+   "id": "R-EXC-001",
+   "group": "exclusion",
+   "when": {
+    "fact": "fire.suppression_required",
+    "equals": "no"
+   },
+   "then": [
+    {
+     "do": "exclude",
+     "discipline": "fire_suppression"
+    }
+   ],
+   "reason": {
+    "en": "The client excludes suppression",
+    "es": "El cliente excluye la supresión"
+   },
+   "source": "validation exercises 2026-11-30; docs/governance/phase_0/SCENARIO_LIBRARY.md",
+   "scenarios": [
+    "sc_05"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   }
+  },
+  {
+   "id": "R-EXC-002",
+   "group": "exclusion",
+   "when": {
+    "all": [
+     {
+      "fact": "source.exists",
+      "equals": "yes"
+     },
+     {
+      "fact": "utility.connection_point",
+      "present": false
+     },
+     {
+      "not": {
+       "discipline": "pv",
+       "state_in": [
+        "core",
+        "conditional"
+       ]
+      }
+     }
+    ]
+   },
+   "then": [
+    {
+     "do": "exclude",
+     "discipline": "interconnection"
+    }
+   ],
+   "reason": {
+    "en": "The source is plant-internal: no utility interface",
+    "es": "La fuente es interna de la planta: no hay interfaz con la distribuidora"
+   },
+   "source": "validation exercises 2026-11-30; docs/governance/phase_0/SCENARIO_LIBRARY.md",
+   "scenarios": [
+    "sc_01"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   }
+  },
+  {
+   "id": "R-CON-004",
+   "group": "contradictions",
+   "when": {
+    "all": [
+     {
+      "fact": "project.client_specification_exists",
+      "equals": "yes"
+     },
+     {
+      "fact": "objective.type",
+      "present": false
+     }
+    ]
+   },
+   "then": [
+    {
+     "do": "conditional",
+     "discipline": "pv"
+    },
+    {
+     "do": "need_fact",
+     "fact": "objective.type",
+     "blocking": true
+    },
+    {
+     "do": "flag_other_type_requirement",
+     "label": "photovoltaic_interface_clauses_without_photovoltaic_objective"
+    }
+   ],
+   "reason": {
+    "en": "The specification carries photovoltaic interface clauses (feeder, injection, tests, as-built) but no photovoltaic objective: a question, never a default and never a dismissal",
+    "es": "El pliego trae cláusulas de interfaz fotovoltaica (alimentador, inyección, ensayos, conforme a obra) pero ningún objetivo fotovoltaico: una pregunta, nunca un supuesto ni un descarte"
+   },
+   "source": "validation exercises 2026-11-30; docs/governance/phase_0/SCENARIO_LIBRARY.md",
+   "scenarios": [
+    "sc_01"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   }
+  },
+  {
+   "id": "R-ACT-021",
+   "group": "activation",
+   "when": {
+    "discipline": "pv",
+    "state_in": [
+     "conditional"
+    ]
+   },
+   "then": [
+    {
+     "do": "conditional",
+     "discipline": "interconnection"
+    }
+   ],
+   "reason": {
+    "en": "A photovoltaic system that may exist injects somewhere: the interconnection is a question",
+    "es": "Un sistema fotovoltaico que puede existir inyecta en algún punto: la interconexión es una pregunta"
+   },
+   "source": "validation exercises 2026-11-30; docs/governance/phase_0/SCENARIO_LIBRARY.md",
+   "scenarios": [
+    "sc_01"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   }
+  },
+  {
+   "id": "R-EXC-004",
+   "group": "exclusion",
+   "when": {
+    "fact": "source.exists",
+    "equals": "yes"
+   },
+   "then": [
+    {
+     "do": "interface_only",
+     "discipline": "general",
+     "label": "load_base_supplied_by_third_party"
+    }
+   ],
+   "reason": {
+    "en": "The foundation of the supplied equipment is a third-party interface",
+    "es": "La base del equipo suministrado es una interfaz con un tercero"
+   },
+   "source": "validation exercises 2026-11-30; docs/governance/phase_0/SCENARIO_LIBRARY.md",
+   "scenarios": [
+    "sc_01"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   }
+  },
+  {
+   "id": "R-CON-001",
+   "group": "contradictions",
+   "when": {
+    "fact": "source.breaker_rating",
+    "conflict": true
+   },
+   "then": [
+    {
+     "do": "flag_contradiction",
+     "fact": "source.breaker_rating",
+     "blocking": true
+    }
+   ],
+   "reason": {
+    "en": "Two active values for the rating of the source breaker",
+    "es": "Dos valores activos para la capacidad del interruptor de la fuente"
+   },
+   "source": "validation exercises 2026-11-30; docs/governance/phase_0/SCENARIO_LIBRARY.md",
+   "scenarios": [
+    "sc_01"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   }
+  },
+  {
+   "id": "R-CON-002",
+   "group": "contradictions",
+   "when": {
+    "fact": "earthing.scheme",
+    "conflict": true
+   },
+   "then": [
+    {
+     "do": "flag_contradiction",
+     "fact": "earthing.scheme",
+     "blocking": true
+    }
+   ],
+   "reason": {
+    "en": "Two active values for the earthing scheme",
+    "es": "Dos valores activos para el esquema de puesta a tierra"
+   },
+   "source": "validation exercises 2026-11-30; docs/governance/phase_0/SCENARIO_LIBRARY.md",
+   "scenarios": [
+    "sc_01"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   }
+  },
+  {
+   "id": "R-CON-003",
+   "group": "contradictions",
+   "when": {
+    "fact": "source.short_circuit_level",
+    "conflict": true
+   },
+   "then": [
+    {
+     "do": "flag_contradiction",
+     "fact": "source.short_circuit_level",
+     "blocking": true
+    }
+   ],
+   "reason": {
+    "en": "Two active values for the short-circuit level",
+    "es": "Dos valores activos para el nivel de cortocircuito"
+   },
+   "source": "validation exercises 2026-11-30; docs/governance/phase_0/SCENARIO_LIBRARY.md",
+   "scenarios": [
+    "sc_01"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   }
+  },
+  {
+   "id": "R-MIS-001",
+   "group": "missing_facts",
+   "when": {
+    "all": [
+     {
+      "fact": "structure.exists",
+      "equals": "yes"
+     },
+     {
+      "discipline": "pv",
+      "state_in": [
+       "core"
+      ]
+     }
+    ]
+   },
+   "then": [
+    {
+     "do": "need_fact",
+     "fact": "site.location",
+     "blocking": true
+    },
+    {
+     "do": "need_fact",
+     "fact": "site.ownership_and_permission",
+     "blocking": true
+    },
+    {
+     "do": "need_fact",
+     "fact": "structure.current_use",
+     "blocking": true
+    },
+    {
+     "do": "need_fact",
+     "fact": "structure.design_basis",
+     "blocking": true
+    },
+    {
+     "do": "need_fact",
+     "fact": "structure.member_size",
+     "blocking": true
+    },
+    {
+     "do": "need_fact",
+     "fact": "structure.steel_grade",
+     "blocking": true
+    },
+    {
+     "do": "need_fact",
+     "fact": "structure.connections",
+     "blocking": true
+    },
+    {
+     "do": "need_fact",
+     "fact": "structure.condition",
+     "blocking": true
+    },
+    {
+     "do": "need_fact",
+     "fact": "structure.foundations",
+     "blocking": true
+    },
+    {
+     "do": "need_fact",
+     "fact": "structure.width",
+     "blocking": true
+    },
+    {
+     "do": "need_fact",
+     "fact": "structure.azimuth",
+     "blocking": true
+    },
+    {
+     "do": "need_fact",
+     "fact": "objective.pv_target_power",
+     "blocking": true
+    },
+    {
+     "do": "need_fact",
+     "fact": "utility.connection_point",
+     "blocking": true
+    }
+   ],
+   "reason": {
+    "en": "Facts without which an existing structure cannot be assessed for a photovoltaic load",
+    "es": "Hechos sin los cuales no se puede evaluar una estructura existente para una carga fotovoltaica"
+   },
+   "source": "validation exercises 2026-11-30; docs/governance/phase_0/SCENARIO_LIBRARY.md",
+   "scenarios": [
+    "sc_02"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   }
+  },
+  {
+   "id": "R-MIS-002",
+   "group": "missing_facts",
+   "when": {
+    "all": [
+     {
+      "fact": "structure.exists",
+      "equals": "yes"
+     },
+     {
+      "discipline": "pv",
+      "state_in": [
+       "core"
+      ]
+     }
+    ]
+   },
+   "then": [
+    {
+     "do": "need_fact",
+     "fact": "site.obstacles_and_shading",
+     "blocking": false
+    },
+    {
+     "do": "need_fact",
+     "fact": "soil.bearing_capacity",
+     "blocking": false
+    },
+    {
+     "do": "need_fact",
+     "fact": "wind.design_speed",
+     "blocking": false
+    },
+    {
+     "do": "need_fact",
+     "fact": "lightning.flash_density",
+     "blocking": false
+    },
+    {
+     "do": "need_fact",
+     "fact": "site.access_and_shutdown_windows",
+     "blocking": false
+    }
+   ],
+   "reason": {
+    "en": "Facts that refine the work and are derived or confirmed later",
+    "es": "Hechos que afinan el trabajo y se derivan o confirman después"
+   },
+   "source": "validation exercises 2026-11-30; docs/governance/phase_0/SCENARIO_LIBRARY.md",
+   "scenarios": [
+    "sc_02"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   }
+  },
+  {
+   "id": "R-MIS-003",
+   "group": "missing_facts",
+   "when": {
+    "fact": "source.exists",
+    "equals": "yes"
+   },
+   "then": [
+    {
+     "do": "need_fact",
+     "fact": "source.breaker_rating",
+     "blocking": true
+    },
+    {
+     "do": "need_fact",
+     "fact": "source.short_circuit_level",
+     "blocking": true
+    },
+    {
+     "do": "need_fact",
+     "fact": "source.neutral_scheme",
+     "blocking": true
+    },
+    {
+     "do": "need_fact",
+     "fact": "source.busbar_operating_scheme",
+     "blocking": true
+    }
+   ],
+   "reason": {
+    "en": "Facts of an existing source that protection and cable sizing depend on",
+    "es": "Hechos de una fuente existente de los que dependen la protección y el dimensionamiento de cables"
+   },
+   "source": "validation exercises 2026-11-30; docs/governance/phase_0/SCENARIO_LIBRARY.md",
+   "scenarios": [
+    "sc_01"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   }
+  },
+  {
+   "id": "R-MIS-004",
+   "group": "missing_facts",
+   "when": {
+    "all": [
+     {
+      "discipline": "pv",
+      "state_in": [
+       "core"
+      ]
+     },
+     {
+      "fact": "site.land_area",
+      "present": true
+     }
+    ]
+   },
+   "then": [
+    {
+     "do": "need_fact",
+     "fact": "site.location",
+     "blocking": true
+    },
+    {
+     "do": "need_fact",
+     "fact": "site.topography",
+     "blocking": true
+    },
+    {
+     "do": "need_fact",
+     "fact": "soil.bearing_capacity",
+     "blocking": true
+    },
+    {
+     "do": "need_fact",
+     "fact": "utility.voltage",
+     "blocking": true
+    },
+    {
+     "do": "need_fact",
+     "fact": "utility.connection_point",
+     "blocking": true
+    },
+    {
+     "do": "need_fact",
+     "fact": "utility.rules",
+     "blocking": true
+    },
+    {
+     "do": "need_fact",
+     "fact": "site.land_use_restrictions",
+     "blocking": true
+    }
+   ],
+   "reason": {
+    "en": "Facts without which a ground-mounted plant cannot be laid out",
+    "es": "Hechos sin los cuales no se puede proyectar una planta a suelo"
+   },
+   "source": "validation exercises 2026-11-30; docs/governance/phase_0/SCENARIO_LIBRARY.md",
+   "scenarios": [
+    "sc_04"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   }
+  },
+  {
+   "id": "R-MIS-005",
+   "group": "missing_facts",
+   "when": {
+    "discipline": "fire_detection",
+    "state_in": [
+     "core"
+    ]
+   },
+   "then": [
+    {
+     "do": "need_fact",
+     "fact": "fire.applicable_standard",
+     "blocking": true
+    },
+    {
+     "do": "need_fact",
+     "fact": "fire.authority",
+     "blocking": true
+    },
+    {
+     "do": "need_fact",
+     "fact": "building.occupancy_class",
+     "blocking": true
+    },
+    {
+     "do": "need_fact",
+     "fact": "building.fire_compartments",
+     "blocking": true
+    },
+    {
+     "do": "need_fact",
+     "fact": "building.ceiling_heights",
+     "blocking": true
+    }
+   ],
+   "reason": {
+    "en": "Facts of the building and the standard needed to design detection",
+    "es": "Hechos del edificio y de la norma necesarios para proyectar la detección"
+   },
+   "source": "validation exercises 2026-11-30; docs/governance/phase_0/SCENARIO_LIBRARY.md",
+   "scenarios": [
+    "sc_05"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   }
+  },
+  {
+   "id": "R-MIS-006",
+   "group": "missing_facts",
+   "when": {
+    "any": [
+     {
+      "fact": "route.type",
+      "present": true
+     }
+    ]
+   },
+   "then": [
+    {
+     "do": "need_fact",
+     "fact": "route.use_of_existing_structure",
+     "blocking": true
+    },
+    {
+     "do": "need_fact",
+     "fact": "route.existing_tray_capacity",
+     "blocking": false
+    }
+   ],
+   "reason": {
+    "en": "Whether an existing structure carries the route is a question, never an assumption",
+    "es": "Si una estructura existente lleva la traza es una pregunta, nunca un supuesto"
+   },
+   "source": "validation exercises 2026-11-30; docs/governance/phase_0/SCENARIO_LIBRARY.md",
+   "scenarios": [
+    "sc_01"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   }
+  },
+  {
+   "id": "R-STU-001",
+   "group": "studies",
+   "when": {
+    "all": [
+     {
+      "fact": "structure.exists",
+      "equals": "yes"
+     },
+     {
+      "discipline": "pv",
+      "state_in": [
+       "core"
+      ]
+     }
+    ]
+   },
+   "then": [
+    {
+     "do": "require_study",
+     "study": "structural_condition_survey"
+    }
+   ],
+   "reason": {
+    "en": "An existing structure must be inspected before it is loaded",
+    "es": "Una estructura existente debe inspeccionarse antes de cargarla"
+   },
+   "source": "validation exercises 2026-11-30; docs/governance/phase_0/SCENARIO_LIBRARY.md",
+   "scenarios": [
+    "sc_02"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   }
+  },
+  {
+   "id": "R-STU-002",
+   "group": "studies",
+   "when": {
+    "all": [
+     {
+      "fact": "structure.exists",
+      "equals": "yes"
+     },
+     {
+      "discipline": "pv",
+      "state_in": [
+       "core"
+      ]
+     }
+    ]
+   },
+   "then": [
+    {
+     "do": "require_study",
+     "study": "structure_capacity_assessment"
+    }
+   ],
+   "reason": {
+    "en": "The capacity for the added load is the gate of the project",
+    "es": "La capacidad para la carga agregada es la compuerta del proyecto"
+   },
+   "source": "validation exercises 2026-11-30; docs/governance/phase_0/SCENARIO_LIBRARY.md",
+   "scenarios": [
+    "sc_02"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   }
+  },
+  {
+   "id": "R-STU-003",
+   "group": "studies",
+   "when": {
+    "discipline": "lightning",
+    "state_in": [
+     "conditional",
+     "core"
+    ]
+   },
+   "then": [
+    {
+     "do": "require_study",
+     "study": "lightning_risk_assessment"
+    }
+   ],
+   "reason": {
+    "en": "A risk assessment decides the lightning protection",
+    "es": "Una evaluación de riesgo decide la protección contra rayos"
+   },
+   "source": "validation exercises 2026-11-30; docs/governance/phase_0/SCENARIO_LIBRARY.md",
+   "scenarios": [
+    "sc_01",
+    "sc_02"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   }
+  },
+  {
+   "id": "R-STU-004",
+   "group": "studies",
+   "when": {
+    "discipline": "pv",
+    "state_in": [
+     "core"
+    ]
+   },
+   "then": [
+    {
+     "do": "require_study",
+     "study": "pv_yield_study"
+    }
+   ],
+   "reason": {
+    "en": "The energy yield sizes and justifies the plant",
+    "es": "El rendimiento energético dimensiona y justifica la planta"
+   },
+   "source": "validation exercises 2026-11-30; docs/governance/phase_0/SCENARIO_LIBRARY.md",
+   "scenarios": [
+    "sc_02",
+    "sc_04"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   }
+  },
+  {
+   "id": "R-STU-005",
+   "group": "studies",
+   "when": {
+    "discipline": "pv",
+    "state_in": [
+     "core"
+    ]
+   },
+   "then": [
+    {
+     "do": "require_study",
+     "study": "pv_shading_study"
+    }
+   ],
+   "reason": {
+    "en": "Obstacles and rows shade the modules",
+    "es": "Obstáculos y filas sombrean los módulos"
+   },
+   "source": "validation exercises 2026-11-30; docs/governance/phase_0/SCENARIO_LIBRARY.md",
+   "scenarios": [
+    "sc_04"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   }
+  },
+  {
+   "id": "R-STU-006",
+   "group": "studies",
+   "when": {
+    "discipline": "survey",
+    "state_in": [
+     "core"
+    ]
+   },
+   "then": [
+    {
+     "do": "require_study",
+     "study": "site_survey"
+    }
+   ],
+   "reason": {
+    "en": "Geometry, levels and orientation are measured",
+    "es": "Se miden geometría, niveles y orientación"
+   },
+   "source": "validation exercises 2026-11-30; docs/governance/phase_0/SCENARIO_LIBRARY.md",
+   "scenarios": [
+    "sc_02",
+    "sc_04"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   }
+  },
+  {
+   "id": "R-STU-007",
+   "group": "studies",
+   "when": {
+    "discipline": "geotechnical",
+    "state_in": [
+     "core",
+     "conditional"
+    ]
+   },
+   "then": [
+    {
+     "do": "require_study",
+     "study": "soil_investigation"
+    }
+   ],
+   "reason": {
+    "en": "Soil bearing capacity, water table and resistivity",
+    "es": "Capacidad portante, napa y resistividad del suelo"
+   },
+   "source": "validation exercises 2026-11-30; docs/governance/phase_0/SCENARIO_LIBRARY.md",
+   "scenarios": [
+    "sc_04"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   }
+  },
+  {
+   "id": "R-STU-008",
+   "group": "studies",
+   "when": {
+    "discipline": "interconnection",
+    "state_in": [
+     "core",
+     "conditional"
+    ]
+   },
+   "then": [
+    {
+     "do": "require_study",
+     "study": "interconnection_study"
+    }
+   ],
+   "reason": {
+    "en": "The utility decides export and connection conditions",
+    "es": "La distribuidora decide las condiciones de exportación y conexión"
+   },
+   "source": "validation exercises 2026-11-30; docs/governance/phase_0/SCENARIO_LIBRARY.md",
+   "scenarios": [
+    "sc_02",
+    "sc_04"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   }
+  },
+  {
+   "id": "R-STU-009",
+   "group": "studies",
+   "when": {
+    "discipline": "earthing",
+    "state_in": [
+     "core"
+    ]
+   },
+   "then": [
+    {
+     "do": "require_study",
+     "study": "earthing_basis"
+    }
+   ],
+   "reason": {
+    "en": "The earthing scheme and the soil decide the system",
+    "es": "El esquema de tierra y el suelo deciden el sistema"
+   },
+   "source": "validation exercises 2026-11-30; docs/governance/phase_0/SCENARIO_LIBRARY.md",
+   "scenarios": [
+    "sc_01"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   }
+  },
+  {
+   "id": "R-STU-010",
+   "group": "studies",
+   "when": {
+    "discipline": "fire_detection",
+    "state_in": [
+     "core"
+    ]
+   },
+   "then": [
+    {
+     "do": "require_study",
+     "study": "fire_hazard_assessment"
+    }
+   ],
+   "reason": {
+    "en": "The hazard and the standard decide the detection concept",
+    "es": "El peligro y la norma deciden el concepto de detección"
+   },
+   "source": "validation exercises 2026-11-30; docs/governance/phase_0/SCENARIO_LIBRARY.md",
+   "scenarios": [
+    "sc_05"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   }
+  },
+  {
+   "id": "R-STU-011",
+   "group": "studies",
+   "when": {
+    "discipline": "structures",
+    "state_in": [
+     "core"
+    ]
+   },
+   "then": [
+    {
+     "do": "require_study",
+     "study": "wind_assessment"
+    }
+   ],
+   "reason": {
+    "en": "Wind loads need the site data and the geometry",
+    "es": "Las cargas de viento necesitan datos del sitio y geometría"
+   },
+   "source": "validation exercises 2026-11-30; docs/governance/phase_0/SCENARIO_LIBRARY.md",
+   "scenarios": [
+    "sc_02",
+    "sc_04"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   }
+  },
+  {
+   "id": "R-STU-012",
+   "group": "studies",
+   "when": {
+    "discipline": "hse",
+    "state_in": [
+     "core"
+    ]
+   },
+   "then": [
+    {
+     "do": "require_study",
+     "study": "hazard_identification"
+    }
+   ],
+   "reason": {
+    "en": "Work at height or on a live installation needs a hazard review",
+    "es": "El trabajo en altura o en servicio necesita una revisión de peligros"
+   },
+   "source": "validation exercises 2026-11-30; docs/governance/phase_0/SCENARIO_LIBRARY.md",
+   "scenarios": [
+    "sc_01",
+    "sc_02"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   }
+  },
+  {
+   "id": "R-STU-013",
+   "group": "studies",
+   "when": {
+    "discipline": "communications_scada",
+    "state_in": [
+     "core"
+    ]
+   },
+   "then": [
+    {
+     "do": "require_study",
+     "study": "network_architecture"
+    }
+   ],
+   "reason": {
+    "en": "Signals and metering need a network concept",
+    "es": "Las señales y la medición necesitan un concepto de red"
+   },
+   "source": "validation exercises 2026-11-30; docs/governance/phase_0/SCENARIO_LIBRARY.md",
+   "scenarios": [
+    "sc_01",
+    "sc_03"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   }
+  },
+  {
+   "id": "R-STU-014",
+   "group": "studies",
+   "when": {
+    "discipline": "pv",
+    "state_in": [
+     "core"
+    ]
+   },
+   "then": [
+    {
+     "do": "require_study",
+     "study": "pv_layout_options"
+    }
+   ],
+   "reason": {
+    "en": "The layout depends on the allowed area and load",
+    "es": "El layout depende del área y la carga admitidas"
+   },
+   "source": "validation exercises 2026-11-30; docs/governance/phase_0/SCENARIO_LIBRARY.md",
+   "scenarios": [
+    "sc_02",
+    "sc_04"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   }
+  },
+  {
+   "id": "R-GAT-001",
+   "group": "gates",
+   "when": {
+    "all": [
+     {
+      "fact": "structure.exists",
+      "equals": "yes"
+     },
+     {
+      "discipline": "pv",
+      "state_in": [
+       "core"
+      ]
+     }
+    ]
+   },
+   "then": [
+    {
+     "do": "open_gate",
+     "gate": "structure_assessable"
+    }
+   ],
+   "reason": {
+    "en": "Can the structure be assessed for extra load?",
+    "es": "¿Se puede evaluar la estructura para una carga adicional?"
+   },
+   "source": "validation exercises 2026-11-30; docs/governance/phase_0/SCENARIO_LIBRARY.md",
+   "scenarios": [
+    "sc_02"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   }
+  },
+  {
+   "id": "R-GAT-002",
+   "group": "gates",
+   "when": {
+    "all": [
+     {
+      "fact": "structure.exists",
+      "equals": "yes"
+     },
+     {
+      "discipline": "pv",
+      "state_in": [
+       "core"
+      ]
+     }
+    ]
+   },
+   "then": [
+    {
+     "do": "open_gate",
+     "gate": "structure_capacity"
+    }
+   ],
+   "reason": {
+    "en": "Does the structure have spare capacity for the photovoltaic load and wind? If not, a new support structure",
+    "es": "¿Tiene la estructura capacidad remanente para la carga fotovoltaica y el viento? Si no, una estructura de soporte nueva"
+   },
+   "source": "validation exercises 2026-11-30; docs/governance/phase_0/SCENARIO_LIBRARY.md",
+   "scenarios": [
+    "sc_02"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   }
+  },
+  {
+   "id": "R-GAT-003",
+   "group": "gates",
+   "when": {
+    "discipline": "pv",
+    "state_in": [
+     "core"
+    ]
+   },
+   "then": [
+    {
+     "do": "open_gate",
+     "gate": "export_allowed"
+    }
+   ],
+   "reason": {
+    "en": "May the plant export?",
+    "es": "¿Puede exportar la planta?"
+   },
+   "source": "validation exercises 2026-11-30; docs/governance/phase_0/SCENARIO_LIBRARY.md",
+   "scenarios": [
+    "sc_02",
+    "sc_04"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   }
+  },
+  {
+   "id": "R-GAT-004",
+   "group": "gates",
+   "when": {
+    "fact": "source.exists",
+    "equals": "yes"
+   },
+   "then": [
+    {
+     "do": "open_gate",
+     "gate": "source_data_confirmed"
+    }
+   ],
+   "reason": {
+    "en": "Is the data of the existing source confirmed?",
+    "es": "¿Están confirmados los datos de la fuente existente?"
+   },
+   "source": "validation exercises 2026-11-30; docs/governance/phase_0/SCENARIO_LIBRARY.md",
+   "scenarios": [
+    "sc_01"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   }
+  },
+  {
+   "id": "R-GAT-005",
+   "group": "gates",
+   "when": {
+    "all": [
+     {
+      "fact": "structure.exists",
+      "present": true
+     },
+     {
+      "not": {
+       "fact": "structure.exists",
+       "equals": "no"
+      }
+     },
+     {
+      "fact": "route.type",
+      "present": true
+     }
+    ]
+   },
+   "then": [
+    {
+     "do": "open_gate",
+     "gate": "rack_reuse"
+    }
+   ],
+   "reason": {
+    "en": "May the existing structure carry the new route?",
+    "es": "¿Puede la estructura existente llevar la nueva traza?"
+   },
+   "source": "validation exercises 2026-11-30; docs/governance/phase_0/SCENARIO_LIBRARY.md",
+   "scenarios": [
+    "sc_01"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   }
+  },
+  {
+   "id": "R-GAT-006",
+   "group": "gates",
+   "when": {
+    "all": [
+     {
+      "discipline": "pv",
+      "state_in": [
+       "core"
+      ]
+     },
+     {
+      "fact": "site.land_area",
+      "present": true
+     },
+     {
+      "not": {
+       "fact": "structure.exists",
+       "equals": "yes"
+      }
+     }
+    ]
+   },
+   "then": [
+    {
+     "do": "open_gate",
+     "gate": "land_permit"
+    }
+   ],
+   "reason": {
+    "en": "Are the permit and the land use confirmed?",
+    "es": "¿Están confirmados el permiso y el uso del suelo?"
+   },
+   "source": "validation exercises 2026-11-30; docs/governance/phase_0/SCENARIO_LIBRARY.md",
+   "scenarios": [
+    "sc_04"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   }
+  },
+  {
+   "id": "R-GAT-007",
+   "group": "gates",
+   "when": {
+    "discipline": "fire_detection",
+    "state_in": [
+     "core"
+    ]
+   },
+   "then": [
+    {
+     "do": "open_gate",
+     "gate": "fire_standard_confirmed"
+    }
+   ],
+   "reason": {
+    "en": "Has a person confirmed the applicable standard?",
+    "es": "¿Una persona confirmó la norma aplicable?"
+   },
+   "source": "validation exercises 2026-11-30; docs/governance/phase_0/SCENARIO_LIBRARY.md",
+   "scenarios": [
+    "sc_05"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   }
+  },
+  {
+   "id": "R-ASM-001",
+   "group": "assumptions",
+   "when": {
+    "all": [
+     {
+      "fact": "structure.exists",
+      "equals": "yes"
+     },
+     {
+      "fact": "structure.capacity_verdict",
+      "present": false
+     }
+    ]
+   },
+   "then": [
+    {
+     "do": "record_assumption",
+     "assumption": {
+      "en": "The structure is not used for the photovoltaic load until the capacity check passes",
+      "es": "La estructura no se usa para la carga fotovoltaica hasta que la verificación de capacidad apruebe"
+     }
+    }
+   ],
+   "reason": {
+    "en": "No capacity verdict exists yet",
+    "es": "Todavía no existe un dictamen de capacidad"
+   },
+   "source": "validation exercises 2026-11-30; docs/governance/phase_0/SCENARIO_LIBRARY.md",
+   "scenarios": [
+    "sc_02"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   }
+  },
+  {
+   "id": "R-ASM-002",
+   "group": "assumptions",
+   "when": {
+    "all": [
+     {
+      "fact": "source.exists",
+      "equals": "yes"
+     },
+     {
+      "fact": "utility.connection_point",
+      "present": false
+     }
+    ]
+   },
+   "then": [
+    {
+     "do": "record_assumption",
+     "assumption": {
+      "en": "The source is a plant-internal board; no utility study",
+      "es": "La fuente es un tablero interno de la planta; no hay estudio con la distribuidora"
+     }
+    }
+   ],
+   "reason": {
+    "en": "No utility connection point exists",
+    "es": "No hay punto de conexión con la distribuidora"
+   },
+   "source": "validation exercises 2026-11-30; docs/governance/phase_0/SCENARIO_LIBRARY.md",
+   "scenarios": [
+    "sc_01"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   }
+  },
+  {
+   "id": "R-ASM-003",
+   "group": "assumptions",
+   "when": {
+    "all": [
+     {
+      "fact": "route.type",
+      "present": true
+     },
+     {
+      "fact": "route.use_of_existing_structure",
+      "present": false
+     }
+    ]
+   },
+   "then": [
+    {
+     "do": "record_assumption",
+     "assumption": {
+      "en": "The existing structure is not used for the route until the question is answered",
+      "es": "La estructura existente no se usa para la traza hasta responder la pregunta"
+     }
+    }
+   ],
+   "reason": {
+    "en": "The reuse question is open",
+    "es": "La pregunta de reutilización está abierta"
+   },
+   "source": "validation exercises 2026-11-30; docs/governance/phase_0/SCENARIO_LIBRARY.md",
+   "scenarios": [
+    "sc_01"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   }
+  },
+  {
+   "id": "R-ACT-022",
+   "group": "activation",
+   "when": {
+    "discipline": "pv",
+    "state_in": [
+     "core"
+    ]
+   },
+   "then": [
+    {
+     "do": "activate",
+     "discipline": "lv"
+    },
+    {
+     "do": "activate",
+     "discipline": "earthing"
+    },
+    {
+     "do": "activate",
+     "discipline": "civil"
+    }
+   ],
+   "reason": {
+    "en": "A photovoltaic plant needs its low-voltage and DC circuits, its earthing and its civil works (foundations, trenches, supports' bases)",
+    "es": "Una planta fotovoltaica necesita sus circuitos de baja tensión y de corriente continua, su puesta a tierra y su obra civil (fundaciones, zanjas, bases de soportes)"
+   },
+   "source": "PV validation loop 2026-11-30; docs/governance/phase_0/SCENARIO_LIBRARY.md",
+   "scenarios": [
+    "sc_02",
+    "sc_03",
+    "sc_04"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "PV validation loop 2026-11-30 (findings L-008, L-009); docs/governance/PV_VALIDATION_LOOP.md"
+   }
+  },
+  {
+   "id": "R-ACT-023",
+   "group": "activation",
+   "when": {
+    "discipline": "fire_detection",
+    "state_in": [
+     "core"
+    ]
+   },
+   "then": [
+    {
+     "do": "limited",
+     "discipline": "lv"
+    },
+    {
+     "do": "limited",
+     "discipline": "communications_scada"
+    }
+   ],
+   "reason": {
+    "en": "A fire detection system needs a supply circuit and a signal path to its panel, limited to what the system itself requires",
+    "es": "Un sistema de detección de incendio necesita un circuito de alimentación y una vía de señal hasta su central, limitados a lo que el sistema requiere"
+   },
+   "source": "PV validation loop 2026-11-30; docs/governance/phase_0/SCENARIO_LIBRARY.md",
+   "scenarios": [
+    "sc_03",
+    "sc_05"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "PV validation loop 2026-11-30 (findings L-008, L-009); docs/governance/PV_VALIDATION_LOOP.md"
+   }
+  },
+  {
+   "id": "R-ACT-024",
+   "group": "activation",
+   "when": {
+    "all": [
+     {
+      "fact": "structure.exists",
+      "present": true
+     },
+     {
+      "not": {
+       "fact": "structure.exists",
+       "equals": "no"
+      }
+     },
+     {
+      "fact": "route.type",
+      "present": true
+     }
+    ]
+   },
+   "then": [
+    {
+     "do": "activate",
+     "discipline": "structures"
+    }
+   ],
+   "reason": {
+    "en": "An existing structure that may carry a new route or equipment must be assessed",
+    "es": "Una estructura existente que puede llevar una nueva traza o equipos debe evaluarse"
+   },
+   "source": "PV validation loop 2026-11-30; docs/governance/phase_0/SCENARIO_LIBRARY.md",
+   "scenarios": [
+    "sc_01"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "PV validation loop 2026-11-30 (findings L-010, L-011, L-014, L-012); focus on PVW-22 2026-12-01"
+   }
+  },
+  {
+   "id": "R-ACT-025",
+   "group": "activation",
+   "when": {
+    "fact": "route.type",
+    "present": true
+   },
+   "then": [
+    {
+     "do": "conditional",
+     "discipline": "geotechnical"
+    }
+   ],
+   "reason": {
+    "en": "A route may be buried, crossed under a road or need trenches: soil data may be needed",
+    "es": "Una traza puede ser enterrada, cruzar bajo un camino o requerir zanjas: pueden hacer falta datos del suelo"
+   },
+   "source": "PV validation loop 2026-11-30; docs/governance/phase_0/SCENARIO_LIBRARY.md",
+   "scenarios": [
+    "sc_01"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "PV validation loop 2026-11-30 (findings L-010, L-011, L-014, L-012); focus on PVW-22 2026-12-01"
+   }
+  },
+  {
+   "id": "R-MIS-007",
+   "group": "missing_facts",
+   "when": {
+    "discipline": "earthing",
+    "state_in": [
+     "core"
+    ]
+   },
+   "then": [
+    {
+     "do": "need_fact",
+     "fact": "earthing.scheme",
+     "blocking": true
+    }
+   ],
+   "reason": {
+    "en": "The earthing scheme decides the earthing design and the protection",
+    "es": "El esquema de puesta a tierra decide el diseño de la puesta a tierra y la protección"
+   },
+   "source": "PV validation loop 2026-11-30; docs/governance/phase_0/SCENARIO_LIBRARY.md",
+   "scenarios": [
+    "sc_01"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "PV validation loop 2026-11-30 (findings L-010, L-011, L-014, L-012); focus on PVW-22 2026-12-01"
+   }
+  }
+ ]
+}

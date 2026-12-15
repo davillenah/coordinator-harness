@@ -1,0 +1,2879 @@
+{
+ "schema_version": 1,
+ "kind": "fact_catalogue",
+ "note": "Research-Derived, Pending Verification: proposed from the validation exercises of 2026-11-30; nothing here is approved by an agent. Seeded from docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md.",
+ "entries": [
+  {
+   "key": "project.phase",
+   "kind": "choice",
+   "owner_discipline": "general",
+   "supplier": "client",
+   "min_status": "given",
+   "used_by": [
+    "general",
+    "hse",
+    "geotechnical",
+    "civil",
+    "structures",
+    "architecture",
+    "pv",
+    "mv",
+    "lv",
+    "earthing",
+    "lightning",
+    "cable_systems",
+    "fire_detection",
+    "fire_suppression",
+    "communications_scada",
+    "survey",
+    "interconnection"
+   ],
+   "label": {
+    "en": "Project phase",
+    "es": "Fase del proyecto"
+   },
+   "question": {
+    "en": "Please provide: project phase.",
+    "es": "Indique: fase del proyecto."
+   },
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "interface": true
+  },
+  {
+   "key": "project.regulator_or_authority",
+   "kind": "text",
+   "owner_discipline": "general",
+   "supplier": "client",
+   "min_status": "given",
+   "used_by": [
+    "general",
+    "hse",
+    "geotechnical",
+    "civil",
+    "structures",
+    "architecture",
+    "pv",
+    "mv",
+    "lv",
+    "earthing",
+    "lightning",
+    "cable_systems",
+    "fire_detection",
+    "fire_suppression",
+    "communications_scada",
+    "survey",
+    "interconnection"
+   ],
+   "label": {
+    "en": "Regulator or authority of the project",
+    "es": "Ente regulador o autoridad del proyecto"
+   },
+   "question": {
+    "en": "Please provide: regulator or authority of the project.",
+    "es": "Indique: ente regulador o autoridad del proyecto."
+   },
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "interface": true
+  },
+  {
+   "key": "project.client_specification_exists",
+   "kind": "choice",
+   "owner_discipline": "general",
+   "supplier": "client",
+   "min_status": "given",
+   "used_by": [
+    "general",
+    "hse",
+    "geotechnical",
+    "civil",
+    "structures",
+    "architecture",
+    "pv",
+    "mv",
+    "lv",
+    "earthing",
+    "lightning",
+    "cable_systems",
+    "fire_detection",
+    "fire_suppression",
+    "communications_scada",
+    "survey",
+    "interconnection"
+   ],
+   "label": {
+    "en": "A client specification exists",
+    "es": "Existe un pliego o especificación del cliente"
+   },
+   "question": {
+    "en": "Please provide: a client specification exists.",
+    "es": "Indique: existe un pliego o especificación del cliente."
+   },
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "interface": true
+  },
+  {
+   "key": "objective.type",
+   "kind": "choice",
+   "owner_discipline": "general",
+   "supplier": "client",
+   "min_status": "given",
+   "used_by": [
+    "general",
+    "hse",
+    "geotechnical",
+    "civil",
+    "structures",
+    "architecture",
+    "pv",
+    "mv",
+    "lv",
+    "earthing",
+    "lightning",
+    "cable_systems",
+    "fire_detection",
+    "fire_suppression",
+    "communications_scada",
+    "survey",
+    "interconnection"
+   ],
+   "label": {
+    "en": "Objective of the project",
+    "es": "Objetivo del proyecto"
+   },
+   "question": {
+    "en": "Please provide: objective of the project.",
+    "es": "Indique: objetivo del proyecto."
+   },
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "interface": true
+  },
+  {
+   "key": "objective.pv_target_power",
+   "kind": "scalar",
+   "owner_discipline": "general",
+   "supplier": "client",
+   "min_status": "given",
+   "used_by": [
+    "pv",
+    "lv",
+    "mv",
+    "interconnection"
+   ],
+   "label": {
+    "en": "Target photovoltaic power",
+    "es": "Potencia fotovoltaica objetivo"
+   },
+   "question": {
+    "en": "Please provide: target photovoltaic power.",
+    "es": "Indique: potencia fotovoltaica objetivo."
+   },
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "unit": "kWp",
+   "interface": true
+  },
+  {
+   "key": "objective.energy_use",
+   "kind": "choice",
+   "owner_discipline": "general",
+   "supplier": "client",
+   "min_status": "given",
+   "used_by": [
+    "pv",
+    "interconnection"
+   ],
+   "label": {
+    "en": "Use of the energy (self-consumption or export)",
+    "es": "Uso de la energía (autoconsumo o exportación)"
+   },
+   "question": {
+    "en": "Please provide: use of the energy (self-consumption or export).",
+    "es": "Indique: uso de la energía (autoconsumo o exportación)."
+   },
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "interface": true
+  },
+  {
+   "key": "objective.budget_range",
+   "kind": "text",
+   "owner_discipline": "general",
+   "supplier": "client",
+   "min_status": "any",
+   "used_by": [
+    "general"
+   ],
+   "label": {
+    "en": "Budget range",
+    "es": "Rango de presupuesto"
+   },
+   "question": {
+    "en": "Please provide: budget range.",
+    "es": "Indique: rango de presupuesto."
+   },
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   }
+  },
+  {
+   "key": "objective.deadline",
+   "kind": "text",
+   "owner_discipline": "general",
+   "supplier": "client",
+   "min_status": "given",
+   "used_by": [
+    "general"
+   ],
+   "label": {
+    "en": "Deadline",
+    "es": "Plazo"
+   },
+   "question": {
+    "en": "Please provide: deadline.",
+    "es": "Indique: plazo."
+   },
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   }
+  },
+  {
+   "key": "site.location",
+   "kind": "scalar",
+   "owner_discipline": "survey",
+   "supplier": "client",
+   "min_status": "given",
+   "used_by": [
+    "general",
+    "hse",
+    "geotechnical",
+    "civil",
+    "structures",
+    "architecture",
+    "pv",
+    "mv",
+    "lv",
+    "earthing",
+    "lightning",
+    "cable_systems",
+    "fire_detection",
+    "fire_suppression",
+    "communications_scada",
+    "survey",
+    "interconnection"
+   ],
+   "label": {
+    "en": "Site location",
+    "es": "Ubicación del sitio"
+   },
+   "question": {
+    "en": "Please provide: site location.",
+    "es": "Indique: ubicación del sitio."
+   },
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "interface": true
+  },
+  {
+   "key": "site.ownership_and_permission",
+   "kind": "text",
+   "owner_discipline": "general",
+   "supplier": "client",
+   "min_status": "given",
+   "used_by": [
+    "general",
+    "hse",
+    "geotechnical",
+    "civil",
+    "structures",
+    "architecture",
+    "pv",
+    "mv",
+    "lv",
+    "earthing",
+    "lightning",
+    "cable_systems",
+    "fire_detection",
+    "fire_suppression",
+    "communications_scada",
+    "survey",
+    "interconnection"
+   ],
+   "label": {
+    "en": "Ownership of the site and permission to work",
+    "es": "Propiedad del sitio y permiso para trabajar"
+   },
+   "question": {
+    "en": "Please provide: ownership of the site and permission to work.",
+    "es": "Indique: propiedad del sitio y permiso para trabajar."
+   },
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "interface": true
+  },
+  {
+   "key": "site.access_and_shutdown_windows",
+   "kind": "text",
+   "owner_discipline": "hse",
+   "supplier": "client",
+   "min_status": "given",
+   "used_by": [
+    "hse",
+    "civil",
+    "structures",
+    "lv"
+   ],
+   "label": {
+    "en": "Access and shutdown windows",
+    "es": "Accesos y ventanas de parada"
+   },
+   "question": {
+    "en": "Please provide: access and shutdown windows.",
+    "es": "Indique: accesos y ventanas de parada."
+   },
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "interface": true
+  },
+  {
+   "key": "site.existing_services",
+   "kind": "dataset",
+   "owner_discipline": "civil",
+   "supplier": "client",
+   "min_status": "measured",
+   "used_by": [
+    "civil",
+    "cable_systems"
+   ],
+   "label": {
+    "en": "Existing buried and overhead services",
+    "es": "Servicios existentes enterrados y aéreos"
+   },
+   "question": {
+    "en": "Please provide: existing buried and overhead services.",
+    "es": "Indique: servicios existentes enterrados y aéreos."
+   },
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "interface": true
+  },
+  {
+   "key": "site.topography",
+   "kind": "dataset",
+   "owner_discipline": "survey",
+   "supplier": "surveyor",
+   "min_status": "measured",
+   "used_by": [
+    "pv",
+    "structures",
+    "civil",
+    "cable_systems"
+   ],
+   "label": {
+    "en": "Topography and levels",
+    "es": "Topografía y niveles"
+   },
+   "question": {
+    "en": "Please provide: topography and levels.",
+    "es": "Indique: topografía y niveles."
+   },
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "interface": true
+  },
+  {
+   "key": "site.obstacles_and_shading",
+   "kind": "dataset",
+   "owner_discipline": "survey",
+   "supplier": "surveyor",
+   "min_status": "measured",
+   "used_by": [
+    "pv"
+   ],
+   "label": {
+    "en": "Obstacles and shading",
+    "es": "Obstáculos y sombras"
+   },
+   "question": {
+    "en": "Please provide: obstacles and shading.",
+    "es": "Indique: obstáculos y sombras."
+   },
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "interface": true
+  },
+  {
+   "key": "site.land_area",
+   "kind": "scalar",
+   "owner_discipline": "survey",
+   "supplier": "client",
+   "min_status": "given",
+   "used_by": [
+    "pv",
+    "civil"
+   ],
+   "label": {
+    "en": "Available land area",
+    "es": "Superficie de terreno disponible"
+   },
+   "question": {
+    "en": "Please provide: available land area.",
+    "es": "Indique: superficie de terreno disponible."
+   },
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "unit": "m2",
+   "interface": true
+  },
+  {
+   "key": "site.land_use_restrictions",
+   "kind": "text",
+   "owner_discipline": "survey",
+   "supplier": "client",
+   "min_status": "given",
+   "used_by": [
+    "general",
+    "civil"
+   ],
+   "label": {
+    "en": "Land use restrictions and permits",
+    "es": "Restricciones de uso del suelo y permisos"
+   },
+   "question": {
+    "en": "Please provide: land use restrictions and permits.",
+    "es": "Indique: restricciones de uso del suelo y permisos."
+   },
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "interface": true
+  },
+  {
+   "key": "site.altitude",
+   "kind": "scalar",
+   "owner_discipline": "survey",
+   "supplier": "surveyor",
+   "min_status": "given",
+   "used_by": [
+    "pv",
+    "lv"
+   ],
+   "label": {
+    "en": "Altitude",
+    "es": "Altitud"
+   },
+   "question": {
+    "en": "Please provide: altitude.",
+    "es": "Indique: altitud."
+   },
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "unit": "m",
+   "interface": true
+  },
+  {
+   "key": "wind.design_speed",
+   "kind": "scalar",
+   "owner_discipline": "structures",
+   "supplier": "research",
+   "min_status": "derived",
+   "used_by": [
+    "structures",
+    "pv"
+   ],
+   "label": {
+    "en": "Design wind speed",
+    "es": "Velocidad de viento de diseño"
+   },
+   "question": {
+    "en": "Please provide: design wind speed.",
+    "es": "Indique: velocidad de viento de diseño."
+   },
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "unit": "m_per_s",
+   "interface": true
+  },
+  {
+   "key": "wind.exposure",
+   "kind": "choice",
+   "owner_discipline": "structures",
+   "supplier": "surveyor",
+   "min_status": "given",
+   "used_by": [
+    "structures"
+   ],
+   "label": {
+    "en": "Wind exposure category",
+    "es": "Categoría de exposición al viento"
+   },
+   "question": {
+    "en": "Please provide: wind exposure category.",
+    "es": "Indique: categoría de exposición al viento."
+   },
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   }
+  },
+  {
+   "key": "lightning.flash_density",
+   "kind": "scalar",
+   "owner_discipline": "lightning",
+   "supplier": "research",
+   "min_status": "derived",
+   "used_by": [
+    "lightning"
+   ],
+   "label": {
+    "en": "Lightning flash density",
+    "es": "Densidad de descargas atmosféricas"
+   },
+   "question": {
+    "en": "Please provide: lightning flash density.",
+    "es": "Indique: densidad de descargas atmosféricas."
+   },
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "unit": "per_km2_year"
+  },
+  {
+   "key": "climate.temperature_range",
+   "kind": "scalar",
+   "owner_discipline": "pv",
+   "supplier": "research",
+   "min_status": "derived",
+   "used_by": [
+    "pv",
+    "lv"
+   ],
+   "label": {
+    "en": "Temperature range",
+    "es": "Rango de temperatura"
+   },
+   "question": {
+    "en": "Please provide: temperature range.",
+    "es": "Indique: rango de temperatura."
+   },
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "unit": "degC",
+   "interface": true
+  },
+  {
+   "key": "climate.snow_load",
+   "kind": "scalar",
+   "owner_discipline": "structures",
+   "supplier": "research",
+   "min_status": "derived",
+   "used_by": [
+    "structures"
+   ],
+   "label": {
+    "en": "Snow load",
+    "es": "Carga de nieve"
+   },
+   "question": {
+    "en": "Please provide: snow load.",
+    "es": "Indique: carga de nieve."
+   },
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "unit": "kPa"
+  },
+  {
+   "key": "structure.exists",
+   "kind": "choice",
+   "owner_discipline": "structures",
+   "supplier": "client",
+   "min_status": "given",
+   "used_by": [
+    "structures",
+    "pv"
+   ],
+   "label": {
+    "en": "An existing structure exists",
+    "es": "Existe una estructura"
+   },
+   "question": {
+    "en": "Please provide: an existing structure exists.",
+    "es": "Indique: existe una estructura."
+   },
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "interface": true
+  },
+  {
+   "key": "structure.current_use",
+   "kind": "text",
+   "owner_discipline": "structures",
+   "supplier": "client",
+   "min_status": "given",
+   "used_by": [
+    "structures",
+    "hse"
+   ],
+   "label": {
+    "en": "Current use of the structure",
+    "es": "Uso actual de la estructura"
+   },
+   "question": {
+    "en": "Please provide: current use of the structure.",
+    "es": "Indique: uso actual de la estructura."
+   },
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "interface": true
+  },
+  {
+   "key": "structure.owner_and_permission",
+   "kind": "text",
+   "owner_discipline": "general",
+   "supplier": "client",
+   "min_status": "given",
+   "used_by": [
+    "general"
+   ],
+   "label": {
+    "en": "Owner of the structure and permission to load it",
+    "es": "Propietario de la estructura y permiso para cargarla"
+   },
+   "question": {
+    "en": "Please provide: owner of the structure and permission to load it.",
+    "es": "Indique: propietario de la estructura y permiso para cargarla."
+   },
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   }
+  },
+  {
+   "key": "structure.length",
+   "kind": "scalar",
+   "owner_discipline": "structures",
+   "supplier": "surveyor",
+   "min_status": "measured",
+   "used_by": [
+    "pv",
+    "structures"
+   ],
+   "label": {
+    "en": "Structure length",
+    "es": "Longitud de la estructura"
+   },
+   "question": {
+    "en": "Please provide: structure length.",
+    "es": "Indique: longitud de la estructura."
+   },
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "unit": "m",
+   "interface": true
+  },
+  {
+   "key": "structure.width",
+   "kind": "scalar",
+   "owner_discipline": "structures",
+   "supplier": "surveyor",
+   "min_status": "measured",
+   "used_by": [
+    "pv",
+    "structures"
+   ],
+   "label": {
+    "en": "Structure width",
+    "es": "Ancho de la estructura"
+   },
+   "question": {
+    "en": "Please provide: structure width.",
+    "es": "Indique: ancho de la estructura."
+   },
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "unit": "m",
+   "interface": true
+  },
+  {
+   "key": "structure.height",
+   "kind": "scalar",
+   "owner_discipline": "structures",
+   "supplier": "surveyor",
+   "min_status": "measured",
+   "used_by": [
+    "pv",
+    "structures",
+    "lightning",
+    "hse"
+   ],
+   "label": {
+    "en": "Structure height",
+    "es": "Altura de la estructura"
+   },
+   "question": {
+    "en": "Please provide: structure height.",
+    "es": "Indique: altura de la estructura."
+   },
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "unit": "m",
+   "interface": true
+  },
+  {
+   "key": "structure.support_spacing",
+   "kind": "scalar",
+   "owner_discipline": "structures",
+   "supplier": "surveyor",
+   "min_status": "measured",
+   "used_by": [
+    "structures"
+   ],
+   "label": {
+    "en": "Support spacing",
+    "es": "Separación de apoyos"
+   },
+   "question": {
+    "en": "Please provide: support spacing.",
+    "es": "Indique: separación de apoyos."
+   },
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "unit": "m"
+  },
+  {
+   "key": "structure.support_lines",
+   "kind": "scalar",
+   "owner_discipline": "structures",
+   "supplier": "rule",
+   "min_status": "derived",
+   "used_by": [
+    "structures",
+    "pv"
+   ],
+   "label": {
+    "en": "Number of support lines",
+    "es": "Cantidad de líneas de apoyo"
+   },
+   "question": {
+    "en": "Please provide: number of support lines.",
+    "es": "Indique: cantidad de líneas de apoyo."
+   },
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "unit": "count",
+   "interface": true
+  },
+  {
+   "key": "structure.azimuth",
+   "kind": "scalar",
+   "owner_discipline": "structures",
+   "supplier": "surveyor",
+   "min_status": "measured",
+   "used_by": [
+    "pv"
+   ],
+   "label": {
+    "en": "Structure azimuth",
+    "es": "Azimut de la estructura"
+   },
+   "question": {
+    "en": "Please provide: structure azimuth.",
+    "es": "Indique: azimut de la estructura."
+   },
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "unit": "deg",
+   "interface": true
+  },
+  {
+   "key": "structure.member_type",
+   "kind": "choice",
+   "owner_discipline": "structures",
+   "supplier": "client",
+   "min_status": "given",
+   "used_by": [
+    "structures"
+   ],
+   "label": {
+    "en": "Type of members",
+    "es": "Tipo de perfiles"
+   },
+   "question": {
+    "en": "Please provide: type of members.",
+    "es": "Indique: tipo de perfiles."
+   },
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   }
+  },
+  {
+   "key": "structure.member_size",
+   "kind": "text",
+   "owner_discipline": "structures",
+   "supplier": "structural_engineer",
+   "min_status": "measured",
+   "used_by": [
+    "structures"
+   ],
+   "label": {
+    "en": "Size of members",
+    "es": "Tamaño de los perfiles"
+   },
+   "question": {
+    "en": "Please provide: size of members.",
+    "es": "Indique: tamaño de los perfiles."
+   },
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   }
+  },
+  {
+   "key": "structure.steel_grade",
+   "kind": "choice",
+   "owner_discipline": "structures",
+   "supplier": "structural_engineer",
+   "min_status": "measured",
+   "used_by": [
+    "structures"
+   ],
+   "label": {
+    "en": "Steel grade",
+    "es": "Calidad del acero"
+   },
+   "question": {
+    "en": "Please provide: steel grade.",
+    "es": "Indique: calidad del acero."
+   },
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   }
+  },
+  {
+   "key": "structure.connections",
+   "kind": "dataset",
+   "owner_discipline": "structures",
+   "supplier": "structural_engineer",
+   "min_status": "measured",
+   "used_by": [
+    "structures"
+   ],
+   "label": {
+    "en": "Connections and bracing",
+    "es": "Uniones y arriostramientos"
+   },
+   "question": {
+    "en": "Please provide: connections and bracing.",
+    "es": "Indique: uniones y arriostramientos."
+   },
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   }
+  },
+  {
+   "key": "structure.condition",
+   "kind": "text",
+   "owner_discipline": "structures",
+   "supplier": "structural_engineer",
+   "min_status": "measured",
+   "used_by": [
+    "structures",
+    "hse"
+   ],
+   "label": {
+    "en": "Condition of the structure",
+    "es": "Estado de la estructura"
+   },
+   "question": {
+    "en": "Please provide: condition of the structure.",
+    "es": "Indique: estado de la estructura."
+   },
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "interface": true
+  },
+  {
+   "key": "structure.foundations",
+   "kind": "dataset",
+   "owner_discipline": "structures",
+   "supplier": "structural_engineer",
+   "min_status": "measured",
+   "used_by": [
+    "structures",
+    "geotechnical",
+    "civil"
+   ],
+   "label": {
+    "en": "Foundations of the structure",
+    "es": "Fundaciones de la estructura"
+   },
+   "question": {
+    "en": "Please provide: foundations of the structure.",
+    "es": "Indique: fundaciones de la estructura."
+   },
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "interface": true
+  },
+  {
+   "key": "structure.drawings_available",
+   "kind": "choice",
+   "owner_discipline": "structures",
+   "supplier": "client",
+   "min_status": "given",
+   "used_by": [
+    "structures"
+   ],
+   "label": {
+    "en": "Drawings of the structure available",
+    "es": "Planos de la estructura disponibles"
+   },
+   "question": {
+    "en": "Please provide: drawings of the structure available.",
+    "es": "Indique: planos de la estructura disponibles."
+   },
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   }
+  },
+  {
+   "key": "structure.design_basis",
+   "kind": "text",
+   "owner_discipline": "structures",
+   "supplier": "client",
+   "min_status": "given",
+   "used_by": [
+    "structures"
+   ],
+   "label": {
+    "en": "Original design basis of the structure",
+    "es": "Base de diseño original de la estructura"
+   },
+   "question": {
+    "en": "Please provide: original design basis of the structure.",
+    "es": "Indique: base de diseño original de la estructura."
+   },
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   }
+  },
+  {
+   "key": "structure.capacity_verdict",
+   "kind": "choice",
+   "owner_discipline": "structures",
+   "supplier": "discipline",
+   "min_status": "decided",
+   "used_by": [
+    "pv",
+    "structures"
+   ],
+   "label": {
+    "en": "Verdict on the spare capacity of the structure",
+    "es": "Dictamen sobre la capacidad remanente de la estructura"
+   },
+   "question": {
+    "en": "Please provide: verdict on the spare capacity of the structure.",
+    "es": "Indique: dictamen sobre la capacidad remanente de la estructura."
+   },
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "interface": true
+  },
+  {
+   "key": "soil.bearing_capacity",
+   "kind": "scalar",
+   "owner_discipline": "geotechnical",
+   "supplier": "geotechnical_engineer",
+   "min_status": "measured",
+   "used_by": [
+    "civil",
+    "structures",
+    "architecture"
+   ],
+   "label": {
+    "en": "Soil bearing capacity",
+    "es": "Capacidad portante del suelo"
+   },
+   "question": {
+    "en": "Please provide: soil bearing capacity.",
+    "es": "Indique: capacidad portante del suelo."
+   },
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "unit": "kPa",
+   "interface": true
+  },
+  {
+   "key": "soil.water_table",
+   "kind": "scalar",
+   "owner_discipline": "geotechnical",
+   "supplier": "geotechnical_engineer",
+   "min_status": "measured",
+   "used_by": [
+    "civil",
+    "cable_systems",
+    "architecture"
+   ],
+   "label": {
+    "en": "Water table level",
+    "es": "Nivel de la napa freática"
+   },
+   "question": {
+    "en": "Please provide: water table level.",
+    "es": "Indique: nivel de la napa freática."
+   },
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "unit": "m",
+   "interface": true
+  },
+  {
+   "key": "soil.resistivity",
+   "kind": "scalar",
+   "owner_discipline": "geotechnical",
+   "supplier": "geotechnical_engineer",
+   "min_status": "measured",
+   "used_by": [
+    "earthing",
+    "lightning"
+   ],
+   "label": {
+    "en": "Soil resistivity",
+    "es": "Resistividad del suelo"
+   },
+   "question": {
+    "en": "Please provide: soil resistivity.",
+    "es": "Indique: resistividad del suelo."
+   },
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "unit": "ohm_m",
+   "interface": true
+  },
+  {
+   "key": "soil.thermal_resistivity",
+   "kind": "scalar",
+   "owner_discipline": "geotechnical",
+   "supplier": "geotechnical_engineer",
+   "min_status": "measured",
+   "used_by": [
+    "cable_systems"
+   ],
+   "label": {
+    "en": "Soil thermal resistivity",
+    "es": "Resistividad térmica del suelo"
+   },
+   "question": {
+    "en": "Please provide: soil thermal resistivity.",
+    "es": "Indique: resistividad térmica del suelo."
+   },
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "unit": "K_m_per_W",
+   "interface": true
+  },
+  {
+   "key": "soil.corrosivity",
+   "kind": "choice",
+   "owner_discipline": "geotechnical",
+   "supplier": "geotechnical_engineer",
+   "min_status": "measured",
+   "used_by": [
+    "civil",
+    "structures",
+    "earthing"
+   ],
+   "label": {
+    "en": "Soil corrosivity",
+    "es": "Corrosividad del suelo"
+   },
+   "question": {
+    "en": "Please provide: soil corrosivity.",
+    "es": "Indique: corrosividad del suelo."
+   },
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "interface": true
+  },
+  {
+   "key": "soil.profile",
+   "kind": "dataset",
+   "owner_discipline": "geotechnical",
+   "supplier": "geotechnical_engineer",
+   "min_status": "measured",
+   "used_by": [
+    "civil",
+    "structures"
+   ],
+   "label": {
+    "en": "Soil profile",
+    "es": "Perfil del suelo"
+   },
+   "question": {
+    "en": "Please provide: soil profile.",
+    "es": "Indique: perfil del suelo."
+   },
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "interface": true
+  },
+  {
+   "key": "load.description",
+   "kind": "text",
+   "owner_discipline": "lv",
+   "supplier": "client",
+   "min_status": "given",
+   "used_by": [
+    "lv"
+   ],
+   "label": {
+    "en": "Description of the load",
+    "es": "Descripción de la carga"
+   },
+   "question": {
+    "en": "Please provide: description of the load.",
+    "es": "Indique: descripción de la carga."
+   },
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   }
+  },
+  {
+   "key": "load.rated_power",
+   "kind": "scalar",
+   "owner_discipline": "lv",
+   "supplier": "client",
+   "min_status": "given",
+   "used_by": [
+    "lv",
+    "mv"
+   ],
+   "label": {
+    "en": "Rated power of the load",
+    "es": "Potencia nominal de la carga"
+   },
+   "question": {
+    "en": "Please provide: rated power of the load.",
+    "es": "Indique: potencia nominal de la carga."
+   },
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "unit": "kW",
+   "interface": true
+  },
+  {
+   "key": "load.voltage",
+   "kind": "scalar",
+   "owner_discipline": "lv",
+   "supplier": "client",
+   "min_status": "given",
+   "used_by": [
+    "lv"
+   ],
+   "label": {
+    "en": "Supply voltage of the load",
+    "es": "Tensión de alimentación de la carga"
+   },
+   "question": {
+    "en": "Please provide: supply voltage of the load.",
+    "es": "Indique: tensión de alimentación de la carga."
+   },
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "unit": "V"
+  },
+  {
+   "key": "load.simultaneity",
+   "kind": "scalar",
+   "owner_discipline": "lv",
+   "supplier": "client",
+   "min_status": "given",
+   "used_by": [
+    "lv"
+   ],
+   "label": {
+    "en": "Simultaneity of the load",
+    "es": "Simultaneidad de la carga"
+   },
+   "question": {
+    "en": "Please provide: simultaneity of the load.",
+    "es": "Indique: simultaneidad de la carga."
+   },
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "unit": "percent"
+  },
+  {
+   "key": "load.list",
+   "kind": "dataset",
+   "owner_discipline": "lv",
+   "supplier": "client",
+   "min_status": "given",
+   "used_by": [
+    "lv"
+   ],
+   "label": {
+    "en": "Load list",
+    "es": "Lista de cargas"
+   },
+   "question": {
+    "en": "Please provide: load list.",
+    "es": "Indique: lista de cargas."
+   },
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   }
+  },
+  {
+   "key": "source.exists",
+   "kind": "choice",
+   "owner_discipline": "lv",
+   "supplier": "client",
+   "min_status": "given",
+   "used_by": [
+    "lv"
+   ],
+   "label": {
+    "en": "An existing source exists",
+    "es": "Existe una fuente existente"
+   },
+   "question": {
+    "en": "Please provide: an existing source exists.",
+    "es": "Indique: existe una fuente existente."
+   },
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   }
+  },
+  {
+   "key": "source.breaker_rating",
+   "kind": "scalar",
+   "owner_discipline": "lv",
+   "supplier": "client",
+   "min_status": "given",
+   "used_by": [
+    "lv"
+   ],
+   "label": {
+    "en": "Rating of the source breaker",
+    "es": "Capacidad del interruptor de la fuente"
+   },
+   "question": {
+    "en": "Please provide: rating of the source breaker.",
+    "es": "Indique: capacidad del interruptor de la fuente."
+   },
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "unit": "A"
+  },
+  {
+   "key": "source.breaker_breaking_capacity",
+   "kind": "scalar",
+   "owner_discipline": "lv",
+   "supplier": "client",
+   "min_status": "given",
+   "used_by": [
+    "lv"
+   ],
+   "label": {
+    "en": "Breaking capacity of the source breaker",
+    "es": "Poder de corte del interruptor de la fuente"
+   },
+   "question": {
+    "en": "Please provide: breaking capacity of the source breaker.",
+    "es": "Indique: poder de corte del interruptor de la fuente."
+   },
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "unit": "kA"
+  },
+  {
+   "key": "source.short_circuit_level",
+   "kind": "scalar",
+   "owner_discipline": "lv",
+   "supplier": "client",
+   "min_status": "given",
+   "used_by": [
+    "lv",
+    "earthing",
+    "pv",
+    "communications_scada"
+   ],
+   "label": {
+    "en": "Short-circuit level at the source",
+    "es": "Nivel de cortocircuito en la fuente"
+   },
+   "question": {
+    "en": "Please provide: short-circuit level at the source.",
+    "es": "Indique: nivel de cortocircuito en la fuente."
+   },
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "unit": "kA",
+   "interface": true
+  },
+  {
+   "key": "source.neutral_scheme",
+   "kind": "choice",
+   "owner_discipline": "lv",
+   "supplier": "client",
+   "min_status": "given",
+   "used_by": [
+    "lv",
+    "earthing"
+   ],
+   "label": {
+    "en": "Neutral and earthing scheme of the source",
+    "es": "Régimen de neutro y de tierra de la fuente"
+   },
+   "question": {
+    "en": "Please provide: neutral and earthing scheme of the source.",
+    "es": "Indique: régimen de neutro y de tierra de la fuente."
+   },
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "interface": true
+  },
+  {
+   "key": "source.busbar_operating_scheme",
+   "kind": "text",
+   "owner_discipline": "lv",
+   "supplier": "client",
+   "min_status": "given",
+   "used_by": [
+    "lv"
+   ],
+   "label": {
+    "en": "Operating scheme of the busbars",
+    "es": "Esquema de operación de las barras"
+   },
+   "question": {
+    "en": "Please provide: operating scheme of the busbars.",
+    "es": "Indique: esquema de operación de las barras."
+   },
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   }
+  },
+  {
+   "key": "source.voltage",
+   "kind": "scalar",
+   "owner_discipline": "lv",
+   "supplier": "client",
+   "min_status": "given",
+   "used_by": [
+    "lv"
+   ],
+   "label": {
+    "en": "Voltage of the source",
+    "es": "Tensión de la fuente"
+   },
+   "question": {
+    "en": "Please provide: voltage of the source.",
+    "es": "Indique: tensión de la fuente."
+   },
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "unit": "V"
+  },
+  {
+   "key": "utility.connection_point",
+   "kind": "text",
+   "owner_discipline": "interconnection",
+   "supplier": "utility",
+   "min_status": "given",
+   "used_by": [
+    "mv",
+    "lv",
+    "pv"
+   ],
+   "label": {
+    "en": "Connection point to the utility",
+    "es": "Punto de conexión a la distribuidora"
+   },
+   "question": {
+    "en": "Please provide: connection point to the utility.",
+    "es": "Indique: punto de conexión a la distribuidora."
+   },
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "interface": true,
+   "custodian": "mv"
+  },
+  {
+   "key": "utility.voltage",
+   "kind": "scalar",
+   "owner_discipline": "interconnection",
+   "supplier": "utility",
+   "min_status": "given",
+   "used_by": [
+    "mv",
+    "lv",
+    "pv"
+   ],
+   "label": {
+    "en": "Connection voltage",
+    "es": "Tensión de conexión"
+   },
+   "question": {
+    "en": "Please provide: connection voltage.",
+    "es": "Indique: tensión de conexión."
+   },
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "unit": "V",
+   "interface": true,
+   "custodian": "mv"
+  },
+  {
+   "key": "utility.export_limit",
+   "kind": "scalar",
+   "owner_discipline": "interconnection",
+   "supplier": "utility",
+   "min_status": "given",
+   "used_by": [
+    "pv",
+    "communications_scada"
+   ],
+   "label": {
+    "en": "Export limit",
+    "es": "Límite de exportación"
+   },
+   "question": {
+    "en": "Please provide: export limit.",
+    "es": "Indique: límite de exportación."
+   },
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "unit": "kW",
+   "interface": true,
+   "custodian": "mv"
+  },
+  {
+   "key": "utility.rules",
+   "kind": "reference",
+   "owner_discipline": "interconnection",
+   "supplier": "utility",
+   "min_status": "given",
+   "used_by": [
+    "mv",
+    "pv"
+   ],
+   "label": {
+    "en": "Utility connection and export rules",
+    "es": "Reglas de conexión y exportación de la distribuidora"
+   },
+   "question": {
+    "en": "Please provide: utility connection and export rules.",
+    "es": "Indique: reglas de conexión y exportación de la distribuidora."
+   },
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "interface": true,
+   "custodian": "mv"
+  },
+  {
+   "key": "utility.approval_status",
+   "kind": "choice",
+   "owner_discipline": "interconnection",
+   "supplier": "utility",
+   "min_status": "given",
+   "used_by": [
+    "general",
+    "mv",
+    "pv"
+   ],
+   "label": {
+    "en": "Utility approval status",
+    "es": "Estado de aprobación de la distribuidora"
+   },
+   "question": {
+    "en": "Please provide: utility approval status.",
+    "es": "Indique: estado de aprobación de la distribuidora."
+   },
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "interface": true,
+   "custodian": "mv"
+  },
+  {
+   "key": "utility.short_circuit_level",
+   "kind": "scalar",
+   "owner_discipline": "interconnection",
+   "supplier": "utility",
+   "min_status": "given",
+   "used_by": [
+    "mv",
+    "lv",
+    "earthing"
+   ],
+   "label": {
+    "en": "Short-circuit level at the connection point",
+    "es": "Nivel de cortocircuito en el punto de conexión"
+   },
+   "question": {
+    "en": "Please provide: short-circuit level at the connection point.",
+    "es": "Indique: nivel de cortocircuito en el punto de conexión."
+   },
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "unit": "kA",
+   "interface": true,
+   "custodian": "mv"
+  },
+  {
+   "key": "utility.metering_requirements",
+   "kind": "text",
+   "owner_discipline": "interconnection",
+   "supplier": "utility",
+   "min_status": "given",
+   "used_by": [
+    "mv",
+    "communications_scada"
+   ],
+   "label": {
+    "en": "Metering requirements",
+    "es": "Requisitos de medición"
+   },
+   "question": {
+    "en": "Please provide: metering requirements.",
+    "es": "Indique: requisitos de medición."
+   },
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "interface": true,
+   "custodian": "mv"
+  },
+  {
+   "key": "earthing.existing_network",
+   "kind": "dataset",
+   "owner_discipline": "earthing",
+   "supplier": "client",
+   "min_status": "measured",
+   "used_by": [
+    "earthing"
+   ],
+   "label": {
+    "en": "Existing earthing network",
+    "es": "Red de puesta a tierra existente"
+   },
+   "question": {
+    "en": "Please provide: existing earthing network.",
+    "es": "Indique: red de puesta a tierra existente."
+   },
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   }
+  },
+  {
+   "key": "earthing.scheme",
+   "kind": "choice",
+   "owner_discipline": "earthing",
+   "supplier": "client",
+   "min_status": "given",
+   "used_by": [
+    "earthing",
+    "lv"
+   ],
+   "label": {
+    "en": "Earthing scheme to adopt (independent or tied)",
+    "es": "Esquema de puesta a tierra a adoptar (independiente o vinculado)"
+   },
+   "question": {
+    "en": "Please provide: earthing scheme to adopt (independent or tied).",
+    "es": "Indique: esquema de puesta a tierra a adoptar (independiente o vinculado)."
+   },
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "interface": true
+  },
+  {
+   "key": "earthing.target_resistance",
+   "kind": "scalar",
+   "owner_discipline": "earthing",
+   "supplier": "client",
+   "min_status": "given",
+   "used_by": [
+    "earthing"
+   ],
+   "label": {
+    "en": "Target earthing resistance",
+    "es": "Resistencia de puesta a tierra objetivo"
+   },
+   "question": {
+    "en": "Please provide: target earthing resistance.",
+    "es": "Indique: resistencia de puesta a tierra objetivo."
+   },
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "unit": "ohm"
+  },
+  {
+   "key": "lightning.risk_result",
+   "kind": "choice",
+   "owner_discipline": "lightning",
+   "supplier": "discipline",
+   "min_status": "derived",
+   "used_by": [
+    "lightning",
+    "structures",
+    "earthing"
+   ],
+   "label": {
+    "en": "Result of the lightning risk assessment",
+    "es": "Resultado de la evaluación de riesgo de rayos"
+   },
+   "question": {
+    "en": "Please provide: result of the lightning risk assessment.",
+    "es": "Indique: resultado de la evaluación de riesgo de rayos."
+   },
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "interface": true
+  },
+  {
+   "key": "structure.used_as_natural_down_conductor",
+   "kind": "choice",
+   "owner_discipline": "lightning",
+   "supplier": "discipline",
+   "min_status": "decided",
+   "used_by": [
+    "structures",
+    "civil",
+    "earthing",
+    "hse"
+   ],
+   "label": {
+    "en": "Structure used as natural down conductor",
+    "es": "Estructura usada como bajante natural"
+   },
+   "question": {
+    "en": "Please provide: structure used as natural down conductor.",
+    "es": "Indique: estructura usada como bajante natural."
+   },
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "interface": true
+  },
+  {
+   "key": "route.type",
+   "kind": "choice",
+   "owner_discipline": "cable_systems",
+   "supplier": "discipline",
+   "min_status": "given",
+   "used_by": [
+    "cable_systems",
+    "civil"
+   ],
+   "label": {
+    "en": "Type of cable route",
+    "es": "Tipo de traza de cables"
+   },
+   "question": {
+    "en": "Please provide: type of cable route.",
+    "es": "Indique: tipo de traza de cables."
+   },
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "interface": true
+  },
+  {
+   "key": "route.length",
+   "kind": "scalar",
+   "owner_discipline": "cable_systems",
+   "supplier": "surveyor",
+   "min_status": "measured",
+   "used_by": [
+    "cable_systems"
+   ],
+   "label": {
+    "en": "Route length",
+    "es": "Longitud de la traza"
+   },
+   "question": {
+    "en": "Please provide: route length.",
+    "es": "Indique: longitud de la traza."
+   },
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "unit": "m"
+  },
+  {
+   "key": "route.crossings",
+   "kind": "dataset",
+   "owner_discipline": "cable_systems",
+   "supplier": "surveyor",
+   "min_status": "measured",
+   "used_by": [
+    "cable_systems",
+    "civil"
+   ],
+   "label": {
+    "en": "Crossings of the route",
+    "es": "Cruces de la traza"
+   },
+   "question": {
+    "en": "Please provide: crossings of the route.",
+    "es": "Indique: cruces de la traza."
+   },
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "interface": true
+  },
+  {
+   "key": "route.use_of_existing_structure",
+   "kind": "choice",
+   "owner_discipline": "cable_systems",
+   "supplier": "client",
+   "min_status": "decided",
+   "used_by": [
+    "cable_systems",
+    "structures"
+   ],
+   "label": {
+    "en": "Use of an existing structure for the route",
+    "es": "Uso de una estructura existente para la traza"
+   },
+   "question": {
+    "en": "Please provide: use of an existing structure for the route.",
+    "es": "Indique: uso de una estructura existente para la traza."
+   },
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "interface": true
+  },
+  {
+   "key": "route.existing_tray_capacity",
+   "kind": "scalar",
+   "owner_discipline": "cable_systems",
+   "supplier": "client",
+   "min_status": "measured",
+   "used_by": [
+    "cable_systems"
+   ],
+   "label": {
+    "en": "Free capacity of existing trays",
+    "es": "Capacidad libre de las bandejas existentes"
+   },
+   "question": {
+    "en": "Please provide: free capacity of existing trays.",
+    "es": "Indique: capacidad libre de las bandejas existentes."
+   },
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "unit": "percent"
+  },
+  {
+   "key": "foundation.base_reactions",
+   "kind": "scalar",
+   "owner_discipline": "structures",
+   "supplier": "discipline",
+   "min_status": "derived",
+   "used_by": [
+    "civil",
+    "geotechnical"
+   ],
+   "label": {
+    "en": "Reactions at the base of structures",
+    "es": "Reacciones en la base de las estructuras"
+   },
+   "question": {
+    "en": "Please provide: reactions at the base of structures.",
+    "es": "Indique: reacciones en la base de las estructuras."
+   },
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "unit": "kN",
+   "interface": true
+  },
+  {
+   "key": "foundation.anchor_group_layout",
+   "kind": "dataset",
+   "owner_discipline": "structures",
+   "supplier": "discipline",
+   "min_status": "derived",
+   "used_by": [
+    "civil"
+   ],
+   "label": {
+    "en": "Anchor group layout required",
+    "es": "Disposición de anclajes requerida"
+   },
+   "question": {
+    "en": "Please provide: anchor group layout required.",
+    "es": "Indique: disposición de anclajes requerida."
+   },
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "pair": "foundation.embed_provision",
+   "interface": true
+  },
+  {
+   "key": "foundation.embed_provision",
+   "kind": "dataset",
+   "owner_discipline": "civil",
+   "supplier": "discipline",
+   "min_status": "derived",
+   "used_by": [
+    "structures"
+   ],
+   "label": {
+    "en": "Embedded parts provided by civil works",
+    "es": "Piezas embebidas provistas por obra civil"
+   },
+   "question": {
+    "en": "Please provide: embedded parts provided by civil works.",
+    "es": "Indique: piezas embebidas provistas por obra civil."
+   },
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "pair": "foundation.anchor_group_layout",
+   "interface": true
+  },
+  {
+   "key": "route.trench_section_required",
+   "kind": "scalar",
+   "owner_discipline": "cable_systems",
+   "supplier": "discipline",
+   "min_status": "derived",
+   "used_by": [
+    "civil"
+   ],
+   "label": {
+    "en": "Trench section required",
+    "es": "Sección de zanja requerida"
+   },
+   "question": {
+    "en": "Please provide: trench section required.",
+    "es": "Indique: sección de zanja requerida."
+   },
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "unit": "m2",
+   "pair": "route.trench_section_provided",
+   "interface": true
+  },
+  {
+   "key": "route.trench_section_provided",
+   "kind": "scalar",
+   "owner_discipline": "civil",
+   "supplier": "discipline",
+   "min_status": "derived",
+   "used_by": [
+    "cable_systems"
+   ],
+   "label": {
+    "en": "Trench section provided",
+    "es": "Sección de zanja provista"
+   },
+   "question": {
+    "en": "Please provide: trench section provided.",
+    "es": "Indique: sección de zanja provista."
+   },
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "unit": "m2",
+   "pair": "route.trench_section_required",
+   "interface": true
+  },
+  {
+   "key": "foundation.earth_electrode_requirement",
+   "kind": "dataset",
+   "owner_discipline": "earthing",
+   "supplier": "discipline",
+   "min_status": "derived",
+   "used_by": [
+    "civil"
+   ],
+   "label": {
+    "en": "Earth electrode required in foundations",
+    "es": "Electrodo de tierra requerido en fundaciones"
+   },
+   "question": {
+    "en": "Please provide: earth electrode required in foundations.",
+    "es": "Indique: electrodo de tierra requerido en fundaciones."
+   },
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "pair": "foundation.earth_electrode_provision",
+   "interface": true
+  },
+  {
+   "key": "foundation.earth_electrode_provision",
+   "kind": "dataset",
+   "owner_discipline": "civil",
+   "supplier": "discipline",
+   "min_status": "derived",
+   "used_by": [
+    "earthing"
+   ],
+   "label": {
+    "en": "Earth electrode provided in foundations",
+    "es": "Electrodo de tierra provisto en fundaciones"
+   },
+   "question": {
+    "en": "Please provide: earth electrode provided in foundations.",
+    "es": "Indique: electrodo de tierra provisto en fundaciones."
+   },
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "pair": "foundation.earth_electrode_requirement",
+   "interface": true
+  },
+  {
+   "key": "room.dimensions_and_clearances",
+   "kind": "dataset",
+   "owner_discipline": "architecture",
+   "supplier": "discipline",
+   "min_status": "derived",
+   "used_by": [
+    "mv",
+    "lv",
+    "communications_scada",
+    "fire_detection"
+   ],
+   "label": {
+    "en": "Room dimensions and clearances",
+    "es": "Dimensiones y distancias libres del local"
+   },
+   "question": {
+    "en": "Please provide: room dimensions and clearances.",
+    "es": "Indique: dimensiones y distancias libres del local."
+   },
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "interface": true
+  },
+  {
+   "key": "pv.energy_yield",
+   "kind": "scalar",
+   "owner_discipline": "pv",
+   "supplier": "rule",
+   "min_status": "derived",
+   "used_by": [
+    "pv",
+    "interconnection"
+   ],
+   "label": {
+    "en": "Photovoltaic energy yield",
+    "es": "Rendimiento energético fotovoltaico"
+   },
+   "question": {
+    "en": "Please provide: photovoltaic energy yield.",
+    "es": "Indique: rendimiento energético fotovoltaico."
+   },
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "unit": "kWh_per_year",
+   "interface": true
+  },
+  {
+   "key": "pv.shading_loss",
+   "kind": "scalar",
+   "owner_discipline": "pv",
+   "supplier": "rule",
+   "min_status": "derived",
+   "used_by": [
+    "pv"
+   ],
+   "label": {
+    "en": "Photovoltaic shading loss",
+    "es": "Pérdida por sombras fotovoltaica"
+   },
+   "question": {
+    "en": "Please provide: photovoltaic shading loss.",
+    "es": "Indique: pérdida por sombras fotovoltaica."
+   },
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "unit": "percent"
+  },
+  {
+   "key": "building.use",
+   "kind": "choice",
+   "owner_discipline": "architecture",
+   "supplier": "client",
+   "min_status": "given",
+   "used_by": [
+    "fire_detection",
+    "architecture"
+   ],
+   "label": {
+    "en": "Use of the building",
+    "es": "Uso del edificio"
+   },
+   "question": {
+    "en": "Please provide: use of the building.",
+    "es": "Indique: uso del edificio."
+   },
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "interface": true
+  },
+  {
+   "key": "building.state",
+   "kind": "choice",
+   "owner_discipline": "architecture",
+   "supplier": "client",
+   "min_status": "given",
+   "used_by": [
+    "fire_detection"
+   ],
+   "label": {
+    "en": "State of the building (new or existing)",
+    "es": "Estado del edificio (nuevo o existente)"
+   },
+   "question": {
+    "en": "Please provide: state of the building (new or existing).",
+    "es": "Indique: estado del edificio (nuevo o existente)."
+   },
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "interface": true
+  },
+  {
+   "key": "building.floors",
+   "kind": "scalar",
+   "owner_discipline": "architecture",
+   "supplier": "client",
+   "min_status": "given",
+   "used_by": [
+    "fire_detection",
+    "architecture"
+   ],
+   "label": {
+    "en": "Number of floors",
+    "es": "Cantidad de plantas"
+   },
+   "question": {
+    "en": "Please provide: number of floors.",
+    "es": "Indique: cantidad de plantas."
+   },
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "unit": "count",
+   "interface": true
+  },
+  {
+   "key": "building.area",
+   "kind": "scalar",
+   "owner_discipline": "architecture",
+   "supplier": "plan",
+   "min_status": "derived",
+   "used_by": [
+    "fire_detection"
+   ],
+   "label": {
+    "en": "Floor area",
+    "es": "Superficie construida"
+   },
+   "question": {
+    "en": "Please provide: floor area.",
+    "es": "Indique: superficie construida."
+   },
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "unit": "m2",
+   "interface": true
+  },
+  {
+   "key": "building.ceiling_heights",
+   "kind": "dataset",
+   "owner_discipline": "architecture",
+   "supplier": "plan",
+   "min_status": "measured",
+   "used_by": [
+    "fire_detection"
+   ],
+   "label": {
+    "en": "Ceiling heights and types",
+    "es": "Alturas y tipos de cielorraso"
+   },
+   "question": {
+    "en": "Please provide: ceiling heights and types.",
+    "es": "Indique: alturas y tipos de cielorraso."
+   },
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "interface": true
+  },
+  {
+   "key": "building.occupancy_class",
+   "kind": "choice",
+   "owner_discipline": "architecture",
+   "supplier": "client",
+   "min_status": "given",
+   "used_by": [
+    "fire_detection"
+   ],
+   "label": {
+    "en": "Occupancy classification",
+    "es": "Clasificación de ocupación"
+   },
+   "question": {
+    "en": "Please provide: occupancy classification.",
+    "es": "Indique: clasificación de ocupación."
+   },
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "interface": true
+  },
+  {
+   "key": "building.fire_compartments",
+   "kind": "dataset",
+   "owner_discipline": "architecture",
+   "supplier": "architect",
+   "min_status": "given",
+   "used_by": [
+    "fire_detection",
+    "fire_suppression"
+   ],
+   "label": {
+    "en": "Fire compartments",
+    "es": "Compartimentos de incendio"
+   },
+   "question": {
+    "en": "Please provide: fire compartments.",
+    "es": "Indique: compartimentos de incendio."
+   },
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "interface": true
+  },
+  {
+   "key": "fire.applicable_standard",
+   "kind": "reference",
+   "owner_discipline": "general",
+   "supplier": "client",
+   "min_status": "given",
+   "used_by": [
+    "fire_detection",
+    "fire_suppression"
+   ],
+   "label": {
+    "en": "Applicable fire standard",
+    "es": "Norma de incendio aplicable"
+   },
+   "question": {
+    "en": "Please provide: applicable fire standard.",
+    "es": "Indique: norma de incendio aplicable."
+   },
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "interface": true
+  },
+  {
+   "key": "fire.authority",
+   "kind": "text",
+   "owner_discipline": "general",
+   "supplier": "client",
+   "min_status": "given",
+   "used_by": [
+    "fire_detection",
+    "fire_suppression"
+   ],
+   "label": {
+    "en": "Fire authority having jurisdiction",
+    "es": "Autoridad de incendio con jurisdicción"
+   },
+   "question": {
+    "en": "Please provide: fire authority having jurisdiction.",
+    "es": "Indique: autoridad de incendio con jurisdicción."
+   },
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "interface": true
+  },
+  {
+   "key": "fire.detection_required",
+   "kind": "choice",
+   "owner_discipline": "fire_detection",
+   "supplier": "client",
+   "min_status": "given",
+   "used_by": [
+    "fire_detection"
+   ],
+   "label": {
+    "en": "Fire detection required",
+    "es": "Detección de incendio requerida"
+   },
+   "question": {
+    "en": "Please provide: fire detection required.",
+    "es": "Indique: detección de incendio requerida."
+   },
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   }
+  },
+  {
+   "key": "fire.suppression_required",
+   "kind": "choice",
+   "owner_discipline": "fire_suppression",
+   "supplier": "client",
+   "min_status": "given",
+   "used_by": [
+    "fire_suppression"
+   ],
+   "label": {
+    "en": "Fire suppression required",
+    "es": "Supresión de incendio requerida"
+   },
+   "question": {
+    "en": "Please provide: fire suppression required.",
+    "es": "Indique: supresión de incendio requerida."
+   },
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   }
+  },
+  {
+   "key": "fire.detection_zones",
+   "kind": "dataset",
+   "owner_discipline": "fire_detection",
+   "supplier": "discipline",
+   "min_status": "derived",
+   "used_by": [
+    "fire_suppression",
+    "architecture",
+    "communications_scada"
+   ],
+   "label": {
+    "en": "Fire detection zones",
+    "es": "Zonas de detección de incendio"
+   },
+   "question": {
+    "en": "Please provide: fire detection zones.",
+    "es": "Indique: zonas de detección de incendio."
+   },
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "interface": true
+  },
+  {
+   "key": "fire.suppression_zones",
+   "kind": "dataset",
+   "owner_discipline": "fire_suppression",
+   "supplier": "discipline",
+   "min_status": "derived",
+   "used_by": [
+    "fire_detection",
+    "architecture",
+    "communications_scada"
+   ],
+   "label": {
+    "en": "Fire suppression zones",
+    "es": "Zonas de supresión de incendio"
+   },
+   "question": {
+    "en": "Please provide: fire suppression zones.",
+    "es": "Indique: zonas de supresión de incendio."
+   },
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "interface": true
+  },
+  {
+   "key": "fire.release_condition",
+   "kind": "text",
+   "owner_discipline": "fire_suppression",
+   "supplier": "discipline",
+   "min_status": "derived",
+   "used_by": [
+    "fire_detection",
+    "communications_scada",
+    "lv"
+   ],
+   "label": {
+    "en": "Release condition of the suppression",
+    "es": "Condición de descarga de la supresión"
+   },
+   "question": {
+    "en": "Please provide: release condition of the suppression.",
+    "es": "Indique: condición de descarga de la supresión."
+   },
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "pair": "fire.release_signal",
+   "interface": true
+  },
+  {
+   "key": "fire.release_signal",
+   "kind": "text",
+   "owner_discipline": "fire_detection",
+   "supplier": "discipline",
+   "min_status": "derived",
+   "used_by": [
+    "fire_suppression",
+    "communications_scada"
+   ],
+   "label": {
+    "en": "Release signal from detection",
+    "es": "Señal de descarga desde la detección"
+   },
+   "question": {
+    "en": "Please provide: release signal from detection.",
+    "es": "Indique: señal de descarga desde la detección."
+   },
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "pair": "fire.release_condition",
+   "interface": true
+  },
+  {
+   "key": "suppression.pump_load",
+   "kind": "scalar",
+   "owner_discipline": "fire_suppression",
+   "supplier": "discipline",
+   "min_status": "derived",
+   "used_by": [
+    "lv",
+    "mv"
+   ],
+   "label": {
+    "en": "Load of the suppression pump",
+    "es": "Carga de la bomba de supresión"
+   },
+   "question": {
+    "en": "Please provide: load of the suppression pump.",
+    "es": "Indique: carga de la bomba de supresión."
+   },
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "unit": "kW",
+   "interface": true
+  },
+  {
+   "key": "signal.list",
+   "kind": "dataset",
+   "owner_discipline": "communications_scada",
+   "supplier": "discipline",
+   "min_status": "derived",
+   "used_by": [
+    "communications_scada",
+    "lv",
+    "mv",
+    "pv",
+    "fire_detection"
+   ],
+   "label": {
+    "en": "Signal list",
+    "es": "Lista de señales"
+   },
+   "question": {
+    "en": "Please provide: signal list.",
+    "es": "Indique: lista de señales."
+   },
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "interface": true
+  },
+  {
+   "key": "tag.naming_scheme",
+   "kind": "reference",
+   "owner_discipline": "communications_scada",
+   "supplier": "discipline",
+   "min_status": "given",
+   "used_by": [
+    "general",
+    "hse",
+    "geotechnical",
+    "civil",
+    "structures",
+    "architecture",
+    "pv",
+    "mv",
+    "lv",
+    "earthing",
+    "lightning",
+    "cable_systems",
+    "fire_detection",
+    "fire_suppression",
+    "communications_scada",
+    "survey",
+    "interconnection"
+   ],
+   "label": {
+    "en": "Tag naming scheme",
+    "es": "Esquema de nomenclatura de tags"
+   },
+   "question": {
+    "en": "Please provide: tag naming scheme.",
+    "es": "Indique: esquema de nomenclatura de tags."
+   },
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "interface": true
+  },
+  {
+   "key": "auxiliary_power.requirement",
+   "kind": "scalar",
+   "owner_discipline": "communications_scada",
+   "supplier": "discipline",
+   "min_status": "derived",
+   "used_by": [
+    "lv"
+   ],
+   "label": {
+    "en": "Auxiliary power requirement",
+    "es": "Requisito de alimentación auxiliar"
+   },
+   "question": {
+    "en": "Please provide: auxiliary power requirement.",
+    "es": "Indique: requisito de alimentación auxiliar."
+   },
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "unit": "kW",
+   "interface": true
+  },
+  {
+   "key": "network.architecture",
+   "kind": "text",
+   "owner_discipline": "communications_scada",
+   "supplier": "discipline",
+   "min_status": "given",
+   "used_by": [
+    "communications_scada"
+   ],
+   "label": {
+    "en": "Network architecture",
+    "es": "Arquitectura de red"
+   },
+   "question": {
+    "en": "Please provide: network architecture.",
+    "es": "Indique: arquitectura de red."
+   },
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   }
+  },
+  {
+   "key": "existing.asset.<id>.data",
+   "kind": "dataset",
+   "owner_discipline": "general",
+   "supplier": "client",
+   "min_status": "measured",
+   "used_by": [
+    "general",
+    "hse",
+    "geotechnical",
+    "civil",
+    "structures",
+    "architecture",
+    "pv",
+    "mv",
+    "lv",
+    "earthing",
+    "lightning",
+    "cable_systems",
+    "fire_detection",
+    "fire_suppression",
+    "communications_scada",
+    "survey",
+    "interconnection"
+   ],
+   "label": {
+    "en": "Data of an existing asset",
+    "es": "Datos de un activo existente"
+   },
+   "question": {
+    "en": "Please provide: data of an existing asset.",
+    "es": "Indique: datos de un activo existente."
+   },
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "interface": true,
+   "custodian": "per asset"
+  },
+  {
+   "key": "pv.weather_dataset_source",
+   "kind": "choice",
+   "owner_discipline": "pv",
+   "supplier": "research",
+   "min_status": "given",
+   "used_by": [
+    "pv"
+   ],
+   "label": {
+    "en": "Weather dataset source",
+    "es": "Fuente del conjunto de datos meteorológicos"
+   },
+   "question": {
+    "en": "Engineering obtains this (not asked of the owner): weather dataset source (default PVGIS).",
+    "es": "La ingeniería lo obtiene (no se pregunta al dueño): fuente del conjunto de datos meteorológicos (por defecto PVGIS)."
+   },
+   "review": {
+    "status": "approved",
+    "basis": "Owner approval in session 2026-12-01 (workflow stage S08A); values are recorded as pending review per project",
+    "source": "docs/PV_ENGINEERING_WORKFLOW.md S08A; BACKLOG PVW-64"
+   }
+  },
+  {
+   "key": "pv.weather_dataset_version",
+   "kind": "text",
+   "owner_discipline": "pv",
+   "supplier": "research",
+   "min_status": "given",
+   "used_by": [
+    "pv"
+   ],
+   "label": {
+    "en": "Weather dataset version",
+    "es": "Versión del conjunto de datos meteorológicos"
+   },
+   "question": {
+    "en": "Engineering obtains this (not asked of the owner): weather dataset version and years used.",
+    "es": "La ingeniería lo obtiene (no se pregunta al dueño): versión del conjunto de datos meteorológicos y años usados."
+   },
+   "review": {
+    "status": "approved",
+    "basis": "Owner approval in session 2026-12-01 (workflow stage S08A); values are recorded as pending review per project",
+    "source": "docs/PV_ENGINEERING_WORKFLOW.md S08A; BACKLOG PVW-64"
+   }
+  },
+  {
+   "key": "pv.weather_dataset_coordinates",
+   "kind": "text",
+   "owner_discipline": "pv",
+   "supplier": "research",
+   "min_status": "given",
+   "used_by": [
+    "pv"
+   ],
+   "label": {
+    "en": "Weather dataset coordinates",
+    "es": "Coordenadas del conjunto de datos meteorológicos"
+   },
+   "question": {
+    "en": "Engineering obtains this (not asked of the owner): latitude and longitude of the weather request.",
+    "es": "La ingeniería lo obtiene (no se pregunta al dueño): latitud y longitud de la consulta meteorológica."
+   },
+   "review": {
+    "status": "approved",
+    "basis": "Owner approval in session 2026-12-01 (workflow stage S08A); values are recorded as pending review per project",
+    "source": "docs/PV_ENGINEERING_WORKFLOW.md S08A; BACKLOG PVW-64"
+   }
+  },
+  {
+   "key": "pv.weather_dataset_date",
+   "kind": "text",
+   "owner_discipline": "pv",
+   "supplier": "research",
+   "min_status": "given",
+   "used_by": [
+    "pv"
+   ],
+   "label": {
+    "en": "Weather dataset request date",
+    "es": "Fecha de consulta del conjunto de datos meteorológicos"
+   },
+   "question": {
+    "en": "Engineering obtains this (not asked of the owner): date of the weather request.",
+    "es": "La ingeniería lo obtiene (no se pregunta al dueño): fecha de la consulta meteorológica."
+   },
+   "review": {
+    "status": "approved",
+    "basis": "Owner approval in session 2026-12-01 (workflow stage S08A); values are recorded as pending review per project",
+    "source": "docs/PV_ENGINEERING_WORKFLOW.md S08A; BACKLOG PVW-64"
+   }
+  }
+ ]
+}

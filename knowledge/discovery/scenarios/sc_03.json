@@ -1,0 +1,94 @@
+{
+ "schema_version": 1,
+ "id": "sc_03",
+ "title": {
+  "en": "Large multidisciplinary EPC project",
+  "es": "Proyecto EPC multidisciplinario de gran escala"
+ },
+ "origin": "fictional",
+ "facts": [
+  {
+   "key": "objective.type",
+   "status": "given",
+   "value": "photovoltaic generation"
+  },
+  {
+   "key": "structure.exists",
+   "status": "given",
+   "value": "yes"
+  },
+  {
+   "key": "utility.voltage",
+   "status": "given",
+   "value": 13200
+  },
+  {
+   "key": "fire.detection_required",
+   "status": "given",
+   "value": "yes"
+  },
+  {
+   "key": "fire.suppression_required",
+   "status": "given",
+   "value": "yes"
+  },
+  {
+   "key": "building.use",
+   "status": "given",
+   "value": "substation building"
+  },
+  {
+   "key": "signal.list",
+   "status": "assumed",
+   "value": "to be built from all producers"
+  }
+ ],
+ "inputs": [
+  {
+   "name": "tender package",
+   "format": "mixed",
+   "readable": true,
+   "delivered": true
+  }
+ ],
+ "expected": {
+  "classification": "multidisciplinary_epc_project",
+  "disciplines": {
+   "pv": "core",
+   "mv": "core",
+   "structures": "core",
+   "civil": "core",
+   "architecture": "conditional",
+   "fire_detection": "core",
+   "fire_suppression": "core",
+   "communications_scada": "core",
+   "lv": "core",
+   "earthing": "core",
+   "lightning": "conditional",
+   "geotechnical": "conditional",
+   "hse": "core",
+   "survey": "core"
+  },
+  "blocking_facts": [
+   "site.location",
+   "structure.member_size",
+   "utility.connection_point"
+  ],
+  "readiness": {
+   "pv": "blocked",
+   "mv": "blocked",
+   "structures": "blocked",
+   "civil": "blocked",
+   "fire_detection": "blocked",
+   "fire_suppression": "blocked"
+  }
+ },
+ "review": {
+  "status": "pending_review",
+  "basis": "Proposed expected results, pending owner confirmation (OD-20)",
+  "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+ },
+ "threshold_fixtures": {
+  "thr.mv_activation_voltage": 1000
+ }
+}

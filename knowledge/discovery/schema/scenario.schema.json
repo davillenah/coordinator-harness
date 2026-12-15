@@ -1,0 +1,244 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Discovery scenario",
+ "type": "object",
+ "required": [
+  "schema_version",
+  "id",
+  "title",
+  "origin",
+  "facts",
+  "expected",
+  "review"
+ ],
+ "additionalProperties": false,
+ "properties": {
+  "schema_version": {
+   "const": 1
+  },
+  "id": {
+   "type": "string",
+   "pattern": "^sc_[0-9]{2}$"
+  },
+  "title": {
+   "type": "object",
+   "required": [
+    "en",
+    "es"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "en": {
+     "type": "string",
+     "minLength": 1
+    },
+    "es": {
+     "type": "string",
+     "minLength": 1
+    }
+   }
+  },
+  "origin": {
+   "enum": [
+    "real_rewritten_generic",
+    "owner_example_generic",
+    "fictional"
+   ]
+  },
+  "facts": {
+   "type": "array",
+   "items": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "input fact",
+    "type": "object",
+    "required": [
+     "key",
+     "status"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "key": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_<>]+)+$"
+     },
+     "status": {
+      "enum": [
+       "unknown",
+       "given",
+       "observed",
+       "measured",
+       "derived",
+       "assumed",
+       "decided",
+       "not_applicable"
+      ]
+     },
+     "value": {},
+     "values": {
+      "type": "array"
+     },
+     "precision": {
+      "enum": [
+       "exact",
+       "approximate",
+       "range"
+      ]
+     },
+     "review": {
+      "enum": [
+       "reviewed",
+       "unreviewed"
+      ]
+     },
+     "note": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "inputs": {
+   "type": "array",
+   "items": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "received item",
+    "type": "object",
+    "required": [
+     "name",
+     "readable"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "format": {
+      "type": "string"
+     },
+     "readable": {
+      "type": "boolean"
+     },
+     "send_instead": {
+      "type": "string"
+     },
+     "delivered": {
+      "type": "boolean"
+     }
+    }
+   }
+  },
+  "expected": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "title": "expected",
+   "type": "object",
+   "required": [
+    "classification",
+    "disciplines",
+    "blocking_facts",
+    "readiness"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "classification": {
+     "type": "string"
+    },
+    "disciplines": {
+     "type": "object",
+     "additionalProperties": {
+      "enum": [
+       "core",
+       "conditional",
+       "limited",
+       "interface_only",
+       "excluded",
+       "not_applicable"
+      ]
+     }
+    },
+    "blocking_facts": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_<>]+)+$"
+     }
+    },
+    "refinable_facts": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_<>]+)+$"
+     }
+    },
+    "contradictions": {
+     "type": "array",
+     "items": {
+      "enum": [
+       "conflicting_facts",
+       "other_type_requirement",
+       "unreadable_input",
+       "missing_document"
+      ]
+     }
+    },
+    "chains": {
+     "type": "array",
+     "items": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^[a-z][a-z0-9_]*$"
+      }
+     }
+    },
+    "gates": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+     }
+    },
+    "readiness": {
+     "type": "object",
+     "additionalProperties": {
+      "enum": [
+       "ready",
+       "partially_ready",
+       "blocked",
+       "not_active"
+      ]
+     }
+    }
+   }
+  },
+  "review": {
+   "type": "object",
+   "required": [
+    "status",
+    "basis"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "status": {
+     "enum": [
+      "pending_review",
+      "reviewed",
+      "approved"
+     ]
+    },
+    "basis": {
+     "type": "string",
+     "minLength": 1
+    },
+    "source": {
+     "type": "string"
+    }
+   }
+  },
+  "threshold_fixtures": {
+   "type": "object",
+   "description": "Test fixture only: values given to owner-pending thresholds so that the scenario can be evaluated. They are not the owner's values and never feed an engine.",
+   "additionalProperties": {
+    "type": "number"
+   }
+  }
+ }
+}

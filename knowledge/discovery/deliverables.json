@@ -1,0 +1,1294 @@
+{
+ "schema_version": 1,
+ "kind": "deliverables",
+ "note": "Research-Derived, Pending Verification: proposed from the validation exercises of 2026-11-30; nothing here is approved by an agent.",
+ "entries": [
+  {
+   "id": "discovery_report",
+   "title": {
+    "en": "Engineering Discovery Report",
+    "es": "Informe de Descubrimiento de Ingeniería"
+   },
+   "document_class": "discovery",
+   "phase": "discovery",
+   "folder": "02_discovery",
+   "produced_by": [
+    "discovery"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "disciplines": [
+    "general"
+   ],
+   "formats": [
+    "docx",
+    "pdf"
+   ],
+   "naming_type": "RPT"
+  },
+  {
+   "id": "information_request_list",
+   "title": {
+    "en": "Information Request List",
+    "es": "Lista de pedidos de información"
+   },
+   "document_class": "discovery",
+   "phase": "discovery",
+   "folder": "02_discovery",
+   "produced_by": [
+    "discovery"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "disciplines": [
+    "general"
+   ],
+   "formats": [
+    "docx",
+    "pdf"
+   ],
+   "naming_type": "LST"
+  },
+  {
+   "id": "study_plan",
+   "title": {
+    "en": "Study Plan",
+    "es": "Plan de estudios"
+   },
+   "document_class": "discovery",
+   "phase": "discovery",
+   "folder": "02_discovery",
+   "produced_by": [
+    "discovery"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "disciplines": [
+    "general"
+   ],
+   "formats": [
+    "docx",
+    "pdf"
+   ],
+   "naming_type": "RPT"
+  },
+  {
+   "id": "deliverables_plan",
+   "title": {
+    "en": "Deliverables Plan",
+    "es": "Plan de entregables"
+   },
+   "document_class": "discovery",
+   "phase": "discovery",
+   "folder": "02_discovery",
+   "produced_by": [
+    "discovery"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "disciplines": [
+    "general"
+   ],
+   "formats": [
+    "docx",
+    "pdf"
+   ],
+   "naming_type": "RPT"
+  },
+  {
+   "id": "survey_report",
+   "title": {
+    "en": "Site survey report",
+    "es": "Informe de relevamiento del sitio"
+   },
+   "document_class": "study",
+   "phase": "studies",
+   "folder": "03_studies",
+   "produced_by": [
+    "site_survey"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "disciplines": [
+    "survey"
+   ],
+   "formats": [
+    "docx",
+    "pdf"
+   ],
+   "naming_type": "RPT"
+  },
+  {
+   "id": "structural_condition_report",
+   "title": {
+    "en": "Structure condition report",
+    "es": "Informe del estado de la estructura"
+   },
+   "document_class": "study",
+   "phase": "studies",
+   "folder": "03_studies",
+   "produced_by": [
+    "structural_condition_survey"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "disciplines": [
+    "structures"
+   ],
+   "formats": [
+    "docx",
+    "pdf"
+   ],
+   "naming_type": "RPT"
+  },
+  {
+   "id": "capacity_assessment_report",
+   "title": {
+    "en": "Structure capacity assessment",
+    "es": "Evaluación de capacidad de la estructura"
+   },
+   "document_class": "study",
+   "phase": "studies",
+   "folder": "03_studies",
+   "produced_by": [
+    "structure_capacity_assessment"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "disciplines": [
+    "structures"
+   ],
+   "formats": [
+    "docx",
+    "pdf"
+   ],
+   "naming_type": "RPT"
+  },
+  {
+   "id": "wind_assessment_report",
+   "title": {
+    "en": "Wind assessment",
+    "es": "Evaluación de viento"
+   },
+   "document_class": "study",
+   "phase": "studies",
+   "folder": "03_studies",
+   "produced_by": [
+    "wind_assessment"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "disciplines": [
+    "structures"
+   ],
+   "formats": [
+    "docx",
+    "pdf"
+   ],
+   "naming_type": "RPT"
+  },
+  {
+   "id": "lightning_risk_report",
+   "title": {
+    "en": "Lightning risk assessment",
+    "es": "Evaluación de riesgo de rayos"
+   },
+   "document_class": "study",
+   "phase": "studies",
+   "folder": "03_studies",
+   "produced_by": [
+    "lightning_risk_assessment"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "disciplines": [
+    "lightning"
+   ],
+   "formats": [
+    "docx",
+    "pdf"
+   ],
+   "naming_type": "RPT"
+  },
+  {
+   "id": "earthing_basis_report",
+   "title": {
+    "en": "Earthing basis",
+    "es": "Base de puesta a tierra"
+   },
+   "document_class": "study",
+   "phase": "studies",
+   "folder": "03_studies",
+   "produced_by": [
+    "earthing_basis"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "disciplines": [
+    "earthing"
+   ],
+   "formats": [
+    "docx",
+    "pdf"
+   ],
+   "naming_type": "RPT"
+  },
+  {
+   "id": "pv_yield_report",
+   "title": {
+    "en": "Photovoltaic yield study",
+    "es": "Estudio de rendimiento fotovoltaico"
+   },
+   "document_class": "study",
+   "phase": "studies",
+   "folder": "03_studies",
+   "produced_by": [
+    "pv_yield_study",
+    "pv_shading_study"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "disciplines": [
+    "pv"
+   ],
+   "formats": [
+    "docx",
+    "pdf"
+   ],
+   "naming_type": "RPT"
+  },
+  {
+   "id": "soil_report_review",
+   "title": {
+    "en": "Soil investigation review",
+    "es": "Revisión del estudio de suelo"
+   },
+   "document_class": "study",
+   "phase": "studies",
+   "folder": "03_studies",
+   "produced_by": [
+    "soil_investigation"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "disciplines": [
+    "geotechnical"
+   ],
+   "formats": [
+    "docx",
+    "pdf"
+   ],
+   "naming_type": "RPT"
+  },
+  {
+   "id": "interconnection_study_report",
+   "title": {
+    "en": "Interconnection study",
+    "es": "Estudio de interconexión"
+   },
+   "document_class": "study",
+   "phase": "studies",
+   "folder": "03_studies",
+   "produced_by": [
+    "interconnection_study"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "disciplines": [
+    "interconnection"
+   ],
+   "formats": [
+    "docx",
+    "pdf"
+   ],
+   "naming_type": "RPT"
+  },
+  {
+   "id": "fire_hazard_report",
+   "title": {
+    "en": "Fire hazard assessment",
+    "es": "Evaluación del peligro de incendio"
+   },
+   "document_class": "study",
+   "phase": "studies",
+   "folder": "03_studies",
+   "produced_by": [
+    "fire_hazard_assessment"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "disciplines": [
+    "fire_detection"
+   ],
+   "formats": [
+    "docx",
+    "pdf"
+   ],
+   "naming_type": "RPT"
+  },
+  {
+   "id": "electrical_calculation_report",
+   "title": {
+    "en": "Electrical calculation report",
+    "es": "Memoria de cálculo eléctrica"
+   },
+   "document_class": "calculation",
+   "phase": "calculations",
+   "folder": "04_calculations",
+   "produced_by": [
+    "short_circuit_calculation",
+    "cable_sizing_calculation",
+    "protection_selectivity_calculation",
+    "arc_flash_calculation",
+    "load_schedule_calculation"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "disciplines": [
+    "lv"
+   ],
+   "formats": [
+    "docx",
+    "pdf",
+    "xlsx"
+   ],
+   "naming_type": "CAL"
+  },
+  {
+   "id": "structural_calculation_report",
+   "title": {
+    "en": "Structural calculation report",
+    "es": "Memoria de cálculo estructural"
+   },
+   "document_class": "calculation",
+   "phase": "calculations",
+   "folder": "04_calculations",
+   "produced_by": [
+    "wind_loads_calculation",
+    "structure_member_check"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "disciplines": [
+    "structures"
+   ],
+   "formats": [
+    "docx",
+    "pdf",
+    "xlsx"
+   ],
+   "naming_type": "CAL"
+  },
+  {
+   "id": "pv_calculation_report",
+   "title": {
+    "en": "Photovoltaic calculation report",
+    "es": "Memoria de cálculo fotovoltaica"
+   },
+   "document_class": "calculation",
+   "phase": "calculations",
+   "folder": "04_calculations",
+   "produced_by": [
+    "pv_string_sizing"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "disciplines": [
+    "pv"
+   ],
+   "formats": [
+    "docx",
+    "pdf",
+    "xlsx"
+   ],
+   "naming_type": "CAL"
+  },
+  {
+   "id": "earthing_lightning_calculation_report",
+   "title": {
+    "en": "Earthing and lightning calculation report",
+    "es": "Memoria de cálculo de tierra y rayos"
+   },
+   "document_class": "calculation",
+   "phase": "calculations",
+   "folder": "04_calculations",
+   "produced_by": [
+    "earthing_calculation",
+    "lightning_protection_level"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "disciplines": [
+    "earthing",
+    "lightning"
+   ],
+   "formats": [
+    "docx",
+    "pdf",
+    "xlsx"
+   ],
+   "naming_type": "CAL"
+  },
+  {
+   "id": "civil_calculation_report",
+   "title": {
+    "en": "Civil calculation report",
+    "es": "Memoria de cálculo civil"
+   },
+   "document_class": "calculation",
+   "phase": "calculations",
+   "folder": "04_calculations",
+   "produced_by": [
+    "foundation_design_calculation",
+    "chamber_structural_check"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "disciplines": [
+    "civil"
+   ],
+   "formats": [
+    "docx",
+    "pdf",
+    "xlsx"
+   ],
+   "naming_type": "CAL"
+  },
+  {
+   "id": "fire_detection_calculation_report",
+   "title": {
+    "en": "Fire detection calculation report",
+    "es": "Memoria de cálculo de detección de incendio"
+   },
+   "document_class": "calculation",
+   "phase": "calculations",
+   "folder": "04_calculations",
+   "produced_by": [
+    "fire_detection_layout_calculation",
+    "battery_and_circuit_calculation"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "disciplines": [
+    "fire_detection"
+   ],
+   "formats": [
+    "docx",
+    "pdf",
+    "xlsx"
+   ],
+   "naming_type": "CAL"
+  },
+  {
+   "id": "pv_layout",
+   "title": {
+    "en": "Photovoltaic layout",
+    "es": "Layout fotovoltaico"
+   },
+   "document_class": "drawing",
+   "phase": "design",
+   "folder": "05_design",
+   "produced_by": [
+    "pv_string_sizing",
+    "pv_yield_study",
+    "pv_layout_options"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "disciplines": [
+    "pv"
+   ],
+   "formats": [
+    "dxf",
+    "pdf"
+   ],
+   "naming_type": "PLN"
+  },
+  {
+   "id": "single_line_diagram",
+   "title": {
+    "en": "Single-line diagram",
+    "es": "Diagrama unifilar"
+   },
+   "document_class": "drawing",
+   "phase": "design",
+   "folder": "05_design",
+   "produced_by": [
+    "cable_sizing_calculation",
+    "protection_selectivity_calculation"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "disciplines": [
+    "lv"
+   ],
+   "formats": [
+    "dxf",
+    "pdf"
+   ],
+   "naming_type": "SLD"
+  },
+  {
+   "id": "multi_line_diagram",
+   "title": {
+    "en": "Multi-line diagram of the board",
+    "es": "Diagrama multifilar del tablero"
+   },
+   "document_class": "drawing",
+   "phase": "design",
+   "folder": "05_design",
+   "produced_by": [
+    "cable_sizing_calculation"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "disciplines": [
+    "lv"
+   ],
+   "formats": [
+    "dxf",
+    "pdf"
+   ],
+   "naming_type": "MLD"
+  },
+  {
+   "id": "support_details",
+   "title": {
+    "en": "Support and fixing details",
+    "es": "Detalles de soportes y fijaciones"
+   },
+   "document_class": "drawing",
+   "phase": "design",
+   "folder": "05_design",
+   "produced_by": [
+    "structure_member_check"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "disciplines": [
+    "structures"
+   ],
+   "formats": [
+    "dxf",
+    "pdf"
+   ],
+   "naming_type": "DET"
+  },
+  {
+   "id": "earthing_layout",
+   "title": {
+    "en": "Earthing layout",
+    "es": "Layout de puesta a tierra"
+   },
+   "document_class": "drawing",
+   "phase": "design",
+   "folder": "05_design",
+   "produced_by": [
+    "earthing_calculation"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "disciplines": [
+    "earthing"
+   ],
+   "formats": [
+    "dxf",
+    "pdf"
+   ],
+   "naming_type": "PLN"
+  },
+  {
+   "id": "lightning_layout",
+   "title": {
+    "en": "Lightning protection layout",
+    "es": "Layout de protección contra rayos"
+   },
+   "document_class": "drawing",
+   "phase": "design",
+   "folder": "05_design",
+   "produced_by": [
+    "lightning_protection_level"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "disciplines": [
+    "lightning"
+   ],
+   "formats": [
+    "dxf",
+    "pdf"
+   ],
+   "naming_type": "PLN"
+  },
+  {
+   "id": "cable_route_plan",
+   "title": {
+    "en": "Cable route plan",
+    "es": "Plano de traza de cables"
+   },
+   "document_class": "drawing",
+   "phase": "design",
+   "folder": "05_design",
+   "produced_by": [
+    "route_selection"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "disciplines": [
+    "cable_systems"
+   ],
+   "formats": [
+    "dxf",
+    "pdf"
+   ],
+   "naming_type": "PLN"
+  },
+  {
+   "id": "fire_device_layout",
+   "title": {
+    "en": "Fire detection device layout",
+    "es": "Layout de dispositivos de detección de incendio"
+   },
+   "document_class": "drawing",
+   "phase": "design",
+   "folder": "05_design",
+   "produced_by": [
+    "fire_detection_layout_calculation"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "disciplines": [
+    "fire_detection"
+   ],
+   "formats": [
+    "dxf",
+    "pdf"
+   ],
+   "naming_type": "PLN"
+  },
+  {
+   "id": "basis_of_design",
+   "title": {
+    "en": "Basis of design",
+    "es": "Bases de diseño"
+   },
+   "document_class": "report",
+   "phase": "design",
+   "folder": "05_design",
+   "produced_by": [
+    "discovery"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "disciplines": [
+    "general"
+   ],
+   "formats": [
+    "docx",
+    "pdf"
+   ],
+   "naming_type": "RPT"
+  },
+  {
+   "id": "cause_effect_matrix",
+   "title": {
+    "en": "Fire cause-and-effect matrix",
+    "es": "Matriz de causa y efecto de incendio"
+   },
+   "document_class": "report",
+   "phase": "design",
+   "folder": "05_design",
+   "produced_by": [
+    "fire_detection_layout_calculation"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "disciplines": [
+    "fire_detection"
+   ],
+   "formats": [
+    "docx",
+    "pdf",
+    "xlsx"
+   ],
+   "naming_type": "RPT"
+  },
+  {
+   "id": "om_plan",
+   "title": {
+    "en": "Operation and maintenance plan",
+    "es": "Plan de operación y mantenimiento"
+   },
+   "document_class": "report",
+   "phase": "design",
+   "folder": "05_design",
+   "produced_by": [
+    "pv_yield_study"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "disciplines": [
+    "pv"
+   ],
+   "formats": [
+    "docx",
+    "pdf"
+   ],
+   "naming_type": "RPT"
+  },
+  {
+   "id": "technical_specification",
+   "title": {
+    "en": "Technical specification",
+    "es": "Especificación técnica"
+   },
+   "document_class": "specification",
+   "phase": "design",
+   "folder": "05_design",
+   "produced_by": [
+    "discovery"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "disciplines": [
+    "general"
+   ],
+   "formats": [
+    "docx",
+    "pdf"
+   ],
+   "naming_type": "SPC"
+  },
+  {
+   "id": "plant_model",
+   "title": {
+    "en": "Coordinated 3D model",
+    "es": "Modelo 3D coordinado"
+   },
+   "document_class": "model",
+   "phase": "design",
+   "folder": "06_models",
+   "produced_by": [
+    "pv_string_sizing",
+    "structure_member_check"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "disciplines": [
+    "pv",
+    "structures"
+   ],
+   "formats": [
+    "step",
+    "ifc"
+   ],
+   "naming_type": "MDL"
+  },
+  {
+   "id": "boq",
+   "title": {
+    "en": "Bill of quantities",
+    "es": "Cómputo de materiales"
+   },
+   "document_class": "list",
+   "phase": "procurement",
+   "folder": "07_procurement",
+   "produced_by": [
+    "cable_sizing_calculation"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "disciplines": [
+    "general"
+   ],
+   "formats": [
+    "xlsx"
+   ],
+   "naming_type": "TAB"
+  },
+  {
+   "id": "cable_list",
+   "title": {
+    "en": "Cable list",
+    "es": "Lista de cables"
+   },
+   "document_class": "list",
+   "phase": "procurement",
+   "folder": "07_procurement",
+   "produced_by": [
+    "cable_sizing_calculation"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "disciplines": [
+    "lv"
+   ],
+   "formats": [
+    "xlsx"
+   ],
+   "naming_type": "TAB"
+  },
+  {
+   "id": "equipment_list",
+   "title": {
+    "en": "Equipment list",
+    "es": "Lista de equipos"
+   },
+   "document_class": "list",
+   "phase": "procurement",
+   "folder": "07_procurement",
+   "produced_by": [
+    "discovery"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "disciplines": [
+    "general"
+   ],
+   "formats": [
+    "xlsx"
+   ],
+   "naming_type": "TAB"
+  },
+  {
+   "id": "rfq_package",
+   "title": {
+    "en": "Request-for-quotation package",
+    "es": "Paquete de solicitud de cotización"
+   },
+   "document_class": "list",
+   "phase": "procurement",
+   "folder": "07_procurement",
+   "produced_by": [
+    "discovery"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "disciplines": [
+    "general"
+   ],
+   "formats": [
+    "xlsx"
+   ],
+   "naming_type": "TAB"
+  },
+  {
+   "id": "quotation_comparison",
+   "title": {
+    "en": "Quotation comparison",
+    "es": "Comparativo de cotizaciones"
+   },
+   "document_class": "list",
+   "phase": "procurement",
+   "folder": "07_procurement",
+   "produced_by": [
+    "discovery"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "disciplines": [
+    "general"
+   ],
+   "formats": [
+    "xlsx"
+   ],
+   "naming_type": "TAB"
+  },
+  {
+   "id": "method_statement",
+   "title": {
+    "en": "Method statement",
+    "es": "Método constructivo"
+   },
+   "document_class": "procedure",
+   "phase": "construction",
+   "folder": "08_construction",
+   "produced_by": [
+    "hazard_identification"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "disciplines": [
+    "hse"
+   ],
+   "formats": [
+    "docx",
+    "pdf"
+   ],
+   "naming_type": "RPT"
+  },
+  {
+   "id": "inspection_test_plan",
+   "title": {
+    "en": "Inspection and test plan",
+    "es": "Plan de inspección y ensayo"
+   },
+   "document_class": "procedure",
+   "phase": "construction",
+   "folder": "08_construction",
+   "produced_by": [
+    "discovery"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "disciplines": [
+    "general"
+   ],
+   "formats": [
+    "docx",
+    "pdf"
+   ],
+   "naming_type": "RPT"
+  },
+  {
+   "id": "hse_plan",
+   "title": {
+    "en": "HSE plan",
+    "es": "Plan HSE"
+   },
+   "document_class": "procedure",
+   "phase": "construction",
+   "folder": "08_construction",
+   "produced_by": [
+    "hazard_identification"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "disciplines": [
+    "hse"
+   ],
+   "formats": [
+    "docx",
+    "pdf"
+   ],
+   "naming_type": "RPT"
+  },
+  {
+   "id": "construction_schedule",
+   "title": {
+    "en": "Construction schedule",
+    "es": "Cronograma de obra"
+   },
+   "document_class": "list",
+   "phase": "construction",
+   "folder": "08_construction",
+   "produced_by": [
+    "discovery"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "disciplines": [
+    "general"
+   ],
+   "formats": [
+    "xlsx"
+   ],
+   "naming_type": "TAB"
+  },
+  {
+   "id": "commissioning_procedure",
+   "title": {
+    "en": "Commissioning procedure",
+    "es": "Procedimiento de puesta en marcha"
+   },
+   "document_class": "procedure",
+   "phase": "commissioning",
+   "folder": "09_commissioning",
+   "produced_by": [
+    "discovery"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "disciplines": [
+    "general"
+   ],
+   "formats": [
+    "docx",
+    "pdf"
+   ],
+   "naming_type": "RPT"
+  },
+  {
+   "id": "commissioning_checklists",
+   "title": {
+    "en": "Commissioning checklists",
+    "es": "Listas de verificación de puesta en marcha"
+   },
+   "document_class": "record",
+   "phase": "commissioning",
+   "folder": "09_commissioning",
+   "produced_by": [
+    "discovery"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "disciplines": [
+    "general"
+   ],
+   "formats": [
+    "xlsx"
+   ],
+   "naming_type": "TAB"
+  },
+  {
+   "id": "earthing_measurement_protocol",
+   "title": {
+    "en": "Earthing measurement protocol",
+    "es": "Protocolo de medición de puesta a tierra"
+   },
+   "document_class": "record",
+   "phase": "commissioning",
+   "folder": "09_commissioning",
+   "produced_by": [
+    "earthing_calculation"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "disciplines": [
+    "earthing"
+   ],
+   "formats": [
+    "docx",
+    "pdf"
+   ],
+   "naming_type": "RPT"
+  },
+  {
+   "id": "as_built_set",
+   "title": {
+    "en": "As-built drawing set",
+    "es": "Juego de planos conforme a obra"
+   },
+   "document_class": "drawing",
+   "phase": "handover",
+   "folder": "10_handover",
+   "produced_by": [
+    "discovery"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "disciplines": [
+    "general"
+   ],
+   "formats": [
+    "dxf",
+    "pdf"
+   ],
+   "naming_type": "PLN"
+  },
+  {
+   "id": "om_manual",
+   "title": {
+    "en": "Operation and maintenance manual",
+    "es": "Manual de operación y mantenimiento"
+   },
+   "document_class": "manual",
+   "phase": "handover",
+   "folder": "10_handover",
+   "produced_by": [
+    "discovery"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "disciplines": [
+    "general"
+   ],
+   "formats": [
+    "docx",
+    "pdf"
+   ],
+   "naming_type": "RPT"
+  },
+  {
+   "id": "equipment_register",
+   "title": {
+    "en": "Equipment register",
+    "es": "Registro de equipos"
+   },
+   "document_class": "list",
+   "phase": "handover",
+   "folder": "10_handover",
+   "produced_by": [
+    "discovery"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "disciplines": [
+    "general"
+   ],
+   "formats": [
+    "xlsx"
+   ],
+   "naming_type": "TAB"
+  },
+  {
+   "id": "final_dossier",
+   "title": {
+    "en": "Final dossier",
+    "es": "Dossier final"
+   },
+   "document_class": "report",
+   "phase": "handover",
+   "folder": "10_handover",
+   "produced_by": [
+    "discovery"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "disciplines": [
+    "general"
+   ],
+   "formats": [
+    "pdf"
+   ],
+   "naming_type": "RPT"
+  }
+ ]
+}

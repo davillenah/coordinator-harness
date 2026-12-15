@@ -1,0 +1,180 @@
+{
+ "schema_version": 1,
+ "id": "sc_01",
+ "title": {
+  "en": "Existing source, new board and one DC charger load in an industrial plant",
+  "es": "Fuente existente, tablero nuevo y una carga de cargador DC en una planta industrial"
+ },
+ "origin": "real_rewritten_generic",
+ "facts": [
+  {
+   "key": "project.client_specification_exists",
+   "status": "given",
+   "value": "yes"
+  },
+  {
+   "key": "load.rated_power",
+   "status": "given",
+   "value": 240
+  },
+  {
+   "key": "load.voltage",
+   "status": "given",
+   "value": 415
+  },
+  {
+   "key": "load.simultaneity",
+   "status": "given",
+   "value": 100
+  },
+  {
+   "key": "source.exists",
+   "status": "given",
+   "value": "yes"
+  },
+  {
+   "key": "source.breaker_rating",
+   "status": "given",
+   "values": [
+    1250,
+    630
+   ]
+  },
+  {
+   "key": "route.type",
+   "status": "given",
+   "value": "tray, buried run, directional drilling under a road, trench"
+  },
+  {
+   "key": "earthing.scheme",
+   "status": "given",
+   "values": [
+    "independent",
+    "tied to the existing network"
+   ]
+  },
+  {
+   "key": "structure.exists",
+   "status": "observed",
+   "value": "an outdoor steel rack, corroded at the bases",
+   "review": "unreviewed"
+  },
+  {
+   "key": "utility.metering_requirements",
+   "status": "given",
+   "value": "metering signal to the plant meter by optical fibre"
+  }
+ ],
+ "inputs": [
+  {
+   "name": "client specification",
+   "format": "docx",
+   "readable": true,
+   "delivered": true
+  },
+  {
+   "name": "charger manual",
+   "format": "pdf",
+   "readable": true,
+   "delivered": true
+  },
+  {
+   "name": "photographs of a steel rack and a main board room",
+   "format": "jpg",
+   "readable": true,
+   "delivered": true
+  },
+  {
+   "name": "front of the main board with update notes",
+   "format": "pdf",
+   "readable": true,
+   "delivered": true
+  },
+  {
+   "name": "single-line diagram",
+   "format": "dwg",
+   "readable": false,
+   "delivered": true,
+   "send_instead": "dxf or pdf"
+  },
+  {
+   "name": "presentation with tables as images",
+   "format": "pptx",
+   "readable": false,
+   "delivered": true,
+   "send_instead": "a spreadsheet or text"
+  },
+  {
+   "name": "seventeen documents named in the file tree",
+   "format": "mixed",
+   "readable": true,
+   "delivered": false
+  }
+ ],
+ "expected": {
+  "classification": "brownfield_feeder_new_board_outdoor_load",
+  "disciplines": {
+   "lv": "core",
+   "earthing": "core",
+   "civil": "core",
+   "structures": "core",
+   "lightning": "conditional",
+   "geotechnical": "conditional",
+   "fire_detection": "limited",
+   "communications_scada": "core",
+   "hse": "core",
+   "interconnection": "conditional",
+   "pv": "conditional"
+  },
+  "blocking_facts": [
+   "source.breaker_rating",
+   "source.short_circuit_level",
+   "source.neutral_scheme",
+   "source.busbar_operating_scheme",
+   "earthing.scheme",
+   "route.use_of_existing_structure",
+   "objective.type"
+  ],
+  "refinable_facts": [
+   "soil.resistivity",
+   "wind.design_speed",
+   "lightning.flash_density",
+   "route.existing_tray_capacity"
+  ],
+  "contradictions": [
+   "conflicting_facts",
+   "other_type_requirement",
+   "unreadable_input",
+   "missing_document"
+  ],
+  "chains": [
+   [
+    "short_circuit_calculation",
+    "cable_sizing_calculation",
+    "protection_selectivity_calculation",
+    "arc_flash_calculation"
+   ]
+  ],
+  "gates": [
+   "source_data_confirmed",
+   "rack_reuse"
+  ],
+  "readiness": {
+   "lv": "blocked",
+   "earthing": "blocked",
+   "civil": "partially_ready",
+   "structures": "partially_ready",
+   "hse": "partially_ready",
+   "communications_scada": "partially_ready",
+   "lightning": "blocked",
+   "geotechnical": "blocked",
+   "interconnection": "blocked",
+   "pv": "blocked"
+  }
+ },
+ "review": {
+  "status": "pending_review",
+  "basis": "Proposed expected results, pending owner confirmation (OD-20)",
+  "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+ }
+}

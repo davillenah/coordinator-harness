@@ -1,0 +1,73 @@
+{
+ "schema_version": 1,
+ "id": "sc_06",
+ "title": {
+  "en": "Low-voltage electrical design of an office floor",
+  "es": "Diseño eléctrico de baja tensión de una planta de oficinas"
+ },
+ "origin": "fictional",
+ "facts": [
+  {
+   "key": "load.list",
+   "status": "given",
+   "value": "a load list file"
+  },
+  {
+   "key": "source.voltage",
+   "status": "given",
+   "value": 400
+  },
+  {
+   "key": "building.area",
+   "status": "derived",
+   "value": 600
+  },
+  {
+   "key": "earthing.scheme",
+   "status": "given",
+   "value": "TT"
+  }
+ ],
+ "inputs": [
+  {
+   "name": "floor plan",
+   "format": "dxf",
+   "readable": true,
+   "delivered": true
+  },
+  {
+   "name": "load list",
+   "format": "xlsx",
+   "readable": true,
+   "delivered": true
+  }
+ ],
+ "expected": {
+  "classification": "new_lv_installation_commercial_building",
+  "disciplines": {
+   "lv": "core",
+   "earthing": "core",
+   "pv": "excluded",
+   "mv": "excluded",
+   "structures": "excluded",
+   "fire_detection": "excluded"
+  },
+  "blocking_facts": [],
+  "chains": [
+   [
+    "load_schedule_calculation",
+    "cable_sizing_calculation",
+    "protection_selectivity_calculation"
+   ]
+  ],
+  "readiness": {
+   "lv": "ready",
+   "earthing": "ready"
+  }
+ },
+ "review": {
+  "status": "pending_review",
+  "basis": "Proposed expected results, pending owner confirmation (OD-20)",
+  "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+ }
+}

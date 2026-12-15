@@ -1,0 +1,159 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Deliverables catalogue",
+ "type": "object",
+ "required": [
+  "schema_version",
+  "kind",
+  "entries"
+ ],
+ "additionalProperties": false,
+ "properties": {
+  "schema_version": {
+   "const": 1
+  },
+  "kind": {
+   "const": "deliverables"
+  },
+  "note": {
+   "type": "string"
+  },
+  "entries": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "Deliverable",
+    "type": "object",
+    "required": [
+     "id",
+     "title",
+     "document_class",
+     "phase",
+     "folder",
+     "produced_by",
+     "review"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+     },
+     "title": {
+      "type": "object",
+      "required": [
+       "en",
+       "es"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "en": {
+        "type": "string",
+        "minLength": 1
+       },
+       "es": {
+        "type": "string",
+        "minLength": 1
+       }
+      }
+     },
+     "document_class": {
+      "enum": [
+       "discovery",
+       "study",
+       "calculation",
+       "drawing",
+       "model",
+       "list",
+       "specification",
+       "report",
+       "procedure",
+       "record",
+       "manual"
+      ]
+     },
+     "phase": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+     },
+     "folder": {
+      "enum": [
+       "02_discovery",
+       "03_studies",
+       "04_calculations",
+       "05_design",
+       "06_models",
+       "07_procurement",
+       "08_construction",
+       "09_commissioning",
+       "10_handover"
+      ]
+     },
+     "disciplines": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^[a-z][a-z0-9_]*$"
+      }
+     },
+     "produced_by": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^[a-z][a-z0-9_]*$"
+      }
+     },
+     "formats": {
+      "type": "array",
+      "items": {
+       "enum": [
+        "docx",
+        "pdf",
+        "xlsx",
+        "dxf",
+        "step",
+        "ifc"
+       ]
+      }
+     },
+     "naming_type": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$"
+     },
+     "requires_facts": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_<>]+)+$"
+      }
+     },
+     "review": {
+      "type": "object",
+      "required": [
+       "status",
+       "basis"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "status": {
+        "enum": [
+         "pending_review",
+         "reviewed",
+         "approved"
+        ]
+       },
+       "basis": {
+        "type": "string",
+        "minLength": 1
+       },
+       "source": {
+        "type": "string"
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,120 @@
+{
+ "schema_version": 1,
+ "id": "sc_02",
+ "title": {
+  "en": "Existing elevated structure with a photovoltaic objective",
+  "es": "Estructura elevada existente con un objetivo fotovoltaico"
+ },
+ "origin": "owner_example_generic",
+ "facts": [
+  {
+   "key": "structure.exists",
+   "status": "given",
+   "value": "yes"
+  },
+  {
+   "key": "structure.length",
+   "status": "given",
+   "value": 134,
+   "precision": "approximate"
+  },
+  {
+   "key": "structure.height",
+   "status": "given",
+   "value": 6,
+   "precision": "approximate"
+  },
+  {
+   "key": "structure.support_spacing",
+   "status": "given",
+   "value": 4
+  },
+  {
+   "key": "structure.member_type",
+   "status": "given",
+   "value": "UPN channel sections"
+  },
+  {
+   "key": "objective.type",
+   "status": "given",
+   "value": "photovoltaic generation"
+  }
+ ],
+ "inputs": [
+  {
+   "name": "brief",
+   "format": "text",
+   "readable": true,
+   "delivered": true
+  }
+ ],
+ "expected": {
+  "classification": "retrofit_existing_asset_new_generation",
+  "disciplines": {
+   "structures": "core",
+   "pv": "core",
+   "survey": "core",
+   "earthing": "core",
+   "lightning": "conditional",
+   "lv": "core",
+   "hse": "core",
+   "geotechnical": "conditional",
+   "civil": "core",
+   "interconnection": "core",
+   "mv": "conditional",
+   "fire_detection": "excluded"
+  },
+  "blocking_facts": [
+   "site.location",
+   "site.ownership_and_permission",
+   "structure.current_use",
+   "structure.design_basis",
+   "structure.member_size",
+   "structure.steel_grade",
+   "structure.connections",
+   "structure.condition",
+   "structure.foundations",
+   "structure.width",
+   "structure.azimuth",
+   "objective.pv_target_power",
+   "utility.connection_point"
+  ],
+  "refinable_facts": [
+   "site.obstacles_and_shading",
+   "soil.bearing_capacity",
+   "wind.design_speed",
+   "lightning.flash_density",
+   "site.access_and_shutdown_windows"
+  ],
+  "chains": [
+   [
+    "site_survey",
+    "structural_condition_survey",
+    "structure_capacity_assessment",
+    "pv_layout_options"
+   ]
+  ],
+  "gates": [
+   "structure_assessable",
+   "structure_capacity",
+   "export_allowed"
+  ],
+  "readiness": {
+   "survey": "partially_ready",
+   "structures": "partially_ready",
+   "hse": "partially_ready",
+   "interconnection": "partially_ready",
+   "pv": "blocked",
+   "lightning": "blocked",
+   "lv": "blocked",
+   "earthing": "blocked",
+   "geotechnical": "blocked",
+   "civil": "blocked"
+  }
+ },
+ "review": {
+  "status": "pending_review",
+  "basis": "Proposed expected results, pending owner confirmation (OD-20)",
+  "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+ }
+}

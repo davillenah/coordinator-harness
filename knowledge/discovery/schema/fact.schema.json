@@ -1,0 +1,344 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Fact row",
+ "type": "object",
+ "required": [
+  "fact_id",
+  "version",
+  "key",
+  "status",
+  "review"
+ ],
+ "additionalProperties": false,
+ "properties": {
+  "fact_id": {
+   "type": "string",
+   "pattern": "^F-[0-9]{4,}$"
+  },
+  "version": {
+   "type": "integer",
+   "minimum": 1
+  },
+  "key": {
+   "type": "string",
+   "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_<>]+)+$"
+  },
+  "kind": {
+   "enum": [
+    "scalar",
+    "text",
+    "choice",
+    "dataset",
+    "reference"
+   ]
+  },
+  "value": {},
+  "unit": {
+   "type": "string"
+  },
+  "precision": {
+   "type": "object",
+   "required": [
+    "type"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "type": {
+     "enum": [
+      "exact",
+      "approximate",
+      "range"
+     ]
+    },
+    "low": {
+     "type": "number"
+    },
+    "high": {
+     "type": "number"
+    }
+   }
+  },
+  "status": {
+   "enum": [
+    "unknown",
+    "given",
+    "observed",
+    "measured",
+    "derived",
+    "assumed",
+    "decided",
+    "not_applicable"
+   ]
+  },
+  "review": {
+   "enum": [
+    "unreviewed",
+    "reviewed",
+    "rejected"
+   ]
+  },
+  "supplier": {
+   "type": "string",
+   "pattern": "^[a-z][a-z0-9_]*$"
+  },
+  "source": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "file_id": {
+     "type": "string"
+    },
+    "place": {
+     "type": "string"
+    },
+    "method": {
+     "type": "string"
+    },
+    "instrument": {
+     "type": "string"
+    },
+    "by": {
+     "type": "string"
+    },
+    "date": {
+     "type": "string"
+    },
+    "run_id": {
+     "type": "string"
+    },
+    "rule_id": {
+     "type": "string"
+    },
+    "decision_id": {
+     "type": "string"
+    },
+    "derived_from": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_<>]+)+$"
+     }
+    }
+   }
+  },
+  "owner_discipline": {
+   "type": "string",
+   "pattern": "^[a-z][a-z0-9_]*$"
+  },
+  "custodian": {
+   "type": "string"
+  },
+  "reason": {
+   "type": "string"
+  },
+  "supersedes": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "fact_id": {
+     "type": "string"
+    },
+    "version": {
+     "type": "integer"
+    }
+   }
+  },
+  "links": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "requests": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "assumption_id": {
+     "type": "string"
+    },
+    "decision_id": {
+     "type": "string"
+    },
+    "risks": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "changes": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "pair": {
+   "type": "string",
+   "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_<>]+)+$"
+  },
+  "recorded_by": {
+   "type": "string"
+  },
+  "recorded_at": {
+   "type": "string"
+  }
+ },
+ "allOf": [
+  {
+   "if": {
+    "properties": {
+     "status": {
+      "enum": [
+       "unknown",
+       "not_applicable"
+      ]
+     }
+    }
+   },
+   "then": {
+    "not": {
+     "required": [
+      "value"
+     ]
+    }
+   },
+   "else": {
+    "required": [
+     "value"
+    ]
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "status": {
+      "const": "not_applicable"
+     }
+    }
+   },
+   "then": {
+    "required": [
+     "reason"
+    ]
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "status": {
+      "enum": [
+       "given",
+       "observed"
+      ]
+     }
+    }
+   },
+   "then": {
+    "required": [
+     "source"
+    ],
+    "properties": {
+     "source": {
+      "required": [
+       "file_id"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "status": {
+      "const": "measured"
+     }
+    }
+   },
+   "then": {
+    "required": [
+     "source"
+    ],
+    "properties": {
+     "source": {
+      "required": [
+       "method"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "status": {
+      "const": "derived"
+     }
+    }
+   },
+   "then": {
+    "required": [
+     "source"
+    ],
+    "properties": {
+     "source": {
+      "anyOf": [
+       {
+        "required": [
+         "run_id"
+        ]
+       },
+       {
+        "required": [
+         "rule_id"
+        ]
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "status": {
+      "const": "decided"
+     }
+    }
+   },
+   "then": {
+    "required": [
+     "links"
+    ],
+    "properties": {
+     "links": {
+      "required": [
+       "decision_id"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "status": {
+      "const": "assumed"
+     }
+    }
+   },
+   "then": {
+    "required": [
+     "links"
+    ],
+    "properties": {
+     "links": {
+      "required": [
+       "assumption_id"
+      ]
+     }
+    }
+   }
+  }
+ ]
+}

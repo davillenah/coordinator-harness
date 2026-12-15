@@ -1,0 +1,1144 @@
+{
+ "schema_version": 1,
+ "kind": "studies",
+ "note": "Research-Derived, Pending Verification: proposed from the validation exercises of 2026-11-30; nothing here is approved by an agent. Class study answers a question; class calculation produces traceable numbers.",
+ "entries": [
+  {
+   "id": "site_survey",
+   "class": "study",
+   "title": {
+    "en": "Site survey",
+    "es": "Relevamiento del sitio"
+   },
+   "discipline": "survey",
+   "question": {
+    "en": "What are the geometry, levels, azimuth, obstacles and shading of the site?",
+    "es": "¿Cuáles son la geometría, niveles, azimut, obstáculos y sombras del sitio?"
+   },
+   "requires": [
+    {
+     "fact": "site.location",
+     "min_status": "given",
+     "tier": "prepare"
+    },
+    {
+     "fact": "site.ownership_and_permission",
+     "min_status": "given",
+     "tier": "prepare"
+    }
+   ],
+   "produces": [
+    "site.topography",
+    "site.obstacles_and_shading",
+    "structure.length",
+    "structure.width",
+    "structure.height",
+    "structure.azimuth"
+   ],
+   "depends_on": [],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "activated_by_rules": [
+    "R-STU-006"
+   ]
+  },
+  {
+   "id": "structural_condition_survey",
+   "class": "study",
+   "title": {
+    "en": "Structure condition survey",
+    "es": "Relevamiento del estado de la estructura"
+   },
+   "discipline": "structures",
+   "question": {
+    "en": "What are the member sizes, grade, connections, condition and foundations of the existing structure?",
+    "es": "¿Cuáles son los perfiles, calidad de acero, uniones, estado y fundaciones de la estructura existente?"
+   },
+   "requires": [
+    {
+     "fact": "structure.owner_and_permission",
+     "min_status": "given",
+     "tier": "prepare"
+    },
+    {
+     "fact": "structure.current_use",
+     "min_status": "given",
+     "tier": "prepare"
+    },
+    {
+     "fact": "structure.drawings_available",
+     "min_status": "given",
+     "tier": "prepare"
+    },
+    {
+     "fact": "structure.design_basis",
+     "min_status": "given",
+     "tier": "calculate"
+    }
+   ],
+   "produces": [
+    "structure.member_size",
+    "structure.steel_grade",
+    "structure.connections",
+    "structure.condition",
+    "structure.foundations"
+   ],
+   "depends_on": [
+    "site_survey"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "activated_by_rules": [
+    "R-STU-001"
+   ]
+  },
+  {
+   "id": "wind_assessment",
+   "class": "study",
+   "title": {
+    "en": "Wind assessment",
+    "es": "Evaluación de viento"
+   },
+   "discipline": "structures",
+   "question": {
+    "en": "What are the design wind basis and exposure of the site?",
+    "es": "¿Cuáles son la base de viento de diseño y la exposición del sitio?"
+   },
+   "requires": [
+    {
+     "fact": "site.location",
+     "min_status": "given",
+     "tier": "calculate"
+    },
+    {
+     "fact": "structure.height",
+     "min_status": "measured",
+     "tier": "calculate"
+    }
+   ],
+   "produces": [
+    "wind.design_speed",
+    "wind.exposure"
+   ],
+   "depends_on": [
+    "site_survey"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "activated_by_rules": [
+    "R-STU-011"
+   ]
+  },
+  {
+   "id": "structure_capacity_assessment",
+   "class": "study",
+   "title": {
+    "en": "Structure capacity assessment",
+    "es": "Evaluación de capacidad de la estructura"
+   },
+   "discipline": "structures",
+   "question": {
+    "en": "Does the existing structure have spare capacity for the added load and wind?",
+    "es": "¿Tiene la estructura existente capacidad remanente para la carga agregada y el viento?"
+   },
+   "requires": [
+    {
+     "fact": "structure.member_size",
+     "min_status": "measured",
+     "tier": "calculate"
+    },
+    {
+     "fact": "structure.steel_grade",
+     "min_status": "measured",
+     "tier": "calculate"
+    },
+    {
+     "fact": "structure.connections",
+     "min_status": "measured",
+     "tier": "calculate"
+    },
+    {
+     "fact": "structure.condition",
+     "min_status": "measured",
+     "tier": "calculate"
+    },
+    {
+     "fact": "structure.foundations",
+     "min_status": "measured",
+     "tier": "calculate"
+    },
+    {
+     "fact": "wind.design_speed",
+     "min_status": "derived",
+     "tier": "calculate"
+    }
+   ],
+   "produces": [
+    "structure.capacity_verdict"
+   ],
+   "depends_on": [
+    "structural_condition_survey",
+    "wind_assessment",
+    "wind_loads_calculation",
+    "structure_member_check"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "gate": "structure_capacity",
+   "activated_by_rules": [
+    "R-STU-002"
+   ]
+  },
+  {
+   "id": "lightning_risk_assessment",
+   "class": "study",
+   "title": {
+    "en": "Lightning risk assessment",
+    "es": "Evaluación de riesgo de rayos"
+   },
+   "discipline": "lightning",
+   "question": {
+    "en": "Is a lightning protection system needed, and may the structure serve as a down conductor?",
+    "es": "¿Se necesita protección contra rayos y puede la estructura servir de bajante?"
+   },
+   "requires": [
+    {
+     "fact": "lightning.flash_density",
+     "min_status": "derived",
+     "tier": "calculate"
+    },
+    {
+     "fact": "structure.height",
+     "min_status": "measured",
+     "tier": "calculate"
+    }
+   ],
+   "produces": [
+    "lightning.risk_result",
+    "structure.used_as_natural_down_conductor"
+   ],
+   "depends_on": [
+    "site_survey"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "activated_by_rules": [
+    "R-STU-003"
+   ]
+  },
+  {
+   "id": "earthing_basis",
+   "class": "study",
+   "title": {
+    "en": "Earthing basis",
+    "es": "Base de puesta a tierra"
+   },
+   "discipline": "earthing",
+   "question": {
+    "en": "Which earthing scheme and which target resistance apply?",
+    "es": "¿Qué esquema de puesta a tierra y qué resistencia objetivo aplican?"
+   },
+   "requires": [
+    {
+     "fact": "earthing.scheme",
+     "min_status": "given",
+     "tier": "calculate"
+    },
+    {
+     "fact": "soil.resistivity",
+     "min_status": "measured",
+     "tier": "calculate"
+    },
+    {
+     "fact": "source.neutral_scheme",
+     "min_status": "given",
+     "tier": "calculate"
+    }
+   ],
+   "produces": [
+    "earthing.target_resistance"
+   ],
+   "depends_on": [],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "activated_by_rules": [
+    "R-STU-009"
+   ]
+  },
+  {
+   "id": "pv_yield_study",
+   "class": "study",
+   "title": {
+    "en": "Photovoltaic yield study",
+    "es": "Estudio de rendimiento fotovoltaico"
+   },
+   "discipline": "pv",
+   "question": {
+    "en": "How much energy does the plant produce?",
+    "es": "¿Cuánta energía produce la planta?"
+   },
+   "requires": [
+    {
+     "fact": "site.location",
+     "min_status": "given",
+     "tier": "calculate"
+    },
+    {
+     "fact": "objective.pv_target_power",
+     "min_status": "given",
+     "tier": "calculate"
+    },
+    {
+     "fact": "structure.azimuth",
+     "min_status": "measured",
+     "tier": "calculate"
+    }
+   ],
+   "produces": [
+    "pv.energy_yield"
+   ],
+   "depends_on": [
+    "site_survey",
+    "pv_shading_study",
+    "pv_layout_options"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "activated_by_rules": [
+    "R-STU-004"
+   ]
+  },
+  {
+   "id": "pv_layout_options",
+   "class": "study",
+   "title": {
+    "en": "Photovoltaic layout options",
+    "es": "Opciones de layout fotovoltaico"
+   },
+   "discipline": "pv",
+   "question": {
+    "en": "Which layouts fit the allowed area and load?",
+    "es": "¿Qué layouts caben en el área y la carga admitidas?"
+   },
+   "requires": [
+    {
+     "fact": "objective.pv_target_power",
+     "min_status": "given",
+     "tier": "calculate"
+    },
+    {
+     "fact": "structure.width",
+     "min_status": "measured",
+     "tier": "prepare"
+    }
+   ],
+   "produces": [],
+   "depends_on": [
+    "site_survey",
+    "structure_capacity_assessment"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "activated_by_rules": [
+    "R-STU-014"
+   ]
+  },
+  {
+   "id": "pv_shading_study",
+   "class": "study",
+   "title": {
+    "en": "Photovoltaic shading study",
+    "es": "Estudio de sombras fotovoltaico"
+   },
+   "discipline": "pv",
+   "question": {
+    "en": "How much do obstacles and rows shade the modules?",
+    "es": "¿Cuánto sombrean obstáculos y filas a los módulos?"
+   },
+   "requires": [
+    {
+     "fact": "site.obstacles_and_shading",
+     "min_status": "measured",
+     "tier": "calculate"
+    },
+    {
+     "fact": "site.topography",
+     "min_status": "measured",
+     "tier": "calculate"
+    }
+   ],
+   "produces": [
+    "pv.shading_loss"
+   ],
+   "depends_on": [
+    "site_survey"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "activated_by_rules": [
+    "R-STU-005"
+   ]
+  },
+  {
+   "id": "soil_investigation",
+   "class": "study",
+   "title": {
+    "en": "Soil investigation",
+    "es": "Estudio de suelo"
+   },
+   "discipline": "geotechnical",
+   "question": {
+    "en": "What are the bearing capacity, water table, resistivity and corrosivity of the soil?",
+    "es": "¿Cuáles son la capacidad portante, napa, resistividad y corrosividad del suelo?"
+   },
+   "requires": [
+    {
+     "fact": "site.location",
+     "min_status": "given",
+     "tier": "prepare"
+    }
+   ],
+   "produces": [
+    "soil.bearing_capacity",
+    "soil.water_table",
+    "soil.resistivity",
+    "soil.corrosivity",
+    "soil.profile"
+   ],
+   "depends_on": [
+    "site_survey"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "activated_by_rules": [
+    "R-STU-007"
+   ]
+  },
+  {
+   "id": "interconnection_study",
+   "class": "study",
+   "title": {
+    "en": "Interconnection study",
+    "es": "Estudio de interconexión"
+   },
+   "discipline": "interconnection",
+   "question": {
+    "en": "Under which conditions may the plant connect and export?",
+    "es": "¿En qué condiciones puede conectarse y exportar la planta?"
+   },
+   "requires": [
+    {
+     "fact": "utility.connection_point",
+     "min_status": "given",
+     "tier": "calculate"
+    },
+    {
+     "fact": "utility.rules",
+     "min_status": "given",
+     "tier": "calculate"
+    },
+    {
+     "fact": "objective.pv_target_power",
+     "min_status": "given",
+     "tier": "calculate"
+    }
+   ],
+   "produces": [
+    "utility.export_limit",
+    "utility.approval_status"
+   ],
+   "depends_on": [],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "gate": "export_allowed",
+   "activated_by_rules": [
+    "R-STU-008"
+   ]
+  },
+  {
+   "id": "fire_hazard_assessment",
+   "class": "study",
+   "title": {
+    "en": "Fire hazard assessment",
+    "es": "Evaluación del peligro de incendio"
+   },
+   "discipline": "fire_detection",
+   "question": {
+    "en": "Which hazards and which standard decide the detection concept?",
+    "es": "¿Qué peligros y qué norma deciden el concepto de detección?"
+   },
+   "requires": [
+    {
+     "fact": "fire.applicable_standard",
+     "min_status": "given",
+     "tier": "calculate"
+    },
+    {
+     "fact": "fire.authority",
+     "min_status": "given",
+     "tier": "calculate"
+    },
+    {
+     "fact": "building.occupancy_class",
+     "min_status": "given",
+     "tier": "calculate"
+    },
+    {
+     "fact": "building.fire_compartments",
+     "min_status": "given",
+     "tier": "calculate"
+    }
+   ],
+   "produces": [
+    "fire.detection_zones"
+   ],
+   "depends_on": [],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "gate": "fire_standard_confirmed",
+   "activated_by_rules": [
+    "R-STU-010"
+   ]
+  },
+  {
+   "id": "hazard_identification",
+   "class": "study",
+   "title": {
+    "en": "Hazard identification (HSE)",
+    "es": "Identificación de peligros (HSE)"
+   },
+   "discipline": "hse",
+   "question": {
+    "en": "Which hazards do work at height and work on a live installation bring?",
+    "es": "¿Qué peligros traen el trabajo en altura y en instalación en servicio?"
+   },
+   "requires": [
+    {
+     "fact": "site.access_and_shutdown_windows",
+     "min_status": "given",
+     "tier": "prepare"
+    }
+   ],
+   "produces": [],
+   "depends_on": [],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "activated_by_rules": [
+    "R-STU-012"
+   ]
+  },
+  {
+   "id": "route_selection",
+   "class": "study",
+   "title": {
+    "en": "Cable route selection",
+    "es": "Selección de la traza de cables"
+   },
+   "discipline": "cable_systems",
+   "question": {
+    "en": "Which route do the cables follow and does an existing structure carry it?",
+    "es": "¿Qué traza siguen los cables y la lleva una estructura existente?"
+   },
+   "requires": [
+    {
+     "fact": "route.use_of_existing_structure",
+     "min_status": "given",
+     "tier": "calculate"
+    },
+    {
+     "fact": "site.existing_services",
+     "min_status": "measured",
+     "tier": "calculate"
+    }
+   ],
+   "produces": [
+    "route.length",
+    "route.crossings"
+   ],
+   "depends_on": [
+    "site_survey"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "gate": "rack_reuse"
+  },
+  {
+   "id": "network_architecture",
+   "class": "study",
+   "title": {
+    "en": "Network architecture",
+    "es": "Arquitectura de red"
+   },
+   "discipline": "communications_scada",
+   "question": {
+    "en": "How are the signals and the metering networked?",
+    "es": "¿Cómo se conectan en red las señales y la medición?"
+   },
+   "requires": [
+    {
+     "fact": "signal.list",
+     "min_status": "derived",
+     "tier": "calculate"
+    },
+    {
+     "fact": "utility.metering_requirements",
+     "min_status": "given",
+     "tier": "calculate"
+    }
+   ],
+   "produces": [
+    "network.architecture"
+   ],
+   "depends_on": [],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "activated_by_rules": [
+    "R-STU-013"
+   ]
+  },
+  {
+   "id": "short_circuit_calculation",
+   "class": "calculation",
+   "title": {
+    "en": "Short-circuit calculation",
+    "es": "Cálculo de cortocircuito"
+   },
+   "discipline": "lv",
+   "question": {
+    "en": "What are the prospective short-circuit currents at the board?",
+    "es": "¿Cuáles son las corrientes de cortocircuito presuntas en el tablero?"
+   },
+   "requires": [
+    {
+     "fact": "source.short_circuit_level",
+     "min_status": "given",
+     "tier": "calculate"
+    },
+    {
+     "fact": "source.neutral_scheme",
+     "min_status": "given",
+     "tier": "calculate"
+    },
+    {
+     "fact": "source.busbar_operating_scheme",
+     "min_status": "given",
+     "tier": "calculate"
+    }
+   ],
+   "produces": [
+    "source.short_circuit_level"
+   ],
+   "depends_on": [],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "gate": "source_data_confirmed"
+  },
+  {
+   "id": "load_schedule_calculation",
+   "class": "calculation",
+   "title": {
+    "en": "Load schedule and demand",
+    "es": "Cuadro de cargas y demanda"
+   },
+   "discipline": "lv",
+   "question": {
+    "en": "What are the demand and the phase balance?",
+    "es": "¿Cuáles son la demanda y el equilibrio de fases?"
+   },
+   "requires": [
+    {
+     "fact": "load.list",
+     "min_status": "given",
+     "tier": "calculate"
+    },
+    {
+     "fact": "load.simultaneity",
+     "min_status": "given",
+     "tier": "calculate"
+    }
+   ],
+   "produces": [],
+   "depends_on": [],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   }
+  },
+  {
+   "id": "cable_sizing_calculation",
+   "class": "calculation",
+   "title": {
+    "en": "Cable sizing",
+    "es": "Dimensionamiento de cables"
+   },
+   "discipline": "lv",
+   "question": {
+    "en": "Which cable sections satisfy current, drop and short circuit?",
+    "es": "¿Qué secciones de cable cumplen corriente, caída y cortocircuito?"
+   },
+   "requires": [
+    {
+     "fact": "load.rated_power",
+     "min_status": "given",
+     "tier": "calculate"
+    },
+    {
+     "fact": "load.voltage",
+     "min_status": "given",
+     "tier": "calculate"
+    },
+    {
+     "fact": "route.length",
+     "min_status": "measured",
+     "tier": "calculate"
+    },
+    {
+     "fact": "soil.thermal_resistivity",
+     "min_status": "measured",
+     "tier": "calculate"
+    }
+   ],
+   "produces": [],
+   "depends_on": [
+    "short_circuit_calculation",
+    "load_schedule_calculation"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   }
+  },
+  {
+   "id": "protection_selectivity_calculation",
+   "class": "calculation",
+   "title": {
+    "en": "Protection and selectivity",
+    "es": "Protección y selectividad"
+   },
+   "discipline": "lv",
+   "question": {
+    "en": "Do the protections coordinate with the existing source?",
+    "es": "¿Se coordinan las protecciones con la fuente existente?"
+   },
+   "requires": [
+    {
+     "fact": "source.breaker_rating",
+     "min_status": "given",
+     "tier": "calculate"
+    },
+    {
+     "fact": "source.breaker_breaking_capacity",
+     "min_status": "given",
+     "tier": "calculate"
+    }
+   ],
+   "produces": [],
+   "depends_on": [
+    "short_circuit_calculation",
+    "cable_sizing_calculation"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   }
+  },
+  {
+   "id": "arc_flash_calculation",
+   "class": "calculation",
+   "title": {
+    "en": "Arc flash",
+    "es": "Arco eléctrico"
+   },
+   "discipline": "lv",
+   "question": {
+    "en": "What incident energy and labels apply?",
+    "es": "¿Qué energía incidente y qué rótulos aplican?"
+   },
+   "requires": [
+    {
+     "fact": "source.short_circuit_level",
+     "min_status": "given",
+     "tier": "calculate"
+    }
+   ],
+   "produces": [],
+   "depends_on": [
+    "short_circuit_calculation",
+    "protection_selectivity_calculation"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   }
+  },
+  {
+   "id": "wind_loads_calculation",
+   "class": "calculation",
+   "title": {
+    "en": "Wind loads",
+    "es": "Cargas de viento"
+   },
+   "discipline": "structures",
+   "question": {
+    "en": "What wind loads act on the structure and the modules?",
+    "es": "¿Qué cargas de viento actúan sobre la estructura y los módulos?"
+   },
+   "requires": [
+    {
+     "fact": "wind.design_speed",
+     "min_status": "derived",
+     "tier": "calculate"
+    },
+    {
+     "fact": "structure.height",
+     "min_status": "measured",
+     "tier": "calculate"
+    },
+    {
+     "fact": "structure.width",
+     "min_status": "measured",
+     "tier": "calculate"
+    }
+   ],
+   "produces": [],
+   "depends_on": [
+    "wind_assessment"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   }
+  },
+  {
+   "id": "structure_member_check",
+   "class": "calculation",
+   "title": {
+    "en": "Structural member check",
+    "es": "Verificación de perfiles estructurales"
+   },
+   "discipline": "structures",
+   "question": {
+    "en": "Do the members and connections resist the combined loads?",
+    "es": "¿Resisten los perfiles y uniones las cargas combinadas?"
+   },
+   "requires": [
+    {
+     "fact": "structure.member_size",
+     "min_status": "measured",
+     "tier": "calculate"
+    },
+    {
+     "fact": "structure.steel_grade",
+     "min_status": "measured",
+     "tier": "calculate"
+    },
+    {
+     "fact": "structure.connections",
+     "min_status": "measured",
+     "tier": "calculate"
+    }
+   ],
+   "produces": [],
+   "depends_on": [
+    "structural_condition_survey"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   }
+  },
+  {
+   "id": "pv_string_sizing",
+   "class": "calculation",
+   "title": {
+    "en": "Photovoltaic string sizing",
+    "es": "Dimensionamiento de strings fotovoltaicos"
+   },
+   "discipline": "pv",
+   "question": {
+    "en": "How are modules and inverters arranged in strings?",
+    "es": "¿Cómo se disponen módulos e inversores en strings?"
+   },
+   "requires": [
+    {
+     "fact": "objective.pv_target_power",
+     "min_status": "given",
+     "tier": "calculate"
+    },
+    {
+     "fact": "climate.temperature_range",
+     "min_status": "derived",
+     "tier": "calculate"
+    }
+   ],
+   "produces": [],
+   "depends_on": [
+    "pv_yield_study"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   }
+  },
+  {
+   "id": "earthing_calculation",
+   "class": "calculation",
+   "title": {
+    "en": "Earthing calculation",
+    "es": "Cálculo de puesta a tierra"
+   },
+   "discipline": "earthing",
+   "question": {
+    "en": "Which electrodes meet the target resistance?",
+    "es": "¿Qué electrodos cumplen la resistencia objetivo?"
+   },
+   "requires": [
+    {
+     "fact": "earthing.target_resistance",
+     "min_status": "given",
+     "tier": "calculate"
+    },
+    {
+     "fact": "soil.resistivity",
+     "min_status": "measured",
+     "tier": "calculate"
+    }
+   ],
+   "produces": [],
+   "depends_on": [
+    "earthing_basis",
+    "soil_investigation"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   }
+  },
+  {
+   "id": "lightning_protection_level",
+   "class": "calculation",
+   "title": {
+    "en": "Lightning protection level",
+    "es": "Nivel de protección contra rayos"
+   },
+   "discipline": "lightning",
+   "question": {
+    "en": "Which protection level and positions are needed?",
+    "es": "¿Qué nivel de protección y posiciones se necesitan?"
+   },
+   "requires": [
+    {
+     "fact": "lightning.risk_result",
+     "min_status": "derived",
+     "tier": "calculate"
+    },
+    {
+     "fact": "structure.height",
+     "min_status": "measured",
+     "tier": "calculate"
+    }
+   ],
+   "produces": [],
+   "depends_on": [
+    "lightning_risk_assessment"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   }
+  },
+  {
+   "id": "foundation_design_calculation",
+   "class": "calculation",
+   "title": {
+    "en": "Foundation design",
+    "es": "Diseño de fundaciones"
+   },
+   "discipline": "civil",
+   "question": {
+    "en": "Which foundations carry the base reactions on this soil?",
+    "es": "¿Qué fundaciones llevan las reacciones de base en este suelo?"
+   },
+   "requires": [
+    {
+     "fact": "foundation.base_reactions",
+     "min_status": "derived",
+     "tier": "calculate"
+    },
+    {
+     "fact": "soil.bearing_capacity",
+     "min_status": "measured",
+     "tier": "calculate"
+    }
+   ],
+   "produces": [
+    "foundation.embed_provision"
+   ],
+   "depends_on": [
+    "soil_investigation",
+    "structure_member_check"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   }
+  },
+  {
+   "id": "chamber_structural_check",
+   "class": "calculation",
+   "title": {
+    "en": "Chamber structural check",
+    "es": "Verificación estructural de cámaras"
+   },
+   "discipline": "civil",
+   "question": {
+    "en": "Do the chambers resist soil, traffic and water table?",
+    "es": "¿Resisten las cámaras suelo, tránsito y napa?"
+   },
+   "requires": [
+    {
+     "fact": "soil.water_table",
+     "min_status": "measured",
+     "tier": "calculate"
+    },
+    {
+     "fact": "route.crossings",
+     "min_status": "measured",
+     "tier": "calculate"
+    }
+   ],
+   "produces": [],
+   "depends_on": [
+    "soil_investigation"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   }
+  },
+  {
+   "id": "fire_detection_layout_calculation",
+   "class": "calculation",
+   "title": {
+    "en": "Fire detection layout",
+    "es": "Disposición de detección de incendio"
+   },
+   "discipline": "fire_detection",
+   "question": {
+    "en": "How many detectors and where?",
+    "es": "¿Cuántos detectores y dónde?"
+   },
+   "requires": [
+    {
+     "fact": "building.ceiling_heights",
+     "min_status": "measured",
+     "tier": "calculate"
+    },
+    {
+     "fact": "fire.applicable_standard",
+     "min_status": "given",
+     "tier": "calculate"
+    }
+   ],
+   "produces": [
+    "fire.detection_zones"
+   ],
+   "depends_on": [
+    "fire_hazard_assessment"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   }
+  },
+  {
+   "id": "battery_and_circuit_calculation",
+   "class": "calculation",
+   "title": {
+    "en": "Battery and circuit calculation",
+    "es": "Cálculo de baterías y circuitos"
+   },
+   "discipline": "fire_detection",
+   "question": {
+    "en": "Do the battery, circuits and notification meet the standard?",
+    "es": "¿Cumplen la batería, los circuitos y la notificación la norma?"
+   },
+   "requires": [
+    {
+     "fact": "fire.applicable_standard",
+     "min_status": "given",
+     "tier": "calculate"
+    }
+   ],
+   "produces": [],
+   "depends_on": [
+    "fire_detection_layout_calculation"
+   ],
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   }
+  }
+ ]
+}

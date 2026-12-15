@@ -1,0 +1,423 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Discovery result",
+ "type": "object",
+ "required": [
+  "schema_version",
+  "scenario",
+  "classification",
+  "disciplines",
+  "missing_facts",
+  "studies",
+  "gates",
+  "assumptions",
+  "findings"
+ ],
+ "additionalProperties": false,
+ "properties": {
+  "schema_version": {
+   "const": 1
+  },
+  "scenario": {
+   "type": "string"
+  },
+  "classification": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "title": "classification",
+   "type": "object",
+   "required": [
+    "label",
+    "rules"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "label": {
+     "type": "object",
+     "required": [
+      "en",
+      "es"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "en": {
+       "type": "string",
+       "minLength": 1
+      },
+      "es": {
+       "type": "string",
+       "minLength": 1
+      }
+     }
+    },
+    "rules": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "disciplines": {
+   "type": "array",
+   "items": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "discipline result",
+    "type": "object",
+    "required": [
+     "discipline",
+     "state",
+     "readiness",
+     "reason",
+     "rules"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "discipline": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+     },
+     "state": {
+      "enum": [
+       "core",
+       "conditional",
+       "limited",
+       "interface_only",
+       "excluded",
+       "not_applicable"
+      ]
+     },
+     "readiness": {
+      "enum": [
+       "ready",
+       "partially_ready",
+       "blocked",
+       "not_active"
+      ]
+     },
+     "reason": {
+      "type": "object",
+      "required": [
+       "en",
+       "es"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "en": {
+        "type": "string",
+        "minLength": 1
+       },
+       "es": {
+        "type": "string",
+        "minLength": 1
+       }
+      }
+     },
+     "rules": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "facts": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_<>]+)+$"
+      }
+     },
+     "blocked_by": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_<>]+)+$"
+      }
+     },
+     "can_prepare": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_<>]+)+$"
+      }
+     }
+    }
+   }
+  },
+  "missing_facts": {
+   "type": "array",
+   "items": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "missing fact",
+    "type": "object",
+    "required": [
+     "key",
+     "blocking",
+     "supplier"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "key": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_<>]+)+$"
+     },
+     "blocking": {
+      "type": "boolean"
+     },
+     "supplier": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+     },
+     "needed_by": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^[a-z][a-z0-9_]*$"
+      }
+     },
+     "question": {
+      "type": "object",
+      "required": [
+       "en",
+       "es"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "en": {
+        "type": "string",
+        "minLength": 1
+       },
+       "es": {
+        "type": "string",
+        "minLength": 1
+       }
+      }
+     }
+    }
+   }
+  },
+  "studies": {
+   "type": "array",
+   "items": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "study in the plan",
+    "type": "object",
+    "required": [
+     "id",
+     "state"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+     },
+     "state": {
+      "enum": [
+       "required",
+       "conditional",
+       "blocked",
+       "not_required"
+      ]
+     },
+     "depends_on": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^[a-z][a-z0-9_]*$"
+      }
+     },
+     "blocked_by": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_<>]+)+$"
+      }
+     }
+    }
+   }
+  },
+  "chains": {
+   "type": "array",
+   "items": {
+    "type": "array",
+    "items": {
+     "type": "string",
+     "pattern": "^[a-z][a-z0-9_]*$"
+    }
+   }
+  },
+  "gates": {
+   "type": "array",
+   "items": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "gate",
+    "type": "object",
+    "required": [
+     "id",
+     "question"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+     },
+     "question": {
+      "type": "object",
+      "required": [
+       "en",
+       "es"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "en": {
+        "type": "string",
+        "minLength": 1
+       },
+       "es": {
+        "type": "string",
+        "minLength": 1
+       }
+      }
+     },
+     "after": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+     }
+    }
+   }
+  },
+  "assumptions": {
+   "type": "array",
+   "items": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "assumption",
+    "type": "object",
+    "required": [
+     "id",
+     "text"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "text": {
+      "type": "object",
+      "required": [
+       "en",
+       "es"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "en": {
+        "type": "string",
+        "minLength": 1
+       },
+       "es": {
+        "type": "string",
+        "minLength": 1
+       }
+      }
+     },
+     "fact": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_<>]+)+$"
+     }
+    }
+   }
+  },
+  "contradictions": {
+   "type": "array",
+   "items": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "contradiction",
+    "type": "object",
+    "required": [
+     "kind",
+     "keys",
+     "text"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "kind": {
+      "enum": [
+       "conflicting_facts",
+       "other_type_requirement",
+       "unreadable_input",
+       "missing_document"
+      ]
+     },
+     "keys": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_<>]+)+$"
+      }
+     },
+     "text": {
+      "type": "object",
+      "required": [
+       "en",
+       "es"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "en": {
+        "type": "string",
+        "minLength": 1
+       },
+       "es": {
+        "type": "string",
+        "minLength": 1
+       }
+      }
+     }
+    }
+   }
+  },
+  "findings": {
+   "type": "array",
+   "items": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "finding",
+    "type": "object",
+    "required": [
+     "code",
+     "text"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "code": {
+      "type": "string"
+     },
+     "text": {
+      "type": "object",
+      "required": [
+       "en",
+       "es"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "en": {
+        "type": "string",
+        "minLength": 1
+       },
+       "es": {
+        "type": "string",
+        "minLength": 1
+       }
+      }
+     },
+     "severity": {
+      "enum": [
+       "info",
+       "minor",
+       "major",
+       "critical"
+      ]
+     }
+    }
+   }
+  }
+ }
+}

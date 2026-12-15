@@ -1,0 +1,98 @@
+{
+ "schema_version": 1,
+ "id": "sc_04",
+ "title": {
+  "en": "Greenfield ground-mounted photovoltaic plant",
+  "es": "Planta fotovoltaica a suelo en terreno nuevo"
+ },
+ "origin": "fictional",
+ "facts": [
+  {
+   "key": "site.location",
+   "status": "given",
+   "value": "a site in a flat rural area"
+  },
+  {
+   "key": "site.land_area",
+   "status": "given",
+   "value": 20000,
+   "precision": "approximate"
+  },
+  {
+   "key": "objective.type",
+   "status": "given",
+   "value": "photovoltaic generation"
+  },
+  {
+   "key": "objective.pv_target_power",
+   "status": "given",
+   "value": 1000,
+   "precision": "approximate"
+  }
+ ],
+ "inputs": [
+  {
+   "name": "brief",
+   "format": "text",
+   "readable": true,
+   "delivered": true
+  }
+ ],
+ "expected": {
+  "classification": "new_ground_mounted_generation",
+  "disciplines": {
+   "pv": "core",
+   "structures": "core",
+   "geotechnical": "core",
+   "survey": "core",
+   "earthing": "core",
+   "lv": "core",
+   "civil": "core",
+   "interconnection": "core",
+   "hse": "core",
+   "lightning": "conditional",
+   "mv": "conditional",
+   "fire_detection": "excluded",
+   "fire_suppression": "excluded"
+  },
+  "blocking_facts": [
+   "site.topography",
+   "soil.bearing_capacity",
+   "utility.voltage",
+   "utility.connection_point",
+   "utility.rules",
+   "site.land_use_restrictions"
+  ],
+  "chains": [
+   [
+    "site_survey",
+    "pv_shading_study",
+    "pv_yield_study"
+   ],
+   [
+    "site_survey",
+    "soil_investigation",
+    "foundation_design_calculation"
+   ]
+  ],
+  "gates": [
+   "land_permit",
+   "export_allowed"
+  ],
+  "readiness": {
+   "survey": "partially_ready",
+   "interconnection": "partially_ready",
+   "pv": "blocked",
+   "structures": "blocked",
+   "geotechnical": "blocked",
+   "civil": "blocked",
+   "lv": "blocked",
+   "earthing": "blocked"
+  }
+ },
+ "review": {
+  "status": "pending_review",
+  "basis": "Proposed expected results, pending owner confirmation (OD-20)",
+  "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+ }
+}

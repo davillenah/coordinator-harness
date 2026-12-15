@@ -1,0 +1,94 @@
+{
+ "schema_version": 1,
+ "kind": "thresholds",
+ "note": "Research-Derived, Pending Verification: proposed from the validation exercises of 2026-11-30; nothing here is approved by an agent. Values are the owner's (OD-23): until a value is set the engine fails loudly and never defaults.",
+ "entries": [
+  {
+   "id": "thr.structural_check_trigger",
+   "meaning": {
+    "en": "Condition or use of an existing outdoor steel structure from which a structural check is required",
+    "es": "Estado o uso de una estructura exterior de acero existente a partir del cual se exige una verificación estructural"
+   },
+   "value_status": "owner_pending",
+   "owner_decision": "OD-23",
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   }
+  },
+  {
+   "id": "thr.lightning_assessment_trigger",
+   "meaning": {
+    "en": "Outdoor equipment or structure height from which a lightning risk assessment is required",
+    "es": "Altura de equipo o estructura exterior a partir de la cual se exige una evaluación de riesgo de rayos"
+   },
+   "value_status": "owner_pending",
+   "owner_decision": "OD-23",
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "unit": "m"
+  },
+  {
+   "id": "thr.geotechnical_core",
+   "meaning": {
+    "en": "Condition under which the geotechnical discipline is core and not conditional",
+    "es": "Condición en la que la geotecnia es central y no condicional"
+   },
+   "value_status": "owner_pending",
+   "owner_decision": "OD-23",
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   }
+  },
+  {
+   "id": "thr.mv_activation_voltage",
+   "meaning": {
+    "en": "Connection voltage from which the medium-voltage discipline is activated",
+    "es": "Tensión de conexión a partir de la cual se activa la media tensión"
+   },
+   "value_status": "owner_pending",
+   "owner_decision": "OD-23",
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "unit": "V"
+  },
+  {
+   "id": "thr.condition_survey_scope",
+   "meaning": {
+    "en": "Scope of the condition survey that an existing structure needs before a capacity check",
+    "es": "Alcance del relevamiento de estado que necesita una estructura existente antes de verificar su capacidad"
+   },
+   "value_status": "owner_pending",
+   "owner_decision": "OD-23",
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   }
+  },
+  {
+   "id": "thr.pv_power_for_utility_study",
+   "meaning": {
+    "en": "PV power from which a utility interconnection study is required",
+    "es": "Potencia fotovoltaica a partir de la cual se exige un estudio de interconexión"
+   },
+   "value_status": "owner_pending",
+   "owner_decision": "OD-23",
+   "review": {
+    "status": "pending_review",
+    "basis": "Research-Derived, Pending Verification",
+    "source": "validation exercises 2026-11-30; docs/governance/phase_0/FACT_CATALOGUE_DRAFT.md"
+   },
+   "unit": "kWp"
+  }
+ ]
+}

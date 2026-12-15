@@ -1,0 +1,321 @@
+{
+ "schema_version": 1,
+ "kind": "vocabulary",
+ "note": "Disciplines, suppliers, statuses and phases used by the Discovery data. Research-Derived, Pending Verification.",
+ "disciplines": [
+  {
+   "id": "general",
+   "code": "GEN",
+   "name": {
+    "en": "General and project management",
+    "es": "General y gestión de proyecto"
+   },
+   "in_scope_today": false
+  },
+  {
+   "id": "hse",
+   "code": "HSE",
+   "name": {
+    "en": "HSE (health, safety and environment)",
+    "es": "HSE (seguridad, higiene y ambiente)"
+   },
+   "in_scope_today": false
+  },
+  {
+   "id": "geotechnical",
+   "code": "GEO",
+   "name": {
+    "en": "Geotechnical",
+    "es": "Geotecnia"
+   },
+   "in_scope_today": false
+  },
+  {
+   "id": "civil",
+   "code": "CIV",
+   "name": {
+    "en": "Civil and foundations",
+    "es": "Civil y fundaciones"
+   },
+   "in_scope_today": false
+  },
+  {
+   "id": "structures",
+   "code": "STR",
+   "name": {
+    "en": "Structures",
+    "es": "Estructuras"
+   },
+   "in_scope_today": true
+  },
+  {
+   "id": "architecture",
+   "code": "ARC",
+   "name": {
+    "en": "Architecture",
+    "es": "Arquitectura"
+   },
+   "in_scope_today": false
+  },
+  {
+   "id": "pv",
+   "code": "PV",
+   "name": {
+    "en": "Photovoltaic",
+    "es": "Fotovoltaica"
+   },
+   "in_scope_today": true
+  },
+  {
+   "id": "mv",
+   "code": "MV",
+   "name": {
+    "en": "Medium voltage",
+    "es": "Media tensión"
+   },
+   "in_scope_today": false
+  },
+  {
+   "id": "lv",
+   "code": "LV",
+   "name": {
+    "en": "Electrical low voltage",
+    "es": "Eléctrica de baja tensión"
+   },
+   "in_scope_today": true
+  },
+  {
+   "id": "earthing",
+   "code": "ERT",
+   "name": {
+    "en": "Earthing and bonding",
+    "es": "Puesta a tierra y equipotencialidad"
+   },
+   "in_scope_today": true
+  },
+  {
+   "id": "lightning",
+   "code": "LPS",
+   "name": {
+    "en": "Lightning protection",
+    "es": "Protección contra rayos"
+   },
+   "in_scope_today": true
+  },
+  {
+   "id": "cable_systems",
+   "code": "CAB",
+   "name": {
+    "en": "Cable systems",
+    "es": "Sistemas de cables"
+   },
+   "in_scope_today": false
+  },
+  {
+   "id": "fire_detection",
+   "code": "FDT",
+   "name": {
+    "en": "Fire detection",
+    "es": "Detección de incendio"
+   },
+   "in_scope_today": true
+  },
+  {
+   "id": "fire_suppression",
+   "code": "FSP",
+   "name": {
+    "en": "Fire suppression",
+    "es": "Supresión de incendio"
+   },
+   "in_scope_today": false
+  },
+  {
+   "id": "communications_scada",
+   "code": "COM",
+   "name": {
+    "en": "Communications and SCADA",
+    "es": "Comunicaciones y SCADA"
+   },
+   "in_scope_today": false
+  },
+  {
+   "id": "survey",
+   "code": "SVY",
+   "name": {
+    "en": "Survey",
+    "es": "Topografía"
+   },
+   "in_scope_today": false
+  },
+  {
+   "id": "interconnection",
+   "code": "UTL",
+   "name": {
+    "en": "Interconnection (utility)",
+    "es": "Interconexión (distribuidora)"
+   },
+   "in_scope_today": false
+  }
+ ],
+ "suppliers": [
+  {
+   "id": "client",
+   "name": {
+    "en": "Client",
+    "es": "Cliente"
+   }
+  },
+  {
+   "id": "surveyor",
+   "name": {
+    "en": "Surveyor",
+    "es": "Topógrafo"
+   }
+  },
+  {
+   "id": "structural_engineer",
+   "name": {
+    "en": "Structural engineer",
+    "es": "Ingeniero estructural"
+   }
+  },
+  {
+   "id": "geotechnical_engineer",
+   "name": {
+    "en": "Geotechnical engineer",
+    "es": "Ingeniero geotécnico"
+   }
+  },
+  {
+   "id": "utility",
+   "name": {
+    "en": "Utility",
+    "es": "Distribuidora"
+   }
+  },
+  {
+   "id": "authority",
+   "name": {
+    "en": "Authority having jurisdiction",
+    "es": "Autoridad competente"
+   }
+  },
+  {
+   "id": "architect",
+   "name": {
+    "en": "Architect",
+    "es": "Arquitecto"
+   }
+  },
+  {
+   "id": "vendor",
+   "name": {
+    "en": "Vendor",
+    "es": "Proveedor"
+   }
+  },
+  {
+   "id": "research",
+   "name": {
+    "en": "Research, then confirmed by a person",
+    "es": "Investigación, luego confirmada por una persona"
+   }
+  },
+  {
+   "id": "rule",
+   "name": {
+    "en": "Rule or count",
+    "es": "Regla o conteo"
+   }
+  },
+  {
+   "id": "plan",
+   "name": {
+    "en": "Plan or drawing",
+    "es": "Plano o dibujo"
+   }
+  },
+  {
+   "id": "discipline",
+   "name": {
+    "en": "The owning discipline",
+    "es": "La disciplina responsable"
+   }
+  }
+ ],
+ "statuses": [
+  "unknown",
+  "given",
+  "observed",
+  "measured",
+  "derived",
+  "assumed",
+  "decided",
+  "not_applicable"
+ ],
+ "kinds": [
+  "scalar",
+  "text",
+  "choice",
+  "dataset",
+  "reference"
+ ],
+ "phases": [
+  {
+   "id": "discovery",
+   "name": {
+    "en": "Discovery",
+    "es": "Descubrimiento"
+   }
+  },
+  {
+   "id": "studies",
+   "name": {
+    "en": "Studies",
+    "es": "Estudios"
+   }
+  },
+  {
+   "id": "calculations",
+   "name": {
+    "en": "Calculations",
+    "es": "Cálculos"
+   }
+  },
+  {
+   "id": "design",
+   "name": {
+    "en": "Design",
+    "es": "Diseño"
+   }
+  },
+  {
+   "id": "procurement",
+   "name": {
+    "en": "Procurement",
+    "es": "Compras"
+   }
+  },
+  {
+   "id": "construction",
+   "name": {
+    "en": "Construction",
+    "es": "Construcción"
+   }
+  },
+  {
+   "id": "commissioning",
+   "name": {
+    "en": "Commissioning",
+    "es": "Puesta en marcha"
+   }
+  },
+  {
+   "id": "handover",
+   "name": {
+    "en": "Handover",
+    "es": "Entrega"
+   }
+  }
+ ]
+}
