@@ -83,6 +83,7 @@ class Rules:
         self.entries = read_json(self.folder / "rules.json")["entries"]
         self.thresholds = {t["id"]: t for t in read_json(self.folder / "thresholds.json")["entries"]}
         self.catalogue = {f["key"]: f for f in read_json(self.folder / "fact_catalogue.json")["entries"]}
+        self.studies = {x["id"]: x for x in read_json(self.folder / "studies.json")["entries"]}
         vocabulary = read_json(self.folder / "vocabulary.json")
         self.names = {x["id"]: x["name"] for x in (*vocabulary["disciplines"], *vocabulary["suppliers"])}
 
@@ -174,6 +175,43 @@ def _apply(action, rule_id, result):
         raise CoordinatorError(f"discovery: unknown action {kind}")
 
 
+def plan(result, rules):
+    """The studies and calculations of the project, each after the ones it depends on: those the rules require, those of
+    every core discipline, and everything they depend on."""
+    wanted = [*result.studies, *(i for i, x in rules.studies.items() if result.state(x["discipline"]) == "core")]
+    ordered, visiting = [], set()
+
+    def visit(ident):
+        if ident in ordered:
+            return
+        if ident in visiting:
+            raise CoordinatorError(f"discovery: study {ident} depends on itself")
+        if ident not in rules.studies:
+            raise CoordinatorError(f"discovery: unknown study {ident}")
+        visiting.add(ident)
+        for dependency in rules.studies[ident].get("depends_on", []):
+            visit(dependency)
+        visiting.discard(ident)
+        ordered.append(ident)
+
+    for ident in wanted:
+        visit(ident)
+    return ordered
+
+
+def chains(studies, rules):
+    """The longest dependency paths of a plan: each starts with a study that depends on none and ends with one nothing
+    in the plan depends on."""
+    needed_by = {i: [j for j in studies if i in rules.studies[j].get("depends_on", [])] for i in studies}
+
+    def walk(ident):
+        after = needed_by[ident]
+        return [[ident]] if not after else [[ident, *rest] for nxt in after for rest in walk(nxt)]
+
+    starts = [i for i in studies if not rules.studies[i].get("depends_on")]
+    return [path for start in starts for path in walk(start) if len(path) > 1]
+
+
 def input_findings(inputs):
     """Findings on the documents handed over: unreadable or announced but not delivered."""
     found = set()
@@ -188,11 +226,11 @@ def input_findings(inputs):
 FACTS_FILE = Path("discovery") / "facts.json"
 WORDS = {
     "es": {"class": "Clasificación", "none": "sin clasificar", "disciplines": "Disciplinas", "blocking": "Datos que bloquean",
-           "refinable": "Datos a refinar", "gates": "Compuertas", "findings": "Hallazgos", "supplier": "lo aporta",
+           "refinable": "Datos a refinar", "gates": "Compuertas", "plan": "Estudios y cálculos, en orden", "findings": "Hallazgos", "supplier": "lo aporta",
            "states": {"core": "núcleo", "conditional": "condicional", "limited": "limitada", "interface_only": "solo interfaz",
                       "not_applicable": "no aplica", "excluded": "excluida"}},
     "en": {"class": "Classification", "none": "not classified", "disciplines": "Disciplines", "blocking": "Blocking facts",
-           "refinable": "Facts to refine", "gates": "Gates", "findings": "Findings", "supplier": "supplied by",
+           "refinable": "Facts to refine", "gates": "Gates", "plan": "Studies and calculations, in order", "findings": "Findings", "supplier": "supplied by",
            "states": {s: s.replace("_", " ") for s in STRENGTH}},
 }
 
@@ -223,6 +261,9 @@ def report(rows, inputs, rules, language="es"):
                 lines.append(f"  {key}: {question} ({w['supplier']} {rules.name(entry.get('supplier', '?'), language)})")
     if result.gates:
         lines += ["", f"{w['gates']}: {', '.join(result.gates)}"]
+    ordered = plan(result, rules)
+    if ordered:
+        lines += ["", f"{w['plan']}:"] + [f"  {i + 1}. {ident}" for i, ident in enumerate(ordered)]
     found = sorted(result.contradictions | input_findings(inputs))
     if found:
         lines += ["", f"{w['findings']}: {', '.join(found)}"]

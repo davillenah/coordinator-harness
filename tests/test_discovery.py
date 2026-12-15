@@ -55,6 +55,22 @@ class ScenarioTest(unittest.TestCase):
                     self.assertEqual(found, set(expected["contradictions"]))
 
 
+    def test_every_expected_chain_is_a_path_of_the_plan(self):
+        rules = discovery.Rules()
+        for path in SCENARIOS:
+            data, _, result = scenario(path)
+            ordered = discovery.plan(result, rules)
+            found = discovery.chains(ordered, rules)
+            for chain in data["expected"].get("chains", []):
+                with self.subTest(scenario=path.stem, chain=chain):
+                    self.assertTrue(any(_is_subpath(chain, f) for f in found))
+                    self.assertEqual(sorted(chain, key=ordered.index), chain)
+
+
+def _is_subpath(chain, path):
+    return any(path[i:i + len(chain)] == chain for i in range(len(path) - len(chain) + 1))
+
+
 class SemanticsTest(unittest.TestCase):
     def test_a_conflicted_fact_counts_as_missing(self):
         facts = discovery.Facts([{"key": "a.b", "status": "given", "values": [1, 2]}, {"key": "c.d", "status": "unknown", "value": 3}])

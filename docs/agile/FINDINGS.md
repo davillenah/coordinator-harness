@@ -20,3 +20,9 @@ rule base settled. Scenarios 2 and 4 do not list `earthing.scheme` as blocking, 
 whenever earthing is core, and scenario 3 lists only three blocking facts where the rules ask for sixteen. The tests
 therefore check that every expected blocking fact is reported, not that the lists are equal. Scenario 3 also meets
 three classification rules: the engine names the project by the last one of the rule base (the broader class).
+
+## FND-005 The readiness of a discipline has no rule behind it
+Date 2026-12-14. The old documents name the three answers (ready, partially ready, blocked) but no rule gives them, and
+the readiness the scenarios expect follows no single definition: three candidates (by missing facts and their tier, by
+blocking facts, by dependencies on other disciplines) match 14, 15 and 18 of the 37 expected values. Readiness is left
+out until the owner states the rule; the engine does not guess it.
