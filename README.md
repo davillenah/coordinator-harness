@@ -15,6 +15,7 @@ python harness.py ask <project>             # open questions of every discipline
 python harness.py form <project>             # the one multidisciplinary form per language, at the language root
 python harness.py form-apply <project> <language> answers.json   # accept: hand each harness its answers, resync all forms
 python harness.py separate <project> [--discipline <name>]   # list links found inside discipline folders (changes nothing)
+python harness.py discover <project> [--language en]   # from discovery/facts.json: class, disciplines, missing facts, gates
 python harness.py job <project> <job-folder> --language es   # record the client's delivery folder (the job)
 python harness.py layout <project>          # each discipline creates its folders in the job
 python harness.py publish <project>         # each discipline runs and writes its editable documents in the job

@@ -3,7 +3,7 @@ import argparse
 import sys
 from pathlib import Path
 
-from coordinator import forms, jobs, projects, questions, router, shared, structure, sync
+from coordinator import discovery, forms, jobs, projects, questions, router, shared, structure, sync
 from coordinator.registry import CoordinatorError, Registry
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -48,6 +48,9 @@ def _parser():
     separate = commands.add_parser("separate", help="list the links found inside discipline folders (nothing is changed)")
     separate.add_argument("project")
     separate.add_argument("--discipline", help="only this discipline")
+    found = commands.add_parser("discover", help="from the facts of a project: its class, the disciplines that take part, missing facts and gates")
+    found.add_argument("project", help="project id, or a facts file")
+    found.add_argument("--language", default="es", choices=sorted(discovery.WORDS))
     job = commands.add_parser("job", help="record (or show) the job folder of a project: the client's folder, apart from the project")
     job.add_argument("project")
     job.add_argument("folder", nargs="?", help="job folder; without it, the recorded ones are shown")
@@ -165,6 +168,15 @@ def _form_apply(registry, arguments):
     return 1 if failed else 0
 
 
+def _discover(registry, arguments):
+    source = Path(arguments.project)
+    if not source.is_file():
+        source = projects.project_dir(_root(registry), arguments.project)
+    rows, inputs = discovery.facts_of(source)
+    print("\n".join(discovery.report(rows, inputs, discovery.Rules(), arguments.language)))
+    return 0
+
+
 def _job(registry, arguments):
     folder = projects.project_dir(_root(registry), arguments.project)
     if arguments.folder:
@@ -251,7 +263,7 @@ def _structure(registry, arguments):
 
 
 HANDLERS = {"structure": _structure, "list": _list, "check": _check, "route": _route, "projects": _projects, "link": _link, "sync": _sync, "ask": _ask, "separate": _separate, "form": _form, "form-apply": _form_apply, "new-project": _new_project, "questions": _questions,
-            "job": _job, "layout": _layout, "publish": _publish, "issue": _issue}
+            "discover": _discover, "job": _job, "layout": _layout, "publish": _publish, "issue": _issue}
 
 
 def main(argv=None):
