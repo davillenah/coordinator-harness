@@ -46,3 +46,8 @@ The coordinator keeps the client's delivery folder of each language (`job`) and 
 `layout`, `publish` (`run --job`), `issue` (`issue --job`). Harnesses without the feature are skipped (what they offer is
 read from their own `--help`). Checked end to end with the real pv-harness on a fictitious project: tree, memos, Word
 and PDF issued, nothing hidden left in the job. Found: the registry's projects folder differs from the owner's (CHG-037).
+
+## 2026-12-14: the form asks the blocking facts (CHG-039)
+When a project has `discovery/facts.json`, the multidisciplinary form opens with a Discovery section that asks the
+blocking facts still missing (choices from the values the rules compare with); `form-apply` writes the answers as given
+facts. Only readiness is left (FND-005). Tests: 125 OK.
