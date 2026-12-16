@@ -51,3 +51,4 @@ and PDF issued, nothing hidden left in the job. Found: the registry's projects f
 When a project has `discovery/facts.json`, the multidisciplinary form opens with a Discovery section that asks the
 blocking facts still missing (choices from the values the rules compare with); `form-apply` writes the answers as given
 facts. Only readiness is left (FND-005). Tests: 125 OK.
+- Multidisciplinary form: N/A answer for every question and group headings (CHG-040).

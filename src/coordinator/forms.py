@@ -22,13 +22,15 @@ LANGUAGES = {
            "titles": {"global": "Formulario multidisciplinario", "discovery": "Descubrimiento: datos que bloquean el proyecto"},
            "ui": {"save": "Descargar answers.json", "load": "Cargar answers.json", "progress": "respondidas",
                   "gaps": "Datos que otra disciplina aún no publica (informativo)", "unit": "Unidad",
-                  "why": "Por qué se pregunta", "proposed": "Propuesta", "done": "YA FUE CONTESTADO", "list": "Lista de números separados por coma"},
+                  "why": "Por qué se pregunta", "proposed": "Propuesta", "done": "YA FUE CONTESTADO", "list": "Lista de números separados por coma",
+                  "na": "No aplica (N/A)"},
            "status": {"unpublished": "no publicado", "no-harness": "sin disciplina que responda", "ambiguous": "varias respuestas posibles"}},
     "en": {"global": "multidisciplinary-form.html",
            "titles": {"global": "Multidisciplinary form", "discovery": "Discovery: facts that block the project"},
            "ui": {"save": "Download answers.json", "load": "Load answers.json", "progress": "answered",
                   "gaps": "Data another discipline does not publish yet (information)", "unit": "Unit",
-                  "why": "Why it is asked", "proposed": "Proposal", "done": "ALREADY ANSWERED", "list": "Comma separated list of numbers"},
+                  "why": "Why it is asked", "proposed": "Proposal", "done": "ALREADY ANSWERED", "list": "Comma separated list of numbers",
+                  "na": "Not applicable (N/A)"},
            "status": {"unpublished": "not published", "no-harness": "no discipline to answer", "ambiguous": "several possible answers"}},
 }
 
@@ -171,6 +173,8 @@ h1{font-size:1.4rem}h2{font-size:1.15rem;margin-top:2rem;border-bottom:2px solid
 .help,.why,.meta{font-size:.85rem;color:#566074;margin:.2rem 0}input,select,textarea{font:inherit;padding:.3rem;max-width:100%}
 .bar{position:sticky;top:0;background:#f7f8fa;padding:.5rem 0;display:flex;gap:.8rem;align-items:center;flex-wrap:wrap}
 button{font:inherit;padding:.4rem .9rem;border-radius:.4rem;border:1px solid #8a96ab;background:#fff;cursor:pointer}
+.q.notapplicable{border-left:5px solid #8a96ab;background:#f0f2f5}label.na{font-weight:400;display:inline;margin-left:.8rem;font-size:.85rem}
+h3{font-size:1rem;margin:1.4rem 0 .3rem;color:#3b4a63}
 .gap{background:#fff7e0;border:1px solid #e4c565;border-radius:.5rem;padding:.5rem .8rem;margin:.4rem 0}
 </style></head><body>
 <h1 id="title"></h1>
@@ -186,6 +190,7 @@ const stored = JSON.parse(localStorage.getItem(KEY) || "{}");
 const answers = {};
 D.sections.forEach(s => { answers[s.folder] = Object.assign({}, s.answers, stored[s.folder] || {}); });
 const text = v => (v && typeof v === "object") ? (v[lang] || "") : (v || "");
+const NA = "N/A";  // the answer of a value that does not apply to this installation
 const el = (tag, attrs, ...kids) => { const e = document.createElement(tag);
   for (const [k, v] of Object.entries(attrs || {})) e.setAttribute(k, v);
   kids.forEach(k => e.append(k)); return e; };
@@ -193,7 +198,8 @@ function remember() { localStorage.setItem(KEY, JSON.stringify(answers)); count(
 function widget(folder, q, done) {
   const value = done && done.value !== null && done.value !== undefined ? done.value : answers[folder][q.id];
   const set = v => { if (v === null || v === "" || (Array.isArray(v) && !v.length)) delete answers[folder][q.id];
-    else answers[folder][q.id] = v; remember(); box.className = "q" + (answers[folder][q.id] !== undefined ? " done" : ""); };
+    else answers[folder][q.id] = v; remember();
+    box.className = "q" + (answers[folder][q.id] !== undefined ? " done" : "") + (answers[folder][q.id] === NA ? " notapplicable" : ""); };
   let input;
   if (q.type === "choice") {
     input = el("select"); input.append(el("option", {value: ""}, "-"));
@@ -209,8 +215,12 @@ function widget(folder, q, done) {
     input = el("textarea", {rows: 2, cols: 50}); if (value) input.value = value;
     input.oninput = () => set(input.value.trim() || null);
   }
-  const box = el("div", {class: "q" + (value !== undefined ? " done" : "") + (done ? " locked" : "")}, el("label", {}, text(q.label)), input);
-  if (done) { input.disabled = true;
+  const na = el("input", {type: "checkbox"}); const naLabel = el("label", {class: "na"}, na, " " + T[lang].na);
+  if (value === NA) { na.checked = true; input.disabled = true; if ("value" in input) input.value = ""; }
+  na.onchange = () => { input.disabled = na.checked; if (na.checked) { if ("value" in input) input.value = ""; set(NA); } else set(null); };
+  const box = el("div", {class: "q" + (value !== undefined ? " done" : "") + (value === NA ? " notapplicable" : "") + (done ? " locked" : "")},
+                 el("label", {}, text(q.label)), input, naLabel);
+  if (done) { input.disabled = true; na.disabled = true;
     box.append(el("div", {class: "mark"}, T[lang].done)); }
   if (q.unit) box.append(el("div", {class: "meta"}, T[lang].unit + ": " + q.unit));
   if (q.help) box.append(el("div", {class: "help"}, text(q.help)));
@@ -231,8 +241,9 @@ function draw() {
   if (D.gaps.length) { gaps.append(el("h2", {}, t.gaps));
     D.gaps.forEach(g => gaps.append(el("div", {class: "gap"}, g.asking + " -> " + g.request + " (" + g.status + ")"))); }
   const form = document.getElementById("form"); form.replaceChildren();
-  D.sections.forEach(s => { form.append(el("h2", {}, s.discipline));
-    s.questions.forEach(q => form.append(widget(s.folder, q, (s.done || {})[q.id]))); });
+  D.sections.forEach(s => { form.append(el("h2", {}, s.discipline)); let group;
+    s.questions.forEach(q => { if (q.group && q.group !== group) { group = q.group; form.append(el("h3", {}, group)); }
+      form.append(widget(s.folder, q, (s.done || {})[q.id])); }); });
   count();
 }
 document.getElementById("save").onclick = () => {

@@ -290,6 +290,13 @@ class LanguagesAndFormsTest(RegistryAndRouteTest):
         self.assertIn("YA FUE CONTESTADO", self.page("es", "formulario-multidisciplinario.html"))
         self.assertIn("ALREADY ANSWERED", self.page("en", "multidisciplinary-form.html"))
 
+    def test_every_question_may_be_answered_not_applicable(self):
+        forms.build(self.registry, self.project, runner=self.runner)
+        es, en = self.page("es", "formulario-multidisciplinario.html"), self.page("en", "multidisciplinary-form.html")
+        self.assertIn("No aplica (N/A)", es)
+        self.assertIn("Not applicable (N/A)", en)
+        self.assertIn('const NA = "N/A"', es)
+
     def test_texts_stay_in_their_language_and_numbers_are_mirrored(self):
         file = self.tmp / "answers.json"
         file.write_text(json.dumps({"a_folder": {"q1": 5, "q2": "free text"}}))
