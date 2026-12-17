@@ -13,6 +13,8 @@ Coordinates independent harnesses (`pv-harness`, `modeler3d-harness`, ...). Pyth
 7. Every change ships with tests; all tests pass before the work is called done.
 8. No agent approves engineering. A licensed professional signs.
 
+**IMPORTANT. The complete list of requirements.** To coordinate, read `docs/requirements.md` (and `knowledge/requirements.json`): every harness, every module with the question it answers, the data it requires, may use and publishes, the fields of its input file, the handovers, and the gaps (data required that nobody publishes). It is generated from the files of the harnesses, never edited by hand: after pulling every harness, run `python harness.py requirements --write` and commit the result on its own branch.
+
 ## Simulations and projects
 Problems met while simulating or building (tool not open, missing command, wrong path, derivable data) are solved by the agent, not handed to the user. The closing report is the result shown plus the problems found and fixed. The user is asked only for project data that cannot be derived or sourced; engineering values are never invented. Before delivering, the result is checked in every format the user will open (each tool's own view), not in one.
 
