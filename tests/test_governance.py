@@ -52,11 +52,11 @@ class PrivacyTest(unittest.TestCase):
 class AgileDocumentsTest(unittest.TestCase):
     def test_identifiers_are_unique_and_every_sprint_item_exists(self):
         backlog = (ROOT / "docs" / "agile" / "PRODUCT_BACKLOG.md").read_text(encoding="utf-8")
-        identifiers = re.findall(r"^\| ((?:US|CHG)-\d+) \|", backlog, re.M)
+        identifiers = re.findall(r"^\| ((?:US|CHG)-#?\d+) \|", backlog, re.M)
         self.assertTrue(identifiers)
         self.assertEqual(len(identifiers), len(set(identifiers)))
         sprint = (ROOT / "docs" / "agile" / "SPRINT_BACKLOG.md").read_text(encoding="utf-8")
-        for item in re.findall(r"\] ((?:US|CHG)-\d+)", sprint):
+        for item in re.findall(r"\] ((?:US|CHG)-#?\d+)", sprint):
             self.assertIn(item, identifiers)
 
 
@@ -74,6 +74,20 @@ class AgentsTest(unittest.TestCase):
         text = (ROOT / "docs" / "agents.md").read_text(encoding="utf-8")
         for path in (ROOT / ".claude" / "agents").rglob("*.md"):
             self.assertIn(f"`{path.stem}`", text)
+
+
+class SprintLogFragmentsTest(unittest.TestCase):
+    """Each sprint log entry is its own file, so sessions on several computers never edit the same one."""
+
+    def test_every_entry_is_a_dated_file_with_a_heading(self):
+        folder = ROOT / "docs" / "agile" / "sprint-log"
+        for path in folder.glob("*"):
+            self.assertRegex(path.name, r"^\d{4}-\d{2}-\d{2}-\d{4}-[a-z0-9-]+\.md$")
+            self.assertRegex(path.read_text(encoding="utf-8"), r"^## \d{4}-\d{2}-\d{2}: ")
+
+    def test_no_two_decision_records_share_a_number(self):
+        numbers = [p.name[:4] for p in (ROOT / "docs" / "adr").glob("[0-9][0-9][0-9][0-9]-*.md")]
+        self.assertEqual(len(numbers), len(set(numbers)))
 
 
 if __name__ == "__main__":
