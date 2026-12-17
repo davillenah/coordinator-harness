@@ -15,3 +15,6 @@ Coordinates independent harnesses (`pv-harness`, `modeler3d-harness`, ...). Pyth
 
 ## Simulations and projects
 Problems met while simulating or building (tool not open, missing command, wrong path, derivable data) are solved by the agent, not handed to the user. The closing report is the result shown plus the problems found and fixed. The user is asked only for project data that cannot be derived or sourced; engineering values are never invented. Before delivering, the result is checked in every format the user will open (each tool's own view), not in one.
+
+## Git
+**IMPORTANT. Parallel sessions.** Several sessions may work on this repository at once, so: `git pull` before starting; each session works on its own branch (named after the backlog item) or in its own `git worktree`, never directly on `main` and never two sessions in the same folder; every session ends with a commit on its branch, even of unfinished work (the user asked for this), so no change is left uncommitted between sessions; never change the line endings of a file you edit (files are kept byte for byte: CRLF stays CRLF, LF stays LF); one change repeated across many harnesses is made by one session only; `docs/agile/SPRINT_LOG.md` merges by union, so add entries and never rewrite earlier ones.
