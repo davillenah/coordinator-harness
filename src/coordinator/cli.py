@@ -1,9 +1,10 @@
 """Command line of the coordinator."""
 import argparse
+import json
 import sys
 from pathlib import Path
 
-from coordinator import discovery, forms, jobs, projects, questions, router, shared, structure, sync
+from coordinator import discovery, forms, jobs, projects, questions, requirements, router, shared, structure, sync
 from coordinator.registry import CoordinatorError, Registry
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -25,6 +26,8 @@ def _parser():
     route.add_argument("project", help="project directory of SOURCE, already run")
     route.add_argument("--profile", required=True, help="handover profile of SOURCE (normally the target's consumer name)")
     commands.add_parser("structure", help="compare every harness with the common structure standard (structure.json)")
+    needs = commands.add_parser("requirements", help="the complete list of requirements of every harness: modules, inputs, data each needs and publishes, and gaps")
+    needs.add_argument("--write", action="store_true", help="also write knowledge/requirements.json and docs/requirements.md")
     commands.add_parser("projects", help="projects (outside every harness) and the disciplines each one has")
     new = commands.add_parser("new-project", help="create an empty project folder in the projects folder")
     new.add_argument("id")
@@ -262,7 +265,20 @@ def _structure(registry, arguments):
     return 1 if gaps else 0
 
 
-HANDLERS = {"structure": _structure, "list": _list, "check": _check, "route": _route, "projects": _projects, "link": _link, "sync": _sync, "ask": _ask, "separate": _separate, "form": _form, "form-apply": _form_apply, "new-project": _new_project, "questions": _questions,
+def _requirements(registry, arguments):
+    catalogue = requirements.collect(registry)
+    t = catalogue["totals"]
+    print(f"{t['harnesses']} harnesses, {t['modules']} modules, {t['inputs']} input fields, {t['data']} data, {t['gaps']} gaps")
+    for key in catalogue["gaps"]:
+        print(f"  gap {key}: required by {', '.join(catalogue['data'][key]['required_by'])}")
+    if arguments.write:
+        (ROOT / "knowledge" / "requirements.json").write_text(json.dumps(catalogue, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+        (ROOT / "docs" / "requirements.md").write_text(requirements.markdown(catalogue), encoding="utf-8")
+        print("written: knowledge/requirements.json, docs/requirements.md")
+    return 0
+
+
+HANDLERS = {"structure": _structure, "requirements": _requirements, "list": _list, "check": _check, "route": _route, "projects": _projects, "link": _link, "sync": _sync, "ask": _ask, "separate": _separate, "form": _form, "form-apply": _form_apply, "new-project": _new_project, "questions": _questions,
             "discover": _discover, "job": _job, "layout": _layout, "publish": _publish, "issue": _issue}
 
 
