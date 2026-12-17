@@ -1,0 +1,131 @@
+{
+ "description": "Research knowledge base of the coordinator, for questions shared by every harness. Consult it BEFORE launching any research agent; research only what is missing, unverified or outdated, and record every result here.",
+ "entries": [
+  {
+   "question": "How do people work with AI coding agents in parallel sessions on several computers against the same git repositories without conflicts?",
+   "researchers": "2 Sonnet agents, medium effort",
+   "id": "R-001",
+   "date": "2026-12-17",
+   "topic": "per-item fragments instead of one shared log",
+   "finding": "One small file per change in a directory, named by item or PR, compiled by a command into the log; two branches never edit the same file. Used by towncrier (pip, pytest, PyInstaller, python-semver) and CPython blurb.",
+   "adoption": "widely adopted",
+   "sources": [
+    "https://towncrier.readthedocs.io/en/trunk/",
+    "https://pyinstaller.org/en/stable/development/changelog-entries.html",
+    "https://www.python.org/pipermail/python-dev/2017-June/148417.html"
+   ],
+   "verification": "search snippets, not read in full"
+  },
+  {
+   "question": "How do people work with AI coding agents in parallel sessions on several computers against the same git repositories without conflicts?",
+   "researchers": "2 Sonnet agents, medium effort",
+   "id": "R-002",
+   "date": "2026-12-17",
+   "topic": "conflict-free identifiers",
+   "finding": "Sequential max+1 numbers collide across branches and git does not flag it when slugs differ. Fixes: server-allocated numbers (GitHub issue numbers), date+slug or UTC timestamp IDs, or a CI check for duplicate numbers.",
+   "adoption": "issue numbers and timestamps widely adopted; hash IDs niche",
+   "sources": [
+    "https://codeberg.org/bomret/superdev/issues/936",
+    "https://thomvaill.github.io/log4brains/adr/adr/20201016-use-the-adr-slug-as-its-unique-id/",
+    "https://govctl-org.github.io/govctl/adr/ADR-0020.html",
+    "https://flaviocopes.com/parallel-agent-conflicts/"
+   ],
+   "verification": "partly read in full (flaviocopes)"
+  },
+  {
+   "question": "How do people work with AI coding agents in parallel sessions on several computers against the same git repositories without conflicts?",
+   "researchers": "2 Sonnet agents, medium effort",
+   "id": "R-003",
+   "date": "2026-12-17",
+   "topic": "merge=union limits",
+   "finding": "Built-in driver keeps lines of both sides without conflict; line-based, can duplicate or interleave rows, does not fix numbering; the GitHub web merge does not honour it, so it only helps local merges.",
+   "adoption": "widely known",
+   "sources": [
+    "https://git-scm.com/docs/gitattributes",
+    "https://www.github.com/orgs/community/discussions/9288"
+   ],
+   "verification": "search snippets"
+  },
+  {
+   "question": "How do people work with AI coding agents in parallel sessions on several computers against the same git repositories without conflicts?",
+   "researchers": "2 Sonnet agents, medium effort",
+   "id": "R-004",
+   "date": "2026-12-17",
+   "topic": "line endings on Windows",
+   "finding": "Usual policy is a committed .gitattributes with `* text=auto eol=lf` plus a one-off `git add --renormalize .`; keeping bytes as they are (`* -text`) is also consistent if every editor keeps them.",
+   "adoption": "widely adopted",
+   "sources": [
+    "https://git-scm.com/docs/gitattributes"
+   ],
+   "verification": "search snippets plus agent knowledge"
+  },
+  {
+   "question": "How do people work with AI coding agents in parallel sessions on several computers against the same git repositories without conflicts?",
+   "researchers": "2 Sonnet agents, medium effort",
+   "id": "R-005",
+   "date": "2026-12-17",
+   "topic": "worktrees for parallel AI sessions",
+   "finding": "One worktree and branch per session avoids sharing a folder; git refuses one branch in two worktrees; worktrees do not isolate semantic conflicts, ports or databases; remove and prune after merging; Claude Code has `claude --worktree <name>` (base: remote default branch) and `.worktreeinclude`.",
+   "adoption": "widely adopted",
+   "sources": [
+    "https://code.claude.com/docs/en/worktrees.md",
+    "https://code.claude.com/docs/en/common-workflows",
+    "https://realpython.com/git-worktree-ai-agents/"
+   ],
+   "verification": "Claude Code docs read in full"
+  },
+  {
+   "question": "How do people work with AI coding agents in parallel sessions on several computers against the same git repositories without conflicts?",
+   "researchers": "2 Sonnet agents, medium effort",
+   "id": "R-006",
+   "date": "2026-12-17",
+   "topic": "branching model for agent work",
+   "finding": "Trunk-based or GitHub flow with short-lived branches is the dominant fit; a dev branch is worth it only as an integration gate, kept thin, with main moved forward from dev so both stay equal.",
+   "adoption": "synthesis, no single source",
+   "sources": [
+    "https://code.claude.com/docs/en/worktrees.md"
+   ],
+   "verification": "agent synthesis, not sourced"
+  },
+  {
+   "question": "How do people work with AI coding agents in parallel sessions on several computers against the same git repositories without conflicts?",
+   "researchers": "2 Sonnet agents, medium effort",
+   "id": "R-007",
+   "date": "2026-12-17",
+   "topic": "PR as the unit of work and status board",
+   "finding": "Coding agents (GitHub Copilot) open a draft PR per task on their own branch and cannot merge it; a draft PR or an assigned issue labelled in-progress shows other machines who works on what.",
+   "adoption": "widely adopted",
+   "sources": [
+    "https://docs.github.com/en/copilot/concepts/agents/cloud-agent/about-cloud-agent"
+   ],
+   "verification": "search snippets"
+  },
+  {
+   "question": "How do people work with AI coding agents in parallel sessions on several computers against the same git repositories without conflicts?",
+   "researchers": "2 Sonnet agents, medium effort",
+   "id": "R-008",
+   "date": "2026-12-17",
+   "topic": "integration discipline and limits",
+   "finding": "Integrate one branch at a time onto the latest integration branch and re-test after every merge (earlier green checks are stale); merge with --no-ff so a batch reverts in one step; keep 2-4 parallel writers per repo with explicit owned paths; treat shared registries as a spine changed first and alone.",
+   "adoption": "moderately adopted (practitioner reports)",
+   "sources": [
+    "https://flaviocopes.com/parallel-agent-conflicts/",
+    "https://dev.to/yureki_lab/how-i-run-multiple-claude-code-agents-in-parallel-without-collisions-3pbk"
+   ],
+   "verification": "flaviocopes read in full"
+  },
+  {
+   "question": "How do people work with AI coding agents in parallel sessions on several computers against the same git repositories without conflicts?",
+   "researchers": "2 Sonnet agents, medium effort",
+   "id": "R-009",
+   "date": "2026-12-17",
+   "topic": "required CI and merge queues",
+   "finding": "Required status checks and auto-merge on green are the light option; GitHub merge queues need the `merge_group` trigger and suit high-traffic repos more than one person.",
+   "adoption": "required CI widely adopted; merge queue niche for small repos",
+   "sources": [
+    "https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/troubleshooting-required-status-checks"
+   ],
+   "verification": "search snippets"
+  }
+ ]
+}
