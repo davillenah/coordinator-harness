@@ -1,5 +1,7 @@
 # Sprint log
 
+Entries up to 2026-12-17. Every later entry is its own file in `sprint-log/`; `python tools/sprint_log.py` prints the whole log.
+
 ## 2026-12-07: first publication
 Registry, routing, questions, projects with languages, forms, shared hidden folder and the structure check, with 66
 tests. Published to the repository with the SHA-256 object format (FND-001). The coordinator received the same
