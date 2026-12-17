@@ -13,9 +13,10 @@ def write(path, data):
     path.write_text(json.dumps(data) if not isinstance(data, str) else data, encoding="utf-8")
 
 
-def fake(root, hid, modules, handoffs=None):
+def fake(root, hid, modules, handoffs=None, pipeline=""):
     base = root / hid
     write(base / "harness.py", "")
+    write(base / "src" / "pkg" / "core" / "pipeline.py", pipeline)
     write(base / "contract.py", 'CONTRACT_VERSION = "1.0"\n')
     for m in modules:
         write(base / "src" / "pkg" / "modules" / m["id"] / "manifest.json", m)
@@ -36,7 +37,11 @@ class RequirementsTest(unittest.TestCase):
             {"id": "feeders", "title": "Feeders", "requires": ["loads.circuits", "design.criteria"],
              "optional": ["site.ambient"], "publishes": ["feeders.sections"]}], {"cad-bim": ["feeders.sections"]})
         dwg = fake(root, "dwg-harness", [
-            {"id": "routing", "title": "Routing", "requires": ["feeders.sections", "building.levels"], "publishes": []}])
+            {"id": "routing", "title": "Routing", "requires": ["feeders.sections", "building.levels", "system.type",
+                                                               "installation.mounting"], "publishes": []}],
+            pipeline='SYSTEM_TYPE = "system.type"  # given by the project, published by no module\n'
+                     'PREFIX = "installation."  # values given by the project when it describes its installation\n'
+                     'OTHER = "site.ambient"  # read from a file\n')
         self.catalogue = requirements.collect(Registry([lv, dwg]))
 
     def tearDown(self):
@@ -58,7 +63,14 @@ class RequirementsTest(unittest.TestCase):
 
     def test_gaps_are_data_required_and_published_by_nobody(self):
         self.assertEqual(self.catalogue["gaps"], ["building.levels", "design.criteria"])
-        self.assertEqual(self.catalogue["totals"], {"harnesses": 2, "modules": 3, "inputs": 12, "data": 5, "gaps": 2})
+        self.assertEqual(self.catalogue["totals"], {"harnesses": 2, "modules": 3, "inputs": 12, "data": 7, "gaps": 2})
+
+    def test_data_given_by_the_project_are_not_gaps(self):
+        self.assertEqual(self.catalogue["harnesses"]["dwg-harness"]["project_given"], ["installation.", "system.type"])
+        self.assertEqual(self.catalogue["harnesses"]["lv-harness"]["project_given"], [])
+        self.assertEqual(self.catalogue["data"]["system.type"]["given_by_project"], ["dwg-harness"])
+        self.assertEqual(self.catalogue["data"]["installation.mounting"]["given_by_project"], ["dwg-harness"])
+        self.assertIn("- `system.type`: for dwg-harness", requirements.markdown(self.catalogue))
 
     def test_the_readable_list_names_gaps_harnesses_and_modules(self):
         text = requirements.markdown(self.catalogue)

@@ -3,15 +3,20 @@
 For every harness and every module: the engineering question it answers, the data it requires from other modules or
 harnesses, the data it may use when present, the data it publishes, the system types it applies to, and the fields of
 its input file (`schemas/inputs/<module>.schema.json`). Across harnesses: who publishes and who needs each datum, and
-the gaps, data some module requires that no module and no handover profile publishes. Handover profiles say what a
-harness hands to each consumer.
+the gaps, data some module requires that no module, no handover profile and no project publishes. Handover profiles
+say what a harness hands to each consumer. Data given by the project (the system type, the installation) are declared in
+the pipeline of each harness as a constant with the comment "given by the project" (`SYSTEM_TYPE = "system.type"`); a
+value ending in a dot gives every datum under it (`"installation."`). They are read as text, as the contract version.
 
     collect(registry)        -> {"harnesses": {...}, "data": {...}, "gaps": [...]}
     markdown(catalogue)      -> the same as a readable list
 """
 import json
+import re
 
 MANIFESTS = "src/*/modules/*/manifest.json"
+PIPELINES = "src/*/core/pipeline.py"
+GIVEN = re.compile(r'^\w+\s*=\s*"([^"]+)"\s*#[^\n]*given by the project', re.MULTILINE)
 MAX_DEPTH = 4
 
 
@@ -45,18 +50,29 @@ def _module(harness, manifest_path):
             "inputs": fields(_read(schema)) if schema.is_file() else {}}
 
 
+def project_given(harness):
+    """The data its pipeline takes from the project, as declared in its source: names, or prefixes ending in a dot."""
+    found = {name for p in harness.directory.glob(PIPELINES) for name in GIVEN.findall(p.read_text(encoding="utf-8"))}
+    return sorted(found)
+
+
+def _given(key, names):
+    return any(key == n or (n.endswith(".") and key.startswith(n)) for n in names)
+
+
 def harness_requirements(harness):
-    """The modules and handover profiles of one harness, from its files."""
+    """The modules, handover profiles and data given by the project of one harness, from its files."""
     modules = [_module(harness, p) for p in sorted(harness.directory.glob(MANIFESTS))]
     return {"discipline": harness.discipline, "present": harness.exists, "modules": modules,
-            "handoffs": harness.catalog() if harness.exists else {}}
+            "handoffs": harness.catalog() if harness.exists else {}, "project_given": project_given(harness)}
 
 
 def _index(harnesses):
     data = {}
 
     def entry(key):
-        return data.setdefault(key, {"published_by": [], "required_by": [], "optional_for": [], "handed_to": []})
+        return data.setdefault(key, {"published_by": [], "required_by": [], "optional_for": [], "handed_to": [],
+                                     "given_by_project": []})
 
     for hid, h in harnesses.items():
         for m in h["modules"]:
@@ -65,6 +81,8 @@ def _index(harnesses):
                 entry(key)["published_by"].append(where)
             for key in m["requires"]:
                 entry(key)["required_by"].append(where)
+                if _given(key, h["project_given"]) and hid not in entry(key)["given_by_project"]:
+                    entry(key)["given_by_project"].append(hid)
             for key in m["optional"]:
                 entry(key)["optional_for"].append(where)
         for consumer, outputs in h["handoffs"].items():
@@ -77,7 +95,8 @@ def collect(registry):
     """Every requirement of every registered harness, who meets it, and what nobody meets."""
     harnesses = {h.id: harness_requirements(h) for h in registry.all()}
     data = _index(harnesses)
-    gaps = [key for key, d in data.items() if d["required_by"] and not d["published_by"] and not d["handed_to"]]
+    gaps = [key for key, d in data.items()
+            if d["required_by"] and not (d["published_by"] or d["handed_to"] or d["given_by_project"])]
     totals = {"harnesses": len(harnesses), "modules": sum(len(h["modules"]) for h in harnesses.values()),
               "inputs": sum(len(m["inputs"]) for h in harnesses.values() for m in h["modules"]),
               "data": len(data), "gaps": len(gaps)}
@@ -102,11 +121,14 @@ def markdown(catalogue):
     t = catalogue["totals"]
     lines = ["# Requirements of every harness", "", catalogue["note"], "",
              f"{t['harnesses']} harnesses, {t['modules']} modules, {t['inputs']} input fields, {t['data']} exchanged data, "
-             f"{t['gaps']} gaps.", "", "## Gaps: required and published by nobody", ""]
+             f"{t['gaps']} gaps.", "", "## Gaps: required, and published by no module, no handover and no project", ""]
     for key in catalogue["gaps"]:
         lines.append(f"- `{key}`: required by {', '.join(catalogue['data'][key]['required_by'])}")
     if not catalogue["gaps"]:
         lines.append("- none")
+    given = {k: d["given_by_project"] for k, d in catalogue["data"].items() if d["given_by_project"]}
+    lines += ["", "## Given by the project", ""]
+    lines += [f"- `{k}`: for {', '.join(hids)}" for k, hids in given.items()] or ["- none"]
     for hid, h in catalogue["harnesses"].items():
         lines += ["", f"## {hid} ({h['discipline']})", ""]
         lines += [line for m in h["modules"] for line in _module_lines(m)] or ["- no modules found"]
