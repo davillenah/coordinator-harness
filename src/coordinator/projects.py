@@ -6,6 +6,8 @@ from coordinator import calls
 from coordinator.registry import CoordinatorError
 
 PROJECT_FILE = "project.json"
+RULES_FILE = "WORKING_RULES.md"
+RULES = Path(__file__).with_name("working-rules.md")
 KINDS = ("real", "fictitious")
 EXCHANGE = "exchange"
 
@@ -64,7 +66,15 @@ def create(root, project_id, kind, languages=()):
     for code in languages or [""]:
         (folder / code / "00_inputs").mkdir(parents=True)
     (folder / PROJECT_FILE).write_text(json.dumps(meta, indent=1) + "\n", encoding="utf-8")
+    write_rules(folder)
     return folder
+
+
+def write_rules(folder):
+    """Write (or refresh) the working rules of a project session in the project (CHG-053). Returns the file."""
+    target = Path(folder) / RULES_FILE
+    target.write_bytes(RULES.read_bytes())
+    return target
 
 
 def owner(root, path):
