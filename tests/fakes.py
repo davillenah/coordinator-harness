@@ -67,7 +67,7 @@ class Guard:
 class FakeHarnessRunner:
     """The command line of a harness, as far as the coordinator uses it. ``handoff`` is supplied by each test."""
 
-    COMMANDS = ("handoff", "import", "questionnaire", "show", "layout", "run", "issue")
+    COMMANDS = ("handoff", "import", "questionnaire", "show", "layout", "run", "issue", "delivery-check")
 
     def __init__(self, handoff=None, has_import=True, has_answers=True, written="written: {file}", job=True):
         self.handoff, self.has_import, self.has_answers, self.written = handoff, has_import, has_answers, written
@@ -91,12 +91,15 @@ class FakeHarnessRunner:
     def _run(self, command):
         name, rest = command[2], command[3:]
         if name == "--help":
-            offered = [c for c in self.COMMANDS if self.job or c not in ("layout", "issue")]
+            offered = [c for c in self.COMMANDS if self.job or c not in ("layout", "issue", "delivery-check")]
             return self._ok(f"usage: harness {{{','.join(offered)}}} ...")
         if rest == ["--help"]:
             return self._ok("usage: [--lang LANG] [--offline]" + (" [--job JOB]" if self.job else ""))
         if name in ("layout", "run", "issue") and self.job:
             return self._job(name, rest)
+        if name == "delivery-check" and self.job:
+            bad = Path(rest[rest.index("--job") + 1]) / "overlap.txt"
+            return self._fail(f"{bad}: two texts overlap") if bad.is_file() else self._ok("delivery check: nothing to fix")
         if name == "handoff":
             return self.handoff(command, rest) if self.handoff else self._fail("no handoff")
         if name == "import":
