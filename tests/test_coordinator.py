@@ -153,6 +153,10 @@ class ProjectsTest(RegistryAndRouteTest):
         (root / "demo" / "a-harness").mkdir()
         (root / "demo" / "a-harness" / "project.json").write_text("{}")
         self.assertEqual([("demo", "fictitious", ["a-harness"])], projects.listing(root, self.registry, FakeHarnessRunner()))
+        rules = (root / "demo" / projects.RULES_FILE).read_text(encoding="utf-8")
+        self.assertIn("Back up scripts with git", rules)  # CHG-053: every project carries the working rules
+        (root / "demo" / projects.RULES_FILE).write_text("old", encoding="utf-8")
+        self.assertEqual(projects.write_rules(root / "demo").read_text(encoding="utf-8"), rules)
         with self.assertRaises(CoordinatorError):
             projects.create(root, "demo", "real")
         with self.assertRaises(CoordinatorError):
