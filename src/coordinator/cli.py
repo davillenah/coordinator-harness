@@ -4,7 +4,7 @@ import json
 import sys
 from pathlib import Path
 
-from coordinator import discovery, forms, jobs, projects, questions, requirements, router, shared, structure, sync
+from coordinator import discovery, forms, jobs, locks, projects, questions, requirements, router, shared, structure, sync
 from coordinator.registry import CoordinatorError, Registry
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -58,6 +58,7 @@ def _parser():
     job.add_argument("project")
     job.add_argument("folder", nargs="?", help="job folder; without it, the recorded ones are shown")
     job.add_argument("--language", help="language of that job (needed when the project has several)")
+    commands.add_parser("locks", help="documents of a project and its jobs held open by an office or CAD program").add_argument("project")
     tree = commands.add_parser("layout", help="ask each discipline to create its folders in the job of each language")
     tree.add_argument("project")
     publishing = commands.add_parser("publish", help="ask each discipline to run and write its editable documents in the job")
@@ -204,6 +205,14 @@ def _layout(registry, arguments):
     return _steps(jobs.layout(registry, projects.project_dir(_root(registry), arguments.project)))
 
 
+def _locks(registry, arguments):
+    """The documents held open, project and jobs (CHG-050); a non-zero exit when there is one."""
+    folder = projects.project_dir(_root(registry), arguments.project)
+    held = locks.locked_files([folder, *jobs.jobs_of(folder).values()])
+    print(locks.describe(held) if held else "no document is held open")
+    return 1 if held else 0
+
+
 def _publish(registry, arguments):
     return _steps(jobs.publish(registry, projects.project_dir(_root(registry), arguments.project), arguments.offline))
 
@@ -279,7 +288,7 @@ def _requirements(registry, arguments):
 
 
 HANDLERS = {"structure": _structure, "requirements": _requirements, "list": _list, "check": _check, "route": _route, "projects": _projects, "link": _link, "sync": _sync, "ask": _ask, "separate": _separate, "form": _form, "form-apply": _form_apply, "new-project": _new_project, "questions": _questions,
-            "discover": _discover, "job": _job, "layout": _layout, "publish": _publish, "issue": _issue}
+            "discover": _discover, "job": _job, "layout": _layout, "locks": _locks, "publish": _publish, "issue": _issue}
 
 
 def main(argv=None):
