@@ -14,7 +14,7 @@ import re
 from dataclasses import dataclass
 from pathlib import Path
 
-from coordinator import calls, projects
+from coordinator import calls, locks, projects
 from coordinator.registry import CoordinatorError
 
 KEY = "jobs"
@@ -102,9 +102,18 @@ def _call(harness, arguments, runner):
     return "done", said[0].strip() if said else ""
 
 
+def _check_locks(project, targets):
+    """Stop before the first harness runs when a document of the project or of a job is held open (CHG-050)."""
+    held = locks.locked_files([project, *sorted({job for _, job, _, _ in targets})])
+    if held:
+        raise CoordinatorError("documents held open by another program; close them and run again:\n" + locks.describe(held))
+
+
 def _each(registry, project, command, build, runner):
     steps, offers = [], {}
-    for code, job, harness, directory in _targets(registry, project, runner):
+    targets = list(_targets(registry, project, runner))
+    _check_locks(project, targets)
+    for code, job, harness, directory in targets:
         offer = offers.setdefault(harness.id, Offer(harness, runner))
         if not offer.has(command) or (command != "layout" and not offer.option(command, "--job")):
             steps.append(Step(code, harness.discipline, "skipped", f"{harness.id} does not offer `{command}` for a job folder yet"))
