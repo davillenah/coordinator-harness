@@ -4,7 +4,7 @@ import json
 import sys
 from pathlib import Path
 
-from coordinator import discovery, forms, jobs, locks, projects, questions, requirements, router, shared, structure, sync
+from coordinator import discovery, forms, jobs, locks, projectlog, projects, questions, requirements, router, shared, structure, sync
 from coordinator.registry import CoordinatorError, Registry
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -59,6 +59,7 @@ def _parser():
     job.add_argument("folder", nargs="?", help="job folder; without it, the recorded ones are shown")
     job.add_argument("--language", help="language of that job (needed when the project has several)")
     commands.add_parser("locks", help="documents of a project and its jobs held open by an office or CAD program").add_argument("project")
+    _log_parser(commands)
     tree = commands.add_parser("layout", help="ask each discipline to create its folders in the job of each language")
     tree.add_argument("project")
     publishing = commands.add_parser("publish", help="ask each discipline to run and write its editable documents in the job")
@@ -205,6 +206,33 @@ def _layout(registry, arguments):
     return _steps(jobs.layout(registry, projects.project_dir(_root(registry), arguments.project)))
 
 
+def _log_parser(commands):
+    """The log of a project, one file per entry, safe for parallel sessions (CHG-052)."""
+    log = commands.add_parser("log", help="the project log: add an entry, list it, or list what waits for the user")
+    log.add_argument("project")
+    steps = log.add_subparsers(dest="action", required=True)
+    entry = steps.add_parser("add", help="write a new entry with an identifier no other session can take")
+    entry.add_argument("kind", choices=sorted(projectlog.KINDS))
+    entry.add_argument("title")
+    entry.add_argument("--body", default="")
+    entry.add_argument("--closes", nargs="*", default=[], help="identifiers of the pending items this entry settles")
+    steps.add_parser("list", help="every entry, oldest first")
+    steps.add_parser("pending", help="the pending items still open: the list for the user at the end of a batch")
+
+
+def _log(registry, arguments):
+    folder = projects.project_dir(_root(registry), arguments.project)
+    if arguments.action == "add":
+        print(f"written: {projectlog.add(folder, arguments.kind, arguments.title, arguments.body, arguments.closes)}")
+        return 0
+    found = projectlog.entries(folder) if arguments.action == "list" else projectlog.pending(folder)
+    for e in found:
+        print(f"{e['id']} | {e['kind']} | {e['title']}" + (f" (closes {', '.join(e['closes'])})" if e["closes"] else ""))
+    if arguments.action == "pending" and not found:
+        print("nothing waits for the user")
+    return 0
+
+
 def _locks(registry, arguments):
     """The documents held open, project and jobs (CHG-050); a non-zero exit when there is one."""
     folder = projects.project_dir(_root(registry), arguments.project)
@@ -288,7 +316,7 @@ def _requirements(registry, arguments):
 
 
 HANDLERS = {"structure": _structure, "requirements": _requirements, "list": _list, "check": _check, "route": _route, "projects": _projects, "link": _link, "sync": _sync, "ask": _ask, "separate": _separate, "form": _form, "form-apply": _form_apply, "new-project": _new_project, "questions": _questions,
-            "discover": _discover, "job": _job, "layout": _layout, "locks": _locks, "publish": _publish, "issue": _issue}
+            "discover": _discover, "job": _job, "layout": _layout, "locks": _locks, "log": _log, "publish": _publish, "issue": _issue}
 
 
 def main(argv=None):
