@@ -14,7 +14,7 @@ import re
 from dataclasses import dataclass
 from pathlib import Path
 
-from coordinator import calls, locks, projects
+from coordinator import calls, delivery, locks, projects
 from coordinator.registry import CoordinatorError
 
 KEY = "jobs"
@@ -109,10 +109,11 @@ def _check_locks(project, targets):
         raise CoordinatorError("documents held open by another program; close them and run again:\n" + locks.describe(held))
 
 
-def _each(registry, project, command, build, runner):
+def _each(registry, project, command, build, runner, held_stops=True):
     steps, offers = [], {}
     targets = list(_targets(registry, project, runner))
-    _check_locks(project, targets)
+    if held_stops:
+        _check_locks(project, targets)
     for code, job, harness, directory in targets:
         offer = offers.setdefault(harness.id, Offer(harness, runner))
         if not offer.has(command) or (command != "layout" and not offer.option(command, "--job")):
@@ -149,3 +150,18 @@ def issue(registry, project, revision="0", code=None, preliminary=False, no_offi
         arguments += ["--preliminary"] if preliminary else []
         return arguments + (["--no-office"] if no_office else [])
     return _each(registry, project, "issue", build, runner)
+
+
+def delivery_check(registry, project, runner=None):
+    """The delivery check of every language (CHG-051): ``(steps of each harness's own check, findings of the coordinator)``.
+
+    Nothing stops on a document held open here: it is one more finding."""
+    words = delivery.forbidden_words(project)
+    found = {}
+    for job in sorted({job for _, job, _, _ in _targets(registry, project, runner)}):
+        for f in delivery.findings(project, job, words):
+            found.setdefault((f.check, f.path, f.detail), f)
+    steps = _each(registry, project, "delivery-check",
+                  lambda code, job, directory, offer: _language(["delivery-check", directory, "--job", job], code, offer, "delivery-check"),
+                  runner, held_stops=False)
+    return steps, list(found.values())

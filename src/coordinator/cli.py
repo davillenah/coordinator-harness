@@ -4,7 +4,7 @@ import json
 import sys
 from pathlib import Path
 
-from coordinator import discovery, forms, jobs, locks, projectlog, projects, questions, requirements, router, shared, structure, sync
+from coordinator import delivery, discovery, forms, jobs, locks, projectlog, projects, questions, requirements, router, shared, structure, sync
 from coordinator.registry import CoordinatorError, Registry
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -60,6 +60,8 @@ def _parser():
     job.add_argument("--language", help="language of that job (needed when the project has several)")
     commands.add_parser("locks", help="documents of a project and its jobs held open by an office or CAD program").add_argument("project")
     _log_parser(commands)
+    commands.add_parser("delivery-check", help="check a project before it goes to the client: held documents, XREFs, forbidden "
+                        "words, and each harness's own check").add_argument("project")
     tree = commands.add_parser("layout", help="ask each discipline to create its folders in the job of each language")
     tree.add_argument("project")
     publishing = commands.add_parser("publish", help="ask each discipline to run and write its editable documents in the job")
@@ -241,6 +243,13 @@ def _locks(registry, arguments):
     return 1 if held else 0
 
 
+def _delivery_check(registry, arguments):
+    """Every finding and every harness's check (CHG-051); a non-zero exit when anything is to fix."""
+    steps, found = jobs.delivery_check(registry, projects.project_dir(_root(registry), arguments.project))
+    print(delivery.describe(found) if found else "coordinator: nothing to fix in the job folders")
+    return max(_steps(steps), 1 if found else 0)
+
+
 def _publish(registry, arguments):
     return _steps(jobs.publish(registry, projects.project_dir(_root(registry), arguments.project), arguments.offline))
 
@@ -316,7 +325,7 @@ def _requirements(registry, arguments):
 
 
 HANDLERS = {"structure": _structure, "requirements": _requirements, "list": _list, "check": _check, "route": _route, "projects": _projects, "link": _link, "sync": _sync, "ask": _ask, "separate": _separate, "form": _form, "form-apply": _form_apply, "new-project": _new_project, "questions": _questions,
-            "discover": _discover, "job": _job, "layout": _layout, "locks": _locks, "log": _log, "publish": _publish, "issue": _issue}
+            "discover": _discover, "job": _job, "layout": _layout, "locks": _locks, "delivery-check": _delivery_check, "log": _log, "publish": _publish, "issue": _issue}
 
 
 def main(argv=None):
